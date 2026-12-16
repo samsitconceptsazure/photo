@@ -1,0 +1,8 @@
+digraph POD {
+ graph [rankdir=LR,bgcolor="white",fontname="Arial",label="SamsITConcepts | Runtime IAM and Aurora authentication",labelloc=t,fontsize=24,pad=.2];
+ node [shape=box,style="rounded,filled",fillcolor="#eef7f8",color="#007d83",fontname="Arial",margin=".18,.1"];
+ edge [fontname="Arial",color="#254864",fontsize=10];
+ pod [label="FastAPI Pod\nAPI ServiceAccount"];agent [label="Pod Identity Agent"];auth [label="EKS Auth"];role [label="Scoped IAM role"];token [label="SDK creates signed\nDB token for new connection"];db [label="Private Aurora\nPostgreSQL role grants"];
+ pod->agent [label="SDK credential request"];agent->auth [label="Pod token"];auth->role [label="Temporary role session"];auth->agent [label="Temporary credentials",style=dashed];agent->pod [style=dashed,label="Refreshable creds"];pod->token->db [label="TLS + token"];
+ ci [label="Bitbucket CI OIDC\nSeparate ECR push role"];nr [label="EKS node role\nSeparate ECR pull identity"];ci->pod [style=dotted,arrowhead=tee,label="Not runtime identity"];nr->pod [style=dotted,arrowhead=tee,label="Not runtime identity"];
+}

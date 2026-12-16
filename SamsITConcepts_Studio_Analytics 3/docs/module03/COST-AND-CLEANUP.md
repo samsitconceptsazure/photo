@@ -1,0 +1,8 @@
+# Module 03 incremental cost — sandbox us-east-1
+Illustrative USD, rates checked 2026-12-17 against AWS ECR pricing. No earlier/later cloud resources assumed.
+- Local-only Docker and host validation: $0 incremental AWS charge. Device, Docker Desktop licensing, internet, build minutes excluded.
+- ECR private standard storage illustrative $0.10/GB-month; AWS pricing example confirms this rate for us-east-1. Assume compressed stored sizes 0.30 GB UI + 0.15 GB API, 10 unique retained pairs: 4.5 GB × $0.10 = $0.45/month (conservative before layer deduplication; actual compressed sizes not measured here). 30/100 pairs: $1.35/$4.50 per month. Retain only approved release history consistent with rollback requirements.
+- AWS pricing example shows free ingress and in-region transfer between ECR and listed AWS services. Internet pulls/cross-region, NAT or VPC endpoint transfer if added, extra services and tax excluded. No EKS/NAT/Aurora/ALB resources provisioned by Module 03.
+- Basic ECR scanning and enhanced Amazon Inspector differ: confirm current scan pricing, coverage and quotas before enablement; no Inspector, KMS CMK or signing cost assumed. KMS key and requests may incur additional charges; use default AES256 for this lab.
+- Monitor actual cost in Billing/Cost Explorer filtered by ECR and owner tags; budget alerts, not automatic caps. Rate: https://aws.amazon.com/ecr/pricing/
+- Untagged expiration is 14 days after image push (not untag time). Tagged releases remain until approved removal; do not strip tags while any environment uses a digest. Dry-run lifecycle preview. Review retention across current and previous GitOps locks before removal; lifecycle cannot know Git references. Follow exact cleanup runbook. 

@@ -1,0 +1,19 @@
+digraph AWS {
+ graph [rankdir=TB, bgcolor="white", fontname="Arial", label="SamsITConcepts | Proposed AWS sandbox architecture", labelloc=t, fontsize=24, pad=0.25, nodesep=0.25, ranksep=0.42];
+ node [shape=box, style="rounded,filled", fillcolor="#eef7f8", color="#007d83", fontname="Arial", fontsize=12, margin=".12,.08"];
+ edge [color="#254864", fontname="Arial", fontsize=10, arrowsize=.7];
+ browser [label="Browser"]; google [label="Google OIDC\nSSO"]; dns [label="Route 53\nDNS resolution"];
+ browser -> dns [style=dashed,label="DNS only"]; browser -> google [dir=both,style=dashed,label="Login"];
+ subgraph cluster_aws { label="AWS sandbox account | us-east-1 (proposed)";labeljust=l;fontsize=16; color="#1c3a60"; style=rounded;
+  subgraph cluster_vpc { label="VPC (proposed)";labeljust=l;fontsize=15; color="#007d83"; style=rounded;
+   subgraph cluster_pub {label="Public subnets";labeljust=l;fontsize=13; style=rounded;color="#8dbfc3"; alb [label="HTTPS ALB\nACM • WAF"]; nat [label="NAT Gateway"]; }
+   subgraph cluster_app {label="Private application subnets — EKS";labeljust=l;fontsize=13;style=rounded;color="#8dbfc3"; ui [label="Next.js | ui\nService / Pods :3000"];api [label="FastAPI | api\nClusterIP / Pods :8000\nNo public ingress"];ui -> api [label="Server-side request"];}
+   subgraph cluster_data {label="Private data subnets";labeljust=l;fontsize=13;style=rounded;color="#8dbfc3";db [label="Aurora PostgreSQL\nIAM authentication"]; }
+   alb -> ui; api -> db [label="TLS 5432"];api -> nat [label="Outbound"];
+  }
+  ecr [label="ECR immutable images"]; pi [label="EKS Pod Identity"]; regional [label="Regional APIs\nPrivate S3 • Secrets Manager\nSSM • Bedrock"];cw [label="CloudWatch logs/metrics"];
+  ecr -> ui [style=dashed,label="Node image pull"]; ecr -> api [style=dashed]; api -> pi [style=dashed,label="Temporary identity"]; nat -> regional [label="Authorized HTTPS"]; api -> cw [style=dotted]; db -> cw [style=dotted];
+ }
+ dns -> alb [style=dashed,label="Alias"];browser -> alb [label="HTTPS"];
+ dbx [label="Databricks separate environment\nSQL Warehouse Gold/Silver\nAI Gateway (independent)"];nat -> dbx [label="Approved outbound HTTPS"];
+}

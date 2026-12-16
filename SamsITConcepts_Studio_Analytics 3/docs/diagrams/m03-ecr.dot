@@ -1,0 +1,27 @@
+digraph ECR {
+ graph [rankdir=TB,bgcolor=white,pad=.25,nodesep=.55,ranksep=.72,label="Studio Analytics | Module 03 — immutable artifact lifecycle",labelloc=t,fontsize=22,fontname="DejaVu Sans",fontcolor="#15304B"];
+ node [shape=box,style="rounded,filled",color="#15304B",fillcolor="#F0F6FB",fontname="DejaVu Sans",fontsize=13,margin=".15,.12"];
+ edge [color="#087F85",penwidth=1.7,arrowsize=.7,fontname="DejaVu Sans",fontsize=10];
+ git [label="1. Protected main\nApproved version tag"];
+ build [label="2. Build once\nFrontend + Backend"];
+ smoke [shape=diamond,label="3. Smoke\npass?",fillcolor="#FFF3D6",color="#C98516"];
+ terraform [label="Terraform\n2 repos + IAM\nApproved sandbox plan"];
+ subgraph cluster_aws {
+  label="AWS sandbox us-east-1 — proposed ECR";color="#087F85";fontname="DejaVu Sans";fontsize=14;style="dashed,rounded";
+  ecr [shape=cylinder,label="4. AWS sandbox ECR\nus-east-1 • immutable tag\nUI and API repositories\nEncrypted • retained",fillcolor="#E4F7EF"];
+  scan [shape=diamond,label="5. Digest match\nBasic OS scan\npass?",fillcolor="#FFF3D6",color="#C98516"];
+ }
+ stop [label="HOLD\nNo release record",fillcolor="#FDEBEA",color="#B42318"];
+ record [label="6. release.json\nActual manifest digests",fillcolor="#E4F7EF"];
+ dev [label="7. DEV lock PR\nProposed",fillcolor="#F0F6FB"];
+ qa [label="8. QA lock\nProposed",fillcolor="#F0F6FB"];
+ prod [label="9. PROD lock\nSimulation only",fillcolor="#FFF3D6"];
+ argo [label="Argo CD → EKS\nLater module",style="rounded,dashed,filled"];
+ {rank=same; git;build;smoke;}
+ {rank=same; terraform;ecr;scan;stop;}
+ {rank=same; record;dev;qa;prod;argo;}
+ git->build->smoke; smoke->ecr [label="pass"]; smoke->stop [label="fail",color="#B42318"];
+ terraform->ecr [style=dashed,label="provision"];
+ ecr->scan; scan->stop [label="fail",color="#B42318"]; scan->record [label="pass"];
+ record->dev->qa->prod [label="same digest pair"];prod->argo [style=dashed,label="future"];
+}

@@ -1,0 +1,41 @@
+Fault ID,Potential failure (not real incident),Lab,Status,Constraint
+F01,OIDC AccessDenied,13,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F02,Invalid OIDC trust policy,13,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F03,Docker build failure,9,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F04,Dependency install failure,10,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F05,Secret detection failure,15,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F06,Vulnerable container image,12,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F07,Signature verification failure,12,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F08,ECR push failure,11,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F09,Immutable tag conflict,11,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F10,Incorrect digest,16,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F11,ImagePullBackOff,17,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F12,CrashLoopBackOff,19,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F13,Pending Pods,19,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F14,Failed liveness,19,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F15,Failed readiness,19,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F16,Resource exhaustion,19,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F17,HPA scaling issues,19,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F18,Unhealthy ALB targets,18,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F19,DNS resolution failure,18,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F20,TLS certificate error,28,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F21,WAF block,28,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F22,Internal service connectivity,18,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F23,NetworkPolicy block,18,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F24,Argo OutOfSync,22,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F25,Argo sync failure,24,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F26,GitOps drift,22,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F27,Missing Pod Identity association,25,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F28,Secrets Manager denied,26,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F29,SSM denied,26,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F30,Aurora IAM auth failure,27,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F31,Expired token on new connection,27,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F32,Migration failure,29,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F33,DB connection exhaustion,29,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F34,S3 AccessDenied,30,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F35,Bedrock invocation failure,30,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F36,Bedrock throttling,30,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F37,Databricks authentication failure,31,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F38,Databricks SQL query failure,31,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F39,Databricks AI Gateway failure,32,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
+F40,Database/application rollback incompatibility,36,"Planned — injection, diagnostic, remediation and preventive procedures to be implemented",Isolated training environment only
