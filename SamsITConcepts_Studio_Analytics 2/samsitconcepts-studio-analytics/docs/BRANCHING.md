@@ -1,0 +1,2 @@
+# App source control
+Main is the sole integration branch; environment promotion is GitOps, not branch merging. Example feature/SIA-6-dashboard; commit SIA-6: describe change. PR destination is main. Fetch/rebase before review; rerun tests/review after change. No direct main writes/force/deletion; independent review, successful current commit checks required. See capstone docs/module02/BRANCH-POLICY.md. This PR policy pipeline is governance-only and does not replace app tests/security scans later.

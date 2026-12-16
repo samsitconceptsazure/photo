@@ -1,0 +1,18 @@
+# Module 02 policy checks ONLY. No AWS identity, Docker publication, deploy or merge.
+image: python:3.12-bookworm
+clone:
+  depth: full
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Validate source policy and tests
+          script:
+            - python3 scripts/validate_pr.py
+            - python3 -m unittest discover -s tests -v
+  branches:
+    main:
+      - step:
+          name: Governance regression tests
+          script:
+            - python3 -m unittest discover -s tests -v
