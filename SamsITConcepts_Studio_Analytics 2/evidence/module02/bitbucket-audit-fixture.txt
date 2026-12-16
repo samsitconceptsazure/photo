@@ -1,0 +1,65 @@
+{
+  "classification": "SYNTHETIC FIXTURE ONLY",
+  "repositories": [
+    {
+      "repository": "samsitconcepts-studio-analytics",
+      "checks": {
+        "private": true,
+        "default_main": true,
+        "direct_push_deny_all": true,
+        "force_rewrite_restricted": true,
+        "deletion_restricted": true,
+        "merger_allowlist_configured": true,
+        "minimum_approvals_configured": true,
+        "passing_build_configured": true,
+        "tasks_completed_configured": true,
+        "changes_requested_block_configured": true,
+        "reset_approvals_configured": true,
+        "enforce_merge_checks_rule_present": false
+      },
+      "exact_main_rule_count": 9,
+      "other_rules_requiring_review": 0,
+      "assessment": "Configuration snapshot only; no actual permission, reviewer identity, entitlement, tag or enforcement test. Review overlapping/project restrictions and perform sandbox tests."
+    },
+    {
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "checks": {
+        "private": true,
+        "default_main": true,
+        "direct_push_deny_all": true,
+        "force_rewrite_restricted": true,
+        "deletion_restricted": true,
+        "merger_allowlist_configured": true,
+        "minimum_approvals_configured": true,
+        "passing_build_configured": true,
+        "tasks_completed_configured": true,
+        "changes_requested_block_configured": true,
+        "reset_approvals_configured": true,
+        "enforce_merge_checks_rule_present": false
+      },
+      "exact_main_rule_count": 9,
+      "other_rules_requiring_review": 0,
+      "assessment": "Configuration snapshot only; no actual permission, reviewer identity, entitlement, tag or enforcement test. Review overlapping/project restrictions and perform sandbox tests."
+    },
+    {
+      "repository": "samsitconcepts-studio-analytics-infra",
+      "checks": {
+        "private": true,
+        "default_main": true,
+        "direct_push_deny_all": true,
+        "force_rewrite_restricted": true,
+        "deletion_restricted": true,
+        "merger_allowlist_configured": true,
+        "minimum_approvals_configured": true,
+        "passing_build_configured": true,
+        "tasks_completed_configured": true,
+        "changes_requested_block_configured": true,
+        "reset_approvals_configured": true,
+        "enforce_merge_checks_rule_present": false
+      },
+      "exact_main_rule_count": 9,
+      "other_rules_requiring_review": 0,
+      "assessment": "Configuration snapshot only; no actual permission, reviewer identity, entitlement, tag or enforcement test. Review overlapping/project restrictions and perform sandbox tests."
+    }
+  ]
+}

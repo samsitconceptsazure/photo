@@ -1,0 +1,10 @@
+digraph CICD {
+ graph [rankdir=TB,bgcolor="white",fontname="Arial",label="SamsITConcepts | CI builds, Argo CD deploys (proposed)",labelloc=t,fontsize=24,pad=.25];
+ node [shape=box,style="rounded,filled",fillcolor="#eef7f8",color="#007d83",fontname="Arial",margin=".18,.1"];
+ edge [fontname="Arial",color="#254864",fontsize=10];
+ subgraph cluster_ci {label="Continuous integration • Bitbucket Pipelines";color="#1c3a60";style=rounded; {rank=same; dev [label="Protected PR"]; test [label="Parallel tests\nSecurity checks"]; build [label="Build 2 images once"]; scan [label="Scan + SBOM"];}; dev->test->build->scan;}
+ subgraph cluster_art {label="Artifact and desired state";color="#1c3a60";style=rounded; {rank=same; oidc [label="OIDC + STS"];ecr [label="Immutable ECR"];digest [label="Digest + sign/verify"];pr [label="GitOps PR"];};oidc->ecr->digest->pr;}
+ scan->oidc [label="Pass"];
+ subgraph cluster_cd {label="Continuous deployment • Argo CD";color="#1c3a60";style=rounded; {rank=same; d [label="DEV overlay\nAuto sync + smoke"];q [label="QA overlay\nControlled sync + regression"];g [label="Prod approval",fillcolor="#fff1d7",color="#b96b10"];p [label="PROD simulation overlay\nAuthorized sync"];};d->q->g->p;}
+ pr->d; p->smoke [label="Same digests"]; smoke [label="Smoke, monitoring",fillcolor="#e3f4e9",color="#248548"]; stop [label="Block promotion",fillcolor="#fde9e7",color="#b33c33"]; scan->stop [label="Fail"];test->stop [label="Fail"];q->stop [label="Fail"];revert [label="Assess DB compatibility\nGit revert PR",fillcolor="#fff1d7",color="#b96b10"]; smoke->revert [label="Failure"];revert->g;
+}

@@ -1,0 +1,16 @@
+Original archive SHA256: 3d6261659464fd178a32abfa67dab7041e42078878b13a78879339577a278643
+Original regular files: 86
+Missing: 0
+Byte-identical: 76
+Intentionally updated documentation/tracker/tree/ignore rules: 10
+QUICKSTART.md
+README.md
+REPOSITORY-TREE.txt
+docs/COVERAGE-MATRIX.csv
+docs/PROJECT-STATE.md
+docs/labs/README.md
+samsitconcepts-studio-analytics/.gitignore
+samsitconcepts-studio-analytics/README.md
+samsitconcepts-studio-analytics-gitops/README.md
+samsitconcepts-studio-analytics-infra/README.md
+Original executable application source, original lab manuals 01–04, and evidence retained unchanged.

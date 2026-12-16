@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant P as FastAPI / API ServiceAccount
+  participant A as Pod Identity Agent
+  participant E as EKS Auth
+  participant I as Scoped IAM Role
+  participant D as Aurora PostgreSQL
+  P->>A: SDK requests credentials
+  A->>E: AssumeRoleForPodIdentity with pod token
+  E->>I: Temporary role session
+  E-->>A: Temporary credentials
+  A-->>P: SDK refreshable credentials
+  P->>P: Generate signed DB token for new connection
+  P->>D: TLS with token and authorized DB user
+  D-->>P: SQL grants determine access

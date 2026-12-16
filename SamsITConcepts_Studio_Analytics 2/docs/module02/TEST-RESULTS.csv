@@ -1,0 +1,21 @@
+Case,Lab,Scenario,Classification,Result,Evidence
+M02-001,05,Independent repository initialization and idempotence,Local,PASS,governance-unit-tests.txt; demo-run/demo-audit.json
+M02-002,05,Default dry run and parent repository rejection,Local,PASS,governance-unit-tests.txt
+M02-003,05,Existing origin mismatch rejected,Local,PASS,governance-unit-tests.txt
+M02-004,05,Read-only Bitbucket policy audit on fixture,Simulation,PASS,bitbucket-audit-fixture.txt; governance-unit-tests.txt
+M02-005,05,Actual private repositories groups and permissions,Hosted,PENDING,EXTERNAL-EVIDENCE-CHECKLIST.md
+M02-006,06,Valid Jira-keyed branch and commit,Local,PASS,governance-unit-tests.txt; demo-run/demo-audit.json
+M02-007,06,Invalid branches commit subjects old base and merge commits,Local,PASS,governance-unit-tests.txt
+M02-008,06,Direct main push rejected by disposable Git hook,Simulation,PASS,local-git-demo.txt
+M02-009,06,Independent reviewers approval reset and real CI blocking,Hosted,PENDING,EXTERNAL-EVIDENCE-CHECKLIST.md
+M02-010,07,Annotated SemVer tag and release metadata,Local,PASS,governance-unit-tests.txt; demo-run/release-101.json
+M02-011,07,Reject incorrect tags malformed or missing digests and mode mismatch,Local,PASS,governance-unit-tests.txt
+M02-012,07,Reject release tag deletion,Simulation,PASS,local-git-demo.txt
+M02-013,07,Obtain actual image digests and registry evidence,Later module,PENDING,LAB-11 and LAB-14
+M02-014,08,Two releases promoted through DEV QA PROD simulation,Simulation,PASS,demo-run/demo-audit.json; final lock records
+M02-015,08,Reject skipped upstream unapproved lock edits and invalid historical record,Local,PASS,governance-unit-tests.txt; local-git-demo.txt
+M02-016,08,Restore previous PROD record while QA and DEV unaffected,Simulation,PASS,demo-run/final-prod-release-lock.json; demo-run/gitops-history.txt
+M02-017,08,Real protected GitOps PR and reviewer authority,Hosted,PENDING,EXTERNAL-EVIDENCE-CHECKLIST.md
+M02-018,08,Kustomize render Argo CD sync and Kubernetes recovery,Later module,PENDING,LAB-20 through LAB-24 and LAB-36
+M02-019,01-04,Module 01 backend tests regression,Local,PASS,m01-backend-regression.txt
+M02-020,01-04,Module 01 npm install typecheck production build regression,Local,PASS,m01-frontend-regression.txt
