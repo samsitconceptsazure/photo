@@ -1,0 +1,26 @@
+Looking in links: ../../m03work/wheels-dev
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/annotated_doc-0.0.7-py3-none-any.whl (from -r backend/requirements-dev.lock (line 3))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/annotated_types-0.8.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 4))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/anyio-4.16.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 5))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/certifi-2026.11.20-py3-none-any.whl (from -r backend/requirements-dev.lock (line 6))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/click-8.5.1-py3-none-any.whl (from -r backend/requirements-dev.lock (line 7))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/fastapi-0.141.1-py3-none-any.whl (from -r backend/requirements-dev.lock (line 8))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/h11-0.16.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 9))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/httpcore-1.0.9-py3-none-any.whl (from -r backend/requirements-dev.lock (line 10))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/httpx-0.28.1-py3-none-any.whl (from -r backend/requirements-dev.lock (line 11))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/idna-3.22-py3-none-any.whl (from -r backend/requirements-dev.lock (line 12))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/iniconfig-2.3.1-py3-none-any.whl (from -r backend/requirements-dev.lock (line 13))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/packaging-26.4-py3-none-any.whl (from -r backend/requirements-dev.lock (line 14))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/pluggy-1.7.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 15))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/pydantic-2.13.4-py3-none-any.whl (from -r backend/requirements-dev.lock (line 16))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r backend/requirements-dev.lock (line 17))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/pygments-2.21.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 18))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/pytest-9.2.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 19))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r backend/requirements-dev.lock (line 20))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/starlette-1.10.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 21))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/typing_extensions-4.16.0-py3-none-any.whl (from -r backend/requirements-dev.lock (line 22))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/typing_inspection-0.4.5-py3-none-any.whl (from -r backend/requirements-dev.lock (line 23))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-dev/uvicorn-0.52.1-py3-none-any.whl (from -r backend/requirements-dev.lock (line 24))
+Installing collected packages: typing-extensions, ruff, pygments, pluggy, packaging, iniconfig, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic-core, httpcore, anyio, starlette, pydantic, httpx, fastapi
+
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.141.1 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.22 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pydantic-2.13.4 pydantic-core-2.46.4 pygments-2.21.0 pytest-9.2.0 ruff-0.17.7 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.52.1

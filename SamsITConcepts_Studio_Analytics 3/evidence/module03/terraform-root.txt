@@ -1,0 +1,43 @@
+[0m[1mInitializing modules...[0m
+- ecr in ../../modules/ecr
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/aws versions matching "6.14.0"...
+- Installing hashicorp/aws v6.14.0...
+- Installed hashicorp/aws v6.14.0 (signed by HashiCorp)
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mFailed to load plugin schemas[0m
+[31m│[0m [0m
+[31m│[0m [0m[0mError while loading schemas for plugin components: Failed to obtain
+[31m│[0m [0mprovider schema: Could not load the schema for provider
+[31m│[0m [0mregistry.terraform.io/hashicorp/aws: failed to instantiate provider
+[31m│[0m [0m"registry.terraform.io/hashicorp/aws" to obtain schema: Unrecognized remote
+[31m│[0m [0mplugin message: 
+[31m│[0m [0mFailed to read any lines from plugin's stdout
+[31m│[0m [0mThis usually means
+[31m│[0m [0m  the plugin was not compiled for this architecture,
+[31m│[0m [0m  the plugin is missing dynamic-link libraries necessary to run,
+[31m│[0m [0m  the plugin is not executable by this process due to file permissions, or
+[31m│[0m [0m  the plugin failed to negotiate the initial go-plugin protocol handshake
+[31m│[0m [0m
+[31m│[0m [0mAdditional notes about plugin:
+[31m│[0m [0m  Path: .terraform/providers/registry.terraform.io/hashicorp/aws/6.14.0/linux_amd64/terraform-provider-aws_v6.14.0_x5
+[31m│[0m [0m  Mode: -rwxr-xr-x
+[31m│[0m [0m  Owner: 1000 [agent] (current: 1000 [agent])
+[31m│[0m [0m  Group: 1000 [agent] (current: 1000 [agent])
+[31m│[0m [0m  ELF architecture: EM_X86_64 (current architecture: amd64)
+[31m│[0m [0m..
+[31m╵[0m[0m

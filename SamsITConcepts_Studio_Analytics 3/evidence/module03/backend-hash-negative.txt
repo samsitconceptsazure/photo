@@ -1,0 +1,9 @@
+Looking in links: /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/annotated_doc-0.0.7-py3-none-any.whl (from -r ../m03work/bad-requirements.lock (line 3))
+ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+    annotated-doc==0.0.7 from file:///workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/annotated_doc-0.0.7-py3-none-any.whl (from -r ../m03work/bad-requirements.lock (line 3)):
+        Expected sha256 0000000000000000000000000000000000000000000000000000000000000000
+             Got        6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
+
+
+Expected nonzero result: 1

@@ -1,0 +1,128 @@
+test_gitops_two_approvals (test_bitbucket_audit.AuditTest.test_gitops_two_approvals) ... ok
+test_glob_manual (test_bitbucket_audit.AuditTest.test_glob_manual) ... ok
+test_prevent_auth_redirect (test_bitbucket_audit.AuditTest.test_prevent_auth_redirect) ... ok
+test_snapshot (test_bitbucket_audit.AuditTest.test_snapshot) ... ok
+test_apply_repeat (test_bootstrap.BootstrapTest.test_apply_repeat) ... ok
+test_bad_workspace (test_bootstrap.BootstrapTest.test_bad_workspace) ... ok
+test_dry_run (test_bootstrap.BootstrapTest.test_dry_run) ... ok
+test_existing_origin_preserved (test_bootstrap.BootstrapTest.test_existing_origin_preserved) ... ok
+test_outer_repo_denied (test_bootstrap.BootstrapTest.test_outer_repo_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.139s
+
+OK
+samsitconcepts-studio-analytics: initialize main; configure declared SSH origin
+samsitconcepts-studio-analytics-gitops: initialize main; configure declared SSH origin
+samsitconcepts-studio-analytics-infra: initialize main; configure declared SSH origin
+Applied locally. No commits, pushes or remote connections performed.
+samsitconcepts-studio-analytics: preserve existing Git history; origin unchanged
+samsitconcepts-studio-analytics-gitops: preserve existing Git history; origin unchanged
+samsitconcepts-studio-analytics-infra: preserve existing Git history; origin unchanged
+Applied locally. No commits, pushes or remote connections performed.
+samsitconcepts-studio-analytics: initialize main; origin unchanged
+samsitconcepts-studio-analytics-gitops: initialize main; origin unchanged
+samsitconcepts-studio-analytics-infra: initialize main; origin unchanged
+Plan only; use --apply to initialize locally.
+samsitconcepts-studio-analytics: initialize main; configure declared SSH origin
+samsitconcepts-studio-analytics-gitops: initialize main; configure declared SSH origin
+samsitconcepts-studio-analytics-infra: initialize main; configure declared SSH origin
+Applied locally. No commits, pushes or remote connections performed.
+
+=== samsitconcepts-studio-analytics ===
+test_actual_local_git_plan_no_aws_docker (test_artifact_release.RegistryContractTests.test_actual_local_git_plan_no_aws_docker) ... ok
+test_complete_scan (test_artifact_release.RegistryContractTests.test_complete_scan) ... ok
+test_failed_or_unknown_or_wrong_digest (test_artifact_release.RegistryContractTests.test_failed_or_unknown_or_wrong_digest) ... ok
+test_high_and_critical_block (test_artifact_release.RegistryContractTests.test_high_and_critical_block) ... ok
+test_missing_scan_evidence (test_artifact_release.RegistryContractTests.test_missing_scan_evidence) ... ok
+test_pending_scan (test_artifact_release.RegistryContractTests.test_pending_scan) ... ok
+test_plan_inputs (test_artifact_release.RegistryContractTests.test_plan_inputs) ... ok
+test_registry_digest (test_artifact_release.RegistryContractTests.test_registry_digest) ... ok
+test_registry_scan_config (test_artifact_release.RegistryContractTests.test_registry_scan_config) ... ok
+test_reject_missing_confirmation (test_artifact_release.RegistryContractTests.test_reject_missing_confirmation) ... ok
+test_reject_mutable_base (test_artifact_release.RegistryContractTests.test_reject_mutable_base) ... ok
+test_reject_placeholder_and_default (test_artifact_release.RegistryContractTests.test_reject_placeholder_and_default) ... ok
+test_reject_wrong_prefix (test_artifact_release.RegistryContractTests.test_reject_wrong_prefix) ... ok
+test_release_record_compatible (test_artifact_release.RegistryContractTests.test_release_record_compatible) ... ok
+test_repository_strict_immutable (test_artifact_release.RegistryContractTests.test_repository_strict_immutable) ... ok
+test_retention_policy (test_artifact_release.RegistryContractTests.test_retention_policy) ... ok
+test_dirty (test_release_metadata.ReleaseTests.test_dirty) ... ok
+test_extra_field_denied (test_release_metadata.ReleaseTests.test_extra_field_denied) ... ok
+test_good_release (test_release_metadata.ReleaseTests.test_good_release) ... ok
+test_lightweight (test_release_metadata.ReleaseTests.test_lightweight) ... ok
+test_mutable_tag (test_release_metadata.ReleaseTests.test_mutable_tag) ... ok
+test_registry_placeholder_denied (test_release_metadata.ReleaseTests.test_registry_placeholder_denied) ... ok
+test_registry_reference (test_release_metadata.ReleaseTests.test_registry_reference) ... ok
+test_semver (test_release_metadata.ReleaseTests.test_semver) ... ok
+test_tag_not_head (test_release_metadata.ReleaseTests.test_tag_not_head) ... ok
+test_tag_not_main (test_release_metadata.ReleaseTests.test_tag_not_main) ... ok
+test_tamper_sim_digest (test_release_metadata.ReleaseTests.test_tamper_sim_digest) ... ok
+test_version_mismatch (test_release_metadata.ReleaseTests.test_version_mismatch) ... ok
+test_all_commits_checked (test_source_policy.SourcePolicyTests.test_all_commits_checked) ... ok
+test_bad_branch (test_source_policy.SourcePolicyTests.test_bad_branch) ... ok
+test_bad_sha (test_source_policy.SourcePolicyTests.test_bad_sha) ... ok
+test_bugfix (test_source_policy.SourcePolicyTests.test_bugfix) ... ok
+test_good_feature (test_source_policy.SourcePolicyTests.test_good_feature) ... ok
+test_good_hotfix (test_source_policy.SourcePolicyTests.test_good_hotfix) ... ok
+test_merge_commits_disallowed (test_source_policy.SourcePolicyTests.test_merge_commits_disallowed) ... ok
+test_no_new_commits (test_source_policy.SourcePolicyTests.test_no_new_commits) ... ok
+test_stale_base (test_source_policy.SourcePolicyTests.test_stale_base) ... ok
+test_wrong_destination (test_source_policy.SourcePolicyTests.test_wrong_destination) ... ok
+test_wrong_issue (test_source_policy.SourcePolicyTests.test_wrong_issue) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 1.524s
+
+OK
+
+=== samsitconcepts-studio-analytics-gitops ===
+test_evidence_mode_denied (test_gitops_release.GitOpsTests.test_evidence_mode_denied) ... ok
+test_exact_promotion (test_gitops_release.GitOpsTests.test_exact_promotion) ... ok
+test_feature_cannot_change_lock (test_gitops_release.GitOpsTests.test_feature_cannot_change_lock) ... ok
+test_initial_uninitialized (test_gitops_release.GitOpsTests.test_initial_uninitialized) ... ok
+test_m03_registry_reference_fixture_end_to_end (test_gitops_release.GitOpsTests.test_m03_registry_reference_fixture_end_to_end) ... ok
+test_multi_env_change_denied (test_gitops_release.GitOpsTests.test_multi_env_change_denied) ... ok
+test_noop_denied (test_gitops_release.GitOpsTests.test_noop_denied) ... ok
+test_prior_release_rollback (test_gitops_release.GitOpsTests.test_prior_release_rollback) ... ok
+test_rollback_current_revision_denied (test_gitops_release.GitOpsTests.test_rollback_current_revision_denied) ... ok
+test_rollback_tampered_prior_denied (test_gitops_release.GitOpsTests.test_rollback_tampered_prior_denied) ... ok
+test_rollback_uninitialized_denied (test_gitops_release.GitOpsTests.test_rollback_uninitialized_denied) ... ok
+test_skip_dev_denied (test_gitops_release.GitOpsTests.test_skip_dev_denied) ... ok
+test_supplied_qa_release_denied (test_gitops_release.GitOpsTests.test_supplied_qa_release_denied) ... ok
+test_tamper_qa (test_gitops_release.GitOpsTests.test_tamper_qa) ... ok
+test_all_commits_checked (test_source_policy.SourcePolicyTests.test_all_commits_checked) ... ok
+test_bad_branch (test_source_policy.SourcePolicyTests.test_bad_branch) ... ok
+test_bad_sha (test_source_policy.SourcePolicyTests.test_bad_sha) ... ok
+test_bugfix (test_source_policy.SourcePolicyTests.test_bugfix) ... ok
+test_good_feature (test_source_policy.SourcePolicyTests.test_good_feature) ... ok
+test_good_hotfix (test_source_policy.SourcePolicyTests.test_good_hotfix) ... ok
+test_merge_commits_disallowed (test_source_policy.SourcePolicyTests.test_merge_commits_disallowed) ... ok
+test_no_new_commits (test_source_policy.SourcePolicyTests.test_no_new_commits) ... ok
+test_stale_base (test_source_policy.SourcePolicyTests.test_stale_base) ... ok
+test_wrong_destination (test_source_policy.SourcePolicyTests.test_wrong_destination) ... ok
+test_wrong_issue (test_source_policy.SourcePolicyTests.test_wrong_issue) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.048s
+
+OK
+
+=== samsitconcepts-studio-analytics-infra ===
+test_all_commits_checked (test_source_policy.SourcePolicyTests.test_all_commits_checked) ... ok
+test_bad_branch (test_source_policy.SourcePolicyTests.test_bad_branch) ... ok
+test_bad_sha (test_source_policy.SourcePolicyTests.test_bad_sha) ... ok
+test_bugfix (test_source_policy.SourcePolicyTests.test_bugfix) ... ok
+test_good_feature (test_source_policy.SourcePolicyTests.test_good_feature) ... ok
+test_good_hotfix (test_source_policy.SourcePolicyTests.test_good_hotfix) ... ok
+test_merge_commits_disallowed (test_source_policy.SourcePolicyTests.test_merge_commits_disallowed) ... ok
+test_no_new_commits (test_source_policy.SourcePolicyTests.test_no_new_commits) ... ok
+test_stale_base (test_source_policy.SourcePolicyTests.test_stale_base) ... ok
+test_wrong_destination (test_source_policy.SourcePolicyTests.test_wrong_destination) ... ok
+test_wrong_issue (test_source_policy.SourcePolicyTests.test_wrong_issue) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.709s
+
+OK
+
+Module 02 unit checks completed (offline).

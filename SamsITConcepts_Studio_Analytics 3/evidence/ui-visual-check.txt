@@ -1,0 +1,1 @@
+BLOCKED: local browser check could not run: bundled Chromium headless executable missing; system Chromium wrapper points to absent binary. No screenshot/visual verification claimed.

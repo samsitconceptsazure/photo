@@ -1,0 +1,346 @@
+{
+  "classification": "OFFLINE SIMULATION: no Bitbucket, ECR, Argo or EKS connection; no actual approvals",
+  "events": [
+    {
+      "step": "independent private-local repository initialized",
+      "repository": "samsitconcepts-studio-analytics",
+      "initial_commit": "9d02793e7cf5ea95021953daa88b73247326eb45",
+      "classification": "local bare repo, not Bitbucket"
+    },
+    {
+      "step": "independent private-local repository initialized",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "initial_commit": "a25fa45c8d61314a7c00fbc9fa5f3a9c1fb93fe2",
+      "classification": "local bare repo, not Bitbucket"
+    },
+    {
+      "step": "independent private-local repository initialized",
+      "repository": "samsitconcepts-studio-analytics-infra",
+      "initial_commit": "2ba26be1318498eeef09f84e2b3ac5cbeb373e53",
+      "classification": "local bare repo, not Bitbucket"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-infra",
+      "branch": "chore/SIA-5-owner-notes",
+      "source": "e1848fb367aad4b7bfa947412a848b34fdf8ccb7",
+      "base": "2ba26be1318498eeef09f84e2b3ac5cbeb373e53",
+      "policy": {
+        "result": "PASS",
+        "branch": "chore/SIA-5-owner-notes",
+        "destination": "main",
+        "issue": "SIA-5",
+        "source_commit": "e1848fb367aad4b7bfa947412a848b34fdf8ccb7",
+        "destination_commit": "2ba26be1318498eeef09f84e2b3ac5cbeb373e53",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-infra",
+      "commit": "e1848fb367aad4b7bfa947412a848b34fdf8ccb7",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "direct main push rejected",
+      "source_commit": "ea944a27588cda0b76f7c45dfbcd89b38b507608"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics",
+      "branch": "feature/SIA-7-release-101",
+      "source": "ea944a27588cda0b76f7c45dfbcd89b38b507608",
+      "base": "9d02793e7cf5ea95021953daa88b73247326eb45",
+      "policy": {
+        "result": "PASS",
+        "branch": "feature/SIA-7-release-101",
+        "destination": "main",
+        "issue": "SIA-7",
+        "source_commit": "ea944a27588cda0b76f7c45dfbcd89b38b507608",
+        "destination_commit": "9d02793e7cf5ea95021953daa88b73247326eb45",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics",
+      "commit": "ea944a27588cda0b76f7c45dfbcd89b38b507608",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "release tag deletion rejected",
+      "tag": "v0.1.1"
+    },
+    {
+      "step": "release traceability record generated",
+      "version": "v0.1.1",
+      "source_commit": "ea944a27588cda0b76f7c45dfbcd89b38b507608",
+      "build": 101,
+      "artifact_mode": "simulation"
+    },
+    {
+      "step": "skipping upstream denied"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "branch": "promotion/SIA-8-dev-1",
+      "source": "81ae7d3d83995f5d1941ab57def9b3b5906a104f",
+      "base": "a25fa45c8d61314a7c00fbc9fa5f3a9c1fb93fe2",
+      "policy": {
+        "result": "PASS",
+        "branch": "promotion/SIA-8-dev-1",
+        "destination": "main",
+        "issue": "SIA-8",
+        "source_commit": "81ae7d3d83995f5d1941ab57def9b3b5906a104f",
+        "destination_commit": "a25fa45c8d61314a7c00fbc9fa5f3a9c1fb93fe2",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization",
+        "gitops": "promotion dev validated",
+        "release": "v0.1.1",
+        "artifact_mode": "simulation"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "commit": "81ae7d3d83995f5d1941ab57def9b3b5906a104f",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "branch": "promotion/SIA-8-qa-1",
+      "source": "e2627fd1b4dd15af4ec04720bf53f86930fafcd4",
+      "base": "81ae7d3d83995f5d1941ab57def9b3b5906a104f",
+      "policy": {
+        "result": "PASS",
+        "branch": "promotion/SIA-8-qa-1",
+        "destination": "main",
+        "issue": "SIA-8",
+        "source_commit": "e2627fd1b4dd15af4ec04720bf53f86930fafcd4",
+        "destination_commit": "81ae7d3d83995f5d1941ab57def9b3b5906a104f",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization",
+        "gitops": "promotion qa validated",
+        "release": "v0.1.1",
+        "artifact_mode": "simulation"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "commit": "e2627fd1b4dd15af4ec04720bf53f86930fafcd4",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "branch": "promotion/SIA-8-prod-1",
+      "source": "942ea7e615162f985431715e3c4dde9f7ab0fa81",
+      "base": "e2627fd1b4dd15af4ec04720bf53f86930fafcd4",
+      "policy": {
+        "result": "PASS",
+        "branch": "promotion/SIA-8-prod-1",
+        "destination": "main",
+        "issue": "SIA-8",
+        "source_commit": "942ea7e615162f985431715e3c4dde9f7ab0fa81",
+        "destination_commit": "e2627fd1b4dd15af4ec04720bf53f86930fafcd4",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization",
+        "gitops": "promotion prod validated",
+        "release": "v0.1.1",
+        "artifact_mode": "simulation"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "commit": "942ea7e615162f985431715e3c4dde9f7ab0fa81",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "first release exact digest pair preserved in DEV QA PROD simulation",
+      "first_prod_revision": "942ea7e615162f985431715e3c4dde9f7ab0fa81",
+      "images": {
+        "backend": {
+          "digest": "sha256:b04c27318913e6af1914ee4249d87520b612312f05c09618d6e62f385dd001b8",
+          "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-backend"
+        },
+        "frontend": {
+          "digest": "sha256:742d76340febf40dd6eea71417661cbe24315b93857330360586fe2c2b56a58c",
+          "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-frontend"
+        }
+      }
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics",
+      "branch": "feature/SIA-7-release-102",
+      "source": "ef620480477faa7faa8588feaf5cce927992d9f4",
+      "base": "ea944a27588cda0b76f7c45dfbcd89b38b507608",
+      "policy": {
+        "result": "PASS",
+        "branch": "feature/SIA-7-release-102",
+        "destination": "main",
+        "issue": "SIA-7",
+        "source_commit": "ef620480477faa7faa8588feaf5cce927992d9f4",
+        "destination_commit": "ea944a27588cda0b76f7c45dfbcd89b38b507608",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics",
+      "commit": "ef620480477faa7faa8588feaf5cce927992d9f4",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "release tag deletion rejected",
+      "tag": "v0.1.2"
+    },
+    {
+      "step": "release traceability record generated",
+      "version": "v0.1.2",
+      "source_commit": "ef620480477faa7faa8588feaf5cce927992d9f4",
+      "build": 102,
+      "artifact_mode": "simulation"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "branch": "promotion/SIA-8-dev-2",
+      "source": "4f34c78d3475d4c19961e1e38c98ab66ce0e1596",
+      "base": "942ea7e615162f985431715e3c4dde9f7ab0fa81",
+      "policy": {
+        "result": "PASS",
+        "branch": "promotion/SIA-8-dev-2",
+        "destination": "main",
+        "issue": "SIA-8",
+        "source_commit": "4f34c78d3475d4c19961e1e38c98ab66ce0e1596",
+        "destination_commit": "942ea7e615162f985431715e3c4dde9f7ab0fa81",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization",
+        "gitops": "promotion dev validated",
+        "release": "v0.1.2",
+        "artifact_mode": "simulation"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "commit": "4f34c78d3475d4c19961e1e38c98ab66ce0e1596",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "branch": "promotion/SIA-8-qa-2",
+      "source": "66c4a2f50940282b43f0dcde63b5ce5063a4be84",
+      "base": "4f34c78d3475d4c19961e1e38c98ab66ce0e1596",
+      "policy": {
+        "result": "PASS",
+        "branch": "promotion/SIA-8-qa-2",
+        "destination": "main",
+        "issue": "SIA-8",
+        "source_commit": "66c4a2f50940282b43f0dcde63b5ce5063a4be84",
+        "destination_commit": "4f34c78d3475d4c19961e1e38c98ab66ce0e1596",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization",
+        "gitops": "promotion qa validated",
+        "release": "v0.1.2",
+        "artifact_mode": "simulation"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "commit": "66c4a2f50940282b43f0dcde63b5ce5063a4be84",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "branch": "promotion/SIA-8-prod-2",
+      "source": "4d3350c3793f573fd81524dbf67281e4a0844249",
+      "base": "66c4a2f50940282b43f0dcde63b5ce5063a4be84",
+      "policy": {
+        "result": "PASS",
+        "branch": "promotion/SIA-8-prod-2",
+        "destination": "main",
+        "issue": "SIA-8",
+        "source_commit": "4d3350c3793f573fd81524dbf67281e4a0844249",
+        "destination_commit": "66c4a2f50940282b43f0dcde63b5ce5063a4be84",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization",
+        "gitops": "promotion prod validated",
+        "release": "v0.1.2",
+        "artifact_mode": "simulation"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "commit": "4d3350c3793f573fd81524dbf67281e4a0844249",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "second release promoted unchanged",
+      "second_prod_revision": "4d3350c3793f573fd81524dbf67281e4a0844249",
+      "images": {
+        "backend": {
+          "digest": "sha256:2ab273170d21bf9c4a68e048f67b0f81ba276f3f9e3a44eaef006ba7d29c19d1",
+          "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-backend"
+        },
+        "frontend": {
+          "digest": "sha256:7ae1dcca0f4b1d932cde2d25860e32bb89f77bacbae3226c10251a42ccbc8b3e",
+          "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-frontend"
+        }
+      }
+    },
+    {
+      "step": "PR content gate passed",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "branch": "rollback/SIA-8-prod-restore",
+      "source": "9a2548b2996ea1183c5e09f8ee29a41affacdd18",
+      "base": "4d3350c3793f573fd81524dbf67281e4a0844249",
+      "policy": {
+        "result": "PASS",
+        "branch": "rollback/SIA-8-prod-restore",
+        "destination": "main",
+        "issue": "SIA-8",
+        "source_commit": "9a2548b2996ea1183c5e09f8ee29a41affacdd18",
+        "destination_commit": "4d3350c3793f573fd81524dbf67281e4a0844249",
+        "validated_commits": 1,
+        "scope": "local content policy; not approval or merge authorization",
+        "gitops": "rollback prod validated",
+        "release": "v0.1.1",
+        "artifact_mode": "simulation"
+      }
+    },
+    {
+      "step": "simulated maintainer fast-forward",
+      "repository": "samsitconcepts-studio-analytics-gitops",
+      "commit": "9a2548b2996ea1183c5e09f8ee29a41affacdd18",
+      "approval": "NOT authenticated; offline exercise only"
+    },
+    {
+      "step": "production simulation desired state restored only",
+      "rollback_commit": "9a2548b2996ea1183c5e09f8ee29a41affacdd18",
+      "previous_prod_revision": "942ea7e615162f985431715e3c4dde9f7ab0fa81",
+      "images": {
+        "backend": {
+          "digest": "sha256:b04c27318913e6af1914ee4249d87520b612312f05c09618d6e62f385dd001b8",
+          "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-backend"
+        },
+        "frontend": {
+          "digest": "sha256:742d76340febf40dd6eea71417661cbe24315b93857330360586fe2c2b56a58c",
+          "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-frontend"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Looking in links: /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/annotated_doc-0.0.7-py3-none-any.whl (from -r requirements.lock (line 3))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/annotated_types-0.8.0-py3-none-any.whl (from -r requirements.lock (line 4))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/anyio-4.16.0-py3-none-any.whl (from -r requirements.lock (line 5))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/click-8.5.1-py3-none-any.whl (from -r requirements.lock (line 6))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/fastapi-0.141.1-py3-none-any.whl (from -r requirements.lock (line 7))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/h11-0.16.0-py3-none-any.whl (from -r requirements.lock (line 8))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/idna-3.22-py3-none-any.whl (from -r requirements.lock (line 9))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/pydantic-2.13.4-py3-none-any.whl (from -r requirements.lock (line 10))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r requirements.lock (line 11))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/starlette-1.10.0-py3-none-any.whl (from -r requirements.lock (line 12))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/typing_extensions-4.16.0-py3-none-any.whl (from -r requirements.lock (line 13))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/typing_inspection-0.4.5-py3-none-any.whl (from -r requirements.lock (line 14))
+Processing /workspace/scratch/6f806eeb7233/m03/m03work/wheels-runtime/uvicorn-0.52.1-py3-none-any.whl (from -r requirements.lock (line 15))
+Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, anyio, starlette, pydantic, fastapi
+
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.141.1 h11-0.16.0 idna-3.22 pydantic-2.13.4 pydantic-core-2.46.4 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.52.1
+Runtime lock import verified: 0.141.1 0.52.1
+Dev tools absent in runtime-only venv

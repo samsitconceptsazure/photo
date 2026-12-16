@@ -1,0 +1,4 @@
+Validated YAML syntax and expected policy structure: samsitconcepts-studio-analytics/bitbucket-pipelines.yml
+Validated YAML syntax and expected policy structure: samsitconcepts-studio-analytics-gitops/bitbucket-pipelines.yml
+Validated YAML syntax and expected policy structure: samsitconcepts-studio-analytics-infra/bitbucket-pipelines.yml
+PASS: Python parse, shell syntax, three YAML documents and identical shared policy contracts.
