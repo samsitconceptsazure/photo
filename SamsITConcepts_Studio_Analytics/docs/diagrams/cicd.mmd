@@ -1,0 +1,26 @@
+flowchart LR
+  dev[Developer] --> pr[Protected application PR]
+  pr --> ci[Bitbucket CI]
+  ci --> test[Parallel tests and security]
+  test --> build[Build UI and API once]
+  build --> scan[Scan and generate SBOM]
+  scan -->|pass| oidc[AWS OIDC and STS]
+  oidc --> ecr[Publish ECR immutable images]
+  ecr --> digest[Capture digests / sign and verify]
+  digest --> pr2[GitOps promotion PR]
+  pr2 --> devconf[DEV approved config]
+  devconf --> argo[Argo CD]
+  argo --> devk[DEV EKS]
+  devk --> qa[QA promotion PR]
+  qa --> argoqa[Argo CD QA]
+  argoqa --> qak[QA EKS and regression]
+  qak --> gate[PROD approval]
+  gate --> prod[Approved PROD desired state]
+  prod --> argo2[Argo CD]
+  argo2 --> prodk[PROD simulation EKS]
+  test -->|fail| stop[Stop promotion]
+  scan -->|fail| stop
+  qak -->|fail| stop
+  prodk --> smoke[Health and smoke]
+  smoke -->|fail| revert[Compatibility review + Git revert PR]
+  revert --> gate

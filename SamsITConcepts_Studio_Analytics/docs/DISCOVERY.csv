@@ -1,0 +1,15 @@
+Area,Documented source reference,Lab current status,Action required,Owner
+AWS region,us-east-1,Requires validation,Confirm sandbox account/profile/region,Cloud architect
+VPC and public/private subnets,Existing production reference,Proposed sandbox,Validate CIDR and ownership,Platform engineer
+EKS and namespaces,Production ui/api,Proposed sandbox,Verify supported version/node capacity/namespace isolation,Platform engineer
+ECR,Existing source registry,Proposed sandbox,Confirm names and policy,DevOps
+Bitbucket,Existing source control,Requires external configuration,Create private training repos and verify CI entitlement,DevOps
+Argo CD,Existing prod overlays,Proposed sandbox,Install or obtain approved training destination,Platform engineer
+Terraform state,Unknown,Requires validation,Confirm ownership and state backend before apply,Cloud architect
+Aurora IAM,Existing source auth,Proposed sandbox,Verify private networking and DB role mapping,Database engineer
+Google OIDC,Existing application SSO,Requires external configuration,Create separate training OAuth client,Security engineer
+Secrets and SSM,Regional services,Proposed sandbox,Approve specific config refs,Security engineer
+S3/Bedrock,Existing source integrations,Proposed sandbox,Verify regional model entitlement and object policy,DevOps
+Databricks SQL/AI Gateway,Separate source account,Requires external configuration,Verify training schema warehouse and OAuth,Data engineer
+CloudWatch,Existing source logging,Proposed sandbox,Approve dashboards retention and alerts,SRE
+DEV QA PROD,DEV QA unconfirmed in reference,All isolated lab targets proposed,Confirm separation/budget,Cloud architect

@@ -1,0 +1,1 @@
+No cloud calls. To discover approved sandbox: set AWS_PROFILE, EXPECTED_SANDBOX_ACCOUNT and run samsitconcepts-studio-analytics-infra/scripts/discover.sh --read-only
