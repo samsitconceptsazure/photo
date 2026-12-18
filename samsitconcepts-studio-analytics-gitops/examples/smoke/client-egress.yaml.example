@@ -1,0 +1,32 @@
+# Deliberate temporary test policy. UI smoke pod can reach UI only, not API.
+# Without this policy even its DNS/egress are blocked by default deny.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: temporary-smoke-egress
+  namespace: ui-dev
+spec:
+  podSelector:
+    matchLabels:
+      studio-analytics/test-client: approved
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: studio-analytics-ui
+    ports:
+    - protocol: TCP
+      port: 3000
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

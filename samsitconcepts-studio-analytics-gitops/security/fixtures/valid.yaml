@@ -1,0 +1,21 @@
+# TRAINING FIXTURE ONLY. Never apply.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fixture
+  namespace: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fixture
+  template:
+    metadata:
+      labels:
+        app: fixture
+    spec:
+      containers:
+      - name: api
+        image: example.invalid/backend@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+        securityContext:
+          runAsNonRoot: true

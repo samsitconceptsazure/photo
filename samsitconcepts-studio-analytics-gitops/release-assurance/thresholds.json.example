@@ -1,0 +1,7 @@
+{
+  "window_minutes": 15,
+  "min_requests": 20,
+  "max_target_5xx_ratio": 0.01,
+  "max_elb_5xx": 0,
+  "max_minute_p95_ms": 1000
+}

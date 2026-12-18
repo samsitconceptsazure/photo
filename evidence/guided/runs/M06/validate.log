@@ -1,0 +1,78 @@
+
+--- samsitconcepts-studio-analytics-gitops: test_module06.py | 2026-12-18T13:16:49.667878+00:00 ---
+test_admin_generation (test_module06.AdminTests.test_admin_generation) ... ok
+test_auto_dev_only (test_module06.AdminTests.test_auto_dev_only) ... ok
+test_bootstrap_hooks (test_module06.AdminTests.test_bootstrap_hooks) ... ok
+test_disabled (test_module06.AdminTests.test_disabled) ... ok
+test_groups (test_module06.AdminTests.test_groups) ... ok
+test_mutable_cmp (test_module06.AdminTests.test_mutable_cmp) ... ok
+test_patch (test_module06.AdminTests.test_patch) ... ok
+test_prod_skip_qa (test_module06.AdminTests.test_prod_skip_qa) ... ok
+test_projects_restrict (test_module06.AdminTests.test_projects_restrict) ... ok
+test_repo_credentials (test_module06.AdminTests.test_repo_credentials) ... ok
+test_valid_params (test_module06.AdminTests.test_valid_params) ... ok
+test_wrong_account (test_module06.AdminTests.test_wrong_account) ... ok
+test_wrong_scope (test_module06.AdminTests.test_wrong_scope) ... ok
+test_bad_ticket (test_module06.ApprovalTests.test_bad_ticket) ... ok
+test_empty_reviewers (test_module06.ApprovalTests.test_empty_reviewers) ... ok
+test_missing_approval (test_module06.ApprovalTests.test_missing_approval) ... ok
+test_prod_approval (test_module06.ApprovalTests.test_prod_approval) ... ok
+test_qa_approval (test_module06.ApprovalTests.test_qa_approval) ... ok
+test_rollback_approval (test_module06.ApprovalTests.test_rollback_approval) ... ok
+test_same_reviewer (test_module06.ApprovalTests.test_same_reviewer) ... ok
+test_wrong_bundle (test_module06.ApprovalTests.test_wrong_bundle) ... ok
+test_wrong_environment (test_module06.ApprovalTests.test_wrong_environment) ... ok
+test_wrong_evidence (test_module06.ApprovalTests.test_wrong_evidence) ... ok
+test_wrong_lock (test_module06.ApprovalTests.test_wrong_lock) ... ok
+test_wrong_upstream (test_module06.ApprovalTests.test_wrong_upstream) ... ok
+test_post_hook_positive_and_negative (test_module06.DriftTests.test_post_hook_positive_and_negative) ... ok
+test_selected_drift_detection (test_module06.DriftTests.test_selected_drift_detection) ... ok
+test_bad_application (test_module06.RenderTests.test_bad_application) ... ok
+test_config_tamper (test_module06.RenderTests.test_config_tamper) ... ok
+test_draft_pending (test_module06.RenderTests.test_draft_pending) ... ok
+test_empty_lock (test_module06.RenderTests.test_empty_lock) ... ok
+test_guarded_image_scope (test_module06.RenderTests.test_guarded_image_scope) ... ok
+test_missing_evidence (test_module06.RenderTests.test_missing_evidence) ... ok
+test_pre_hook_run (test_module06.RenderTests.test_pre_hook_run) ... ok
+test_sequence_actual_kustomize (test_module06.RenderTests.test_sequence_actual_kustomize) ... ok
+test_source_symlink (test_module06.RenderTests.test_source_symlink) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 3.521s
+
+OK
+PostSync smoke PASS; private synthetic data, not DB/SSO/ECR validation
+
+exit=0
+
+--- samsitconcepts-studio-analytics-infra: test_argocd_scope.py | 2026-12-18T13:16:53.604026+00:00 ---
+test_empty_namespace_list (test_argocd_scope.TestScope.test_empty_namespace_list) ... ok
+test_existing_owned (test_argocd_scope.TestScope.test_existing_owned) ... ok
+test_prod_unowned (test_argocd_scope.TestScope.test_prod_unowned) ... ok
+test_shared_argocd (test_argocd_scope.TestScope.test_shared_argocd) ... ok
+test_skip_qa (test_argocd_scope.TestScope.test_skip_qa) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+exit=0
+
+--- Argo sequencing and negative policy check | 2026-12-18T13:16:53.830476+00:00 ---
+Summary: 21 resources found in 1 file - Valid: 21, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m168 tests, 168 passed, 0 warnings, 0 failures, 0 exceptions[0m
+Summary: 20 resources found in 1 file - Valid: 20, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m160 tests, 160 passed, 0 warnings, 0 failures, 0 exceptions[0m
+Summary: 20 resources found in 1 file - Valid: 20, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m160 tests, 160 passed, 0 warnings, 0 failures, 0 exceptions[0m
+[31mFAIL[0m - /tmp/tmp.0chnXj1lE9/invalid.yaml - main - Hook image must use approved digest format
+[31mFAIL[0m - /tmp/tmp.0chnXj1lE9/invalid.yaml - main - Hook must run non-root and without token
+
+[31m8 tests, 6 passed, 0 warnings, 2 failures, 0 exceptions[0m
+Fictional sequencing preview and negative policy fixture passed; not deployed
+
+exit=0

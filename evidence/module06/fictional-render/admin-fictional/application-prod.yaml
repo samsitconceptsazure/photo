@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: studio-analytics-prod
+  namespace: argocd
+spec:
+  project: studio-analytics-prod
+  source:
+    repoURL: https://bitbucket.org/fictional/samsitconcepts-studio-analytics-gitops.git
+    targetRevision: main
+    path: .
+    plugin:
+      name: studio-lock-v1
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ui
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=false
+    - RespectIgnoreDifferences=true
+    - FailOnSharedResource=true
+    - PruneLast=true
+  revisionHistoryLimit: 10
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - /spec/replicas

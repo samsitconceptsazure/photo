@@ -1,0 +1,18 @@
+Project 07 / preflight
+(node:4138) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Verify PyYAML lock
+Project 07 / setup
+  Check pinned backend versions
+  Python dependency consistency
+  Check installed Node dependency graph
+  Verify installed frontend lock versions
+Project 07 / implement
+  Secure DEV preview policy checks (fictional profile)
+Project 07 / validate
+  Backend pytest
+  samsitconcepts-studio-analytics-gitops: test_module07.py
+Project 07 / evidence
+Project 07 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=4b721446667b2a55f16f395bfd00099bdd5f8861669bdce7d84e1ad5fb4df3b0
+Private run evidence: .guided-state/M07/6857165bb2bb484db593264b314ae02b

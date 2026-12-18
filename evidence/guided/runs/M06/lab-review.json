@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-21",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "App health, tree, repo policy",
+    "manual": "docs/labs/LAB-21.md"
+  },
+  {
+    "lab": "LAB-22",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Before/after state and events",
+    "manual": "docs/labs/LAB-22.md"
+  },
+  {
+    "lab": "LAB-23",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "PR history, digest equality",
+    "manual": "docs/labs/LAB-23.md"
+  },
+  {
+    "lab": "LAB-24",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Job logs, Argo event sequence",
+    "manual": "docs/labs/LAB-24.md"
+  }
+]

@@ -1,0 +1,9 @@
+digraph CI {
+ graph [rankdir=LR,bgcolor=white,pad=.3,label="SamsITConcepts Studio Analytics | Module 04 — Proposed CI / DevSecOps",labelloc=t,fontname="Arial Bold",fontsize=25,fontcolor="#15304d",nodesep=.35,ranksep=.55];
+ node [shape=box,style="rounded,filled",fillcolor="#e6f5f5",color="#207b83",fontname="Arial",fontsize=14,margin=".17,.11"]; edge [color="#21465b",penwidth=1.5,arrowsize=.8,fontname="Arial",fontsize=11];
+ subgraph cluster_ci {label="BITBUCKET • CI";color="#91abbc";style=rounded; PR [label="Feature / PR"]; validation [label="Parallel gates\nNode 22 | Python 3.12\nTests • Gitleaks • Semgrep • Trivy"]; main [label="Protected main\nApproved tag"]; approve [label="Manual sandbox release",fillcolor="#fff0c3",color="#ac7b13"]; docker [label="Independent UI + API builds\nSmoke • Trivy • Syft"]; PR -> validation -> main -> approve -> docker;}
+ subgraph cluster_aws {label="AWS SANDBOX • us-east-1";color="#91abbc";style=rounded; STS [label="STS OIDC session"]; ECR [label="ECR immutable images\nVerified SHA-256 pair"]; KMS [label="KMS signing key"]; docker -> ECR [label="publish via STS"]; STS -> ECR; KMS -> ECR [label="Cosign",style=dashed];}
+ proof [label="Signed release envelope\nSBOM + scan + digests",fillcolor="#ddf5e2",color="#30834d"]; ECR -> proof; 
+ subgraph cluster_go {label="GITOPS • no production deploy";color="#91abbc";style=rounded; pr [label="Verified DEV-only PR",fillcolor="#fff0c3",color="#ac7b13"]; lock [label="Approved release-lock.json"]; argo [label="Argo CD / EKS\nLater modules",style="rounded,dashed",fillcolor=white]; pr -> lock -> argo [style=dashed];}
+ proof -> pr; approve -> STS [style=dashed,label="OIDC token"]; blocked [label="Any failed mandatory gate\nSTOP • no release metadata",fillcolor="#fde5e5",color="#b13036"]; validation -> blocked [color="#b13036",style=dashed]; docker -> blocked [color="#b13036",style=dashed]; ECR -> blocked [color="#b13036",style=dashed];
+}

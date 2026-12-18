@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "environment": "qa",
+  "decision": "APPROVED",
+  "lock_sha256": "REPLACE_WITH_CANONICAL_LOCK_HASH",
+  "config_sha256": "REPLACE_WITH_TRUSTED_MANIFEST_TREE_HASH",
+  "change_ticket": "REPLACE_WITH_APPROVED_TICKET",
+  "evidence_ref": "REPLACE_WITH_EXACT_LOCK_CHANGE_EVIDENCE_REF",
+  "upstream_validation": "DEV_SMOKE_PASS",
+  "reviewers": ["REPLACE_WITH_INDEPENDENT_QA_REVIEWER", "REPLACE_WITH_RELEASE_REVIEWER"]
+}

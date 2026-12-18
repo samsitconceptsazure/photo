@@ -1,0 +1,12 @@
+PASS static text check: force_destroy\s*=\s*false
+PASS static text check: studio-analytics-migrate
+PASS static text check: s3:GetObjectVersion
+PASS static text check: m08/dev/synthetic/\*
+PASS static text check: DenyInsecureTransport
+PASS static text check: rds-db:connect
+PASS static text check: /studio_analytics_migrate
+PASS static text check: bedrock:InvokeModel
+PASS static text check: foundation-model/
+PASS static text check: block_public_acls\s*=\s*true
+PASS static text check: BucketOwnerEnforced
+No provider schema evaluation or vulnerability scan implied; independent HCL parser not installed.

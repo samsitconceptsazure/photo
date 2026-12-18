@@ -1,0 +1,9 @@
+digraph G {
+ graph [rankdir=LR,bgcolor=white,label="LAB38 | Incident workflow — potential scenarios, not actual incidents",labelloc=t,fontname="Helvetica",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#edf6f5",color="#187b83",fontname="Helvetica",fontsize=11];
+ edge [color="#187b83",fontname="Helvetica",fontsize=10];
+ Detect->Notify->Triage->Freeze->Diagnose;Freeze [label="Stop promotion",fillcolor="#fff3d9",color="#c18b25"];
+ Diagnose->Assess; Assess [shape=diamond,label="Recovery compatible?",fillcolor="#fff3d9",color="#c18b25"];
+ Assess->Fix [label="approved"];Assess->DBA [label="DB / incompatible",color="#b54646"];DBA [label="DBA / dependency owner\nassess recovery",fillcolor="#fbe9e9",color="#b54646"];DBA->Assess [label="review"];
+ Fix [label="Forward fix or\napproved Git revert"];Fix->Validate;Validate->Close [label="verified"];Validate->Diagnose [label="failed",color="#b54646"];Close->Review;Review [label="Post-incident review\nJira follow-ups"];
+}

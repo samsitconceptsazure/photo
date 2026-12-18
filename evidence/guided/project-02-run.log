@@ -1,0 +1,19 @@
+Project 02 / preflight
+(node:67) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Project 02 / setup
+  Initialize or preserve exactly three local repositories
+Project 02 / implement
+  Disposable Git PR/release governance exercise (simulation)
+Project 02 / validate
+  SamsITConcepts_Studio_Analytics: test_bootstrap.py
+  SamsITConcepts_Studio_Analytics: test_bitbucket_audit.py
+  samsitconcepts-studio-analytics: test_source_policy.py
+  samsitconcepts-studio-analytics-gitops: test_source_policy.py
+  samsitconcepts-studio-analytics-infra: test_source_policy.py
+  samsitconcepts-studio-analytics: test_release_metadata.py
+  samsitconcepts-studio-analytics-gitops: test_gitops_release.py
+Project 02 / evidence
+Project 02 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=26d7b78cb0ba9490dd67690482afe70def5746bd7e207fb9dfb27c5dea195960
+Private run evidence: .guided-state/M02/319a56679b3d420cb14f91034413991c

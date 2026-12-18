@@ -1,0 +1,21 @@
+Project 03 / preflight
+(node:2391) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Project 03 / setup
+  Check pinned backend versions
+  Python dependency consistency
+  Check installed Node dependency graph
+  Verify installed frontend lock versions
+Project 03 / implement
+  Frontend lint
+  Frontend test
+  Frontend build
+  Frontend typecheck
+Project 03 / validate
+  Backend pytest
+  samsitconcepts-studio-analytics: test_artifact_release.py
+  Actual loopback app smoke
+Project 03 / evidence
+Project 03 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=f1af20cd7104c58c4c9aee8cb47adeada550e6bcf34641d57dcbfc0b52d103dc
+Private run evidence: .guided-state/M03/764db429acec422b9dab713fa5ce63ef

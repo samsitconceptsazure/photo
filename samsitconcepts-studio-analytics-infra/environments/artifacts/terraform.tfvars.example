@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars locally (ignored). Replace values before any plan.
+allowed_account_id       = "000000000000"
+aws_profile              = "studio-lab-sso"
+region                   = "us-east-1"
+owner                    = "Training"
+name_prefix              = "studio-analytics-lab"
+encryption_type          = "AES256"
+# kms_key_arn            = "..." # existing approved sandbox key ARN, only when KMS selected
+untagged_retention_days  = 14

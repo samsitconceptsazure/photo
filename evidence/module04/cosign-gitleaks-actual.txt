@@ -1,0 +1,32 @@
+GitVersion:    v2.6.1
+Platform:      linux/amd64
+8.28.0
+Private key written to cosign.key
+Public key written to cosign.pub
+Using payload from: manifest.json
+Wrote signature to file manifest.sig
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.
+Verified OK
+Positive detached signature verified (local ephemeral key, no ECR/KMS).
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.
+Error: invalid signature when validating ASN.1 encoded signature
+error during command execution: invalid signature when validating ASN.1 encoded signature
+Negative modified payload rejected.
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:58PM INF scanned ~23 bytes (23 bytes) in 6.76ms
+7:58PM INF no leaks found
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:58PM INF scanned ~72 bytes (72 bytes) in 7.46ms
+7:58PM INF no leaks found

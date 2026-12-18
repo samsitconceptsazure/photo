@@ -1,0 +1,11 @@
+# Fictitious placeholders. Replace every value with approved sandbox inputs.
+allowed_account_id = "000000000000"
+aws_profile = "studio-analytics-sandbox"
+owner = "Training"
+name_prefix = "studio-analytics-lab"
+workspace_slug = "replace-me"
+workspace_uuid = "{00000000-0000-0000-0000-000000000000}"
+repository_uuid = "{00000000-0000-0000-0000-000000000000}"
+deployment_uuid = "{00000000-0000-0000-0000-000000000000}"
+reuse_existing_provider = false
+signing_key_arn = "arn:aws:kms:us-east-1:000000000000:key/00000000-0000-0000-0000-000000000000"

@@ -1,0 +1,1 @@
+terraform fmt -check -recursive exited 0 (formatted all files including mock tests)

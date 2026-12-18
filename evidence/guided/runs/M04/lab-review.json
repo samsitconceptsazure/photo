@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-12",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "SBOM, scan, verification output",
+    "manual": "docs/labs/LAB-12.md"
+  },
+  {
+    "lab": "LAB-13",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Trust policy and sanitized role result",
+    "manual": "docs/labs/LAB-13.md"
+  },
+  {
+    "lab": "LAB-14",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Pipeline logs and release metadata",
+    "manual": "docs/labs/LAB-14.md"
+  },
+  {
+    "lab": "LAB-15",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Policy reports and remediation",
+    "manual": "docs/labs/LAB-15.md"
+  }
+]

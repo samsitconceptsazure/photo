@@ -1,0 +1,23 @@
+{
+  "scope": "PENDING",
+  "environment": "prod",
+  "lock_sha256": "",
+  "revision": "",
+  "start": "",
+  "end": "",
+  "target_health": [],
+  "checks": {
+    "target_mapping": "NOT_RUN",
+    "https": "NOT_RUN",
+    "google_oidc": "NOT_RUN",
+    "critical_read_only_integrations": "NOT_RUN",
+    "waf": "NOT_RUN",
+    "private_backend": "NOT_RUN",
+    "cloudwatch_data_complete": "NOT_RUN"
+  },
+  "request_count": null,
+  "target_5xx": null,
+  "elb_5xx": null,
+  "max_minute_p95_ms": null,
+  "reference": ""
+}

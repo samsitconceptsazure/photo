@@ -1,0 +1,11 @@
+# Official references (reviewed for module design)
+- EKS Pod Identity: https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html
+- IAM role trust: https://docs.aws.amazon.com/eks/latest/userguide/pod-id-role.html
+- Agent: https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html
+- Aurora IAM DB auth: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html
+- IAM database policy: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html
+- ALB OIDC: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html
+- AWS Secrets Manager encryption: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+- Kubernetes NetworkPolicy: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+- AWS Pricing Calculator: https://calculator.aws/
+- Cloud configuration remains unverified; reference diagrams inform design, not claims of deployed assets.

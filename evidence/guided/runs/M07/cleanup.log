@@ -1,0 +1,1 @@
+No cloud deletion. Disposable subprocesses and demo temp dirs are handled by underlying scripts. Retain local evidence, dependencies and any unique image tags for next module. Follow reviewed manual cleanup after Project 10.

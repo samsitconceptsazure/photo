@@ -1,0 +1,1 @@
+BLOCKED: install approved PostgreSQL server binaries on non-root validation runner

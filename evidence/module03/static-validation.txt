@@ -1,0 +1,2 @@
+PASS Python syntax, shell syntax, YAML syntax, Compose private API/static hardening constraints and unchanged shared release contract.
+Final Compose no implicit registry pull; smoke requests already-built exact tags. Static only.

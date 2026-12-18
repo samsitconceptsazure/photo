@@ -1,0 +1,15 @@
+PASS: API probe live
+PASS: UI probe live
+PASS: API probe startup
+PASS: UI probe startup
+PASS: API probe ready
+PASS: UI probe ready
+PASS: UI server-side dependency
+PASS: original dashboard
+PASS: runtime metadata
+PASS: runtime metadata
+PASS: dependency outage
+PASS: UI graceful degradation
+PASS: UI remains ready
+PASS: API recovery
+Host standalone smoke complete; not Docker or AWS deployment.

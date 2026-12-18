@@ -1,0 +1,3 @@
+# Guided runner outputs are private local state, not part of any of the three repos.
+.guided-state/
+.guided-config.json

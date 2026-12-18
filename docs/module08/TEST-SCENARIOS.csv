@@ -1,0 +1,30 @@
+ID,Lab,Scenario,Expected,Validation,Status
+M08-01,29,Alembic revision one,3 synthetic orders and total 468,SQLite actual,Pass
+M08-02,29,Expand revision two and repeat,Nullable column and no duplicate rows,SQLite actual,Pass
+M08-03,29,Automatic downgrade,Rejected,SQLite actual,Pass
+M08-04,29,PostgreSQL advisory lock contention,Second session cannot acquire,Disposable local PG runner,Blocked missing binaries
+M08-05,29,PostgreSQL rollback on failed transaction,Prior revision remains,Disposable local PG runner,Blocked missing binaries
+M08-06,29,PreSync migration digest and role,Exact image and dedicated SA,Kustomize fixture,Pass
+M08-07,29,Wrong role and approval ticket,Reject,GitOps tests,Pass
+M08-08,29,Aurora IAM TLS and actual role,Migration commit and read-only grant,Live sandbox,Pending
+M08-09,29,Backup and incompatible rollback,Stop and DBA assessment,Live sandbox,Pending
+M08-10,30,S3 versioned encrypted round trip,Exact bytes and version,Botocore stub,Pass
+M08-11,30,Versioning suspended,Reject before write,Mock,Pass
+M08-12,30,Corrupt object,Reject,Mock,Pass
+M08-13,30,Bedrock model request,Bounded synthetic prompt and response,Botocore stub,Pass
+M08-14,30,Model malformed response/throttle,Fail closed,Botocore stub,Pass
+M08-15,30,Wrong bucket/model/prefix,Denied,IAM and sandbox,Pending
+M08-16,30,Actual S3/Bedrock positive,Approved results and budget,Live sandbox,Pending
+M08-17,31,Workspace OAuth SQL,Scoped token used,MockTransport,Pass
+M08-18,31,Gold and Silver counts,3 Silver and 2 Gold,MockTransport,Pass
+M08-19,31,Failed truncated or wrong result,Fail closed,MockTransport,Pass
+M08-20,31,Unapproved catalog and bad workspace,Reject,Config tests,Pass
+M08-21,31,Live SQL access and DML denial,Exact read-only data,Live workspace,Pending
+M08-22,32,Separate AI OAuth and valid response,Bounded text,MockTransport,Pass
+M08-23,32,Invalid auth or redirect or malformed response,Fail closed,MockTransport,Pass
+M08-24,32,Wrong endpoint,Reject,Config tests,Pass
+M08-25,32,Live AI endpoint positive and failure,Approved gated inference,Live workspace,Pending
+M08-26,32,Repeated operation,In-process cooldown,Unit test,Pass
+M08-27,29,Private read-only endpoint auth,Unauthenticated 401 and failure 503,HTTP TestClient,Pass
+M08-28,29,QA and PROD secure profile,Rejected,GitOps fixture,Pass
+M08-29,29,Actual PostgreSQL migration plus old reader,Compatibility verified,Disposable local PG runner,Blocked missing binaries

@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-37",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Dashboard screenshots and trace IDs",
+    "manual": "docs/labs/LAB-37.md"
+  },
+  {
+    "lab": "LAB-38",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Incident timelines; prevention notes",
+    "manual": "docs/labs/LAB-38.md"
+  },
+  {
+    "lab": "LAB-39",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Issue export and KPI definitions",
+    "manual": "docs/labs/LAB-39.md"
+  },
+  {
+    "lab": "LAB-40",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Plan/apply logs, sign-off and cost review",
+    "manual": "docs/labs/LAB-40.md"
+  }
+]

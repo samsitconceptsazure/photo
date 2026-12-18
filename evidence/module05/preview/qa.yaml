@@ -1,0 +1,650 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  labels:
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.32
+    pod-security.kubernetes.io/warn: restricted
+    studio-analytics/component: api
+    studio-analytics/environment: qa
+  name: api-qa
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  labels:
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.32
+    pod-security.kubernetes.io/warn: restricted
+    studio-analytics/component: ui
+    studio-analytics/environment: qa
+  name: ui-qa
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-api
+  namespace: api-qa
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-ui
+  namespace: ui-qa
+---
+apiVersion: v1
+data:
+  APP_PROFILE: local-demo
+  ENVIRONMENT: qa
+kind: ConfigMap
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-api-config-tddg5kcmcg
+  namespace: api-qa
+---
+apiVersion: v1
+data:
+  ENVIRONMENT: qa
+  INTERNAL_API_URL: http://studio-analytics-api.api-qa.svc.cluster.local:8000
+kind: ConfigMap
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-ui-config-4f69t25g4g
+  namespace: ui-qa
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-api
+  namespace: api-qa
+spec:
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: studio-analytics-api
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-ui
+  namespace: ui-qa
+spec:
+  ports:
+  - name: http
+    port: 3000
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: studio-analytics-ui
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  labels:
+    app.kubernetes.io/name: studio-analytics-api
+    app.kubernetes.io/part-of: studio-analytics
+  name: studio-analytics-api
+  namespace: api-qa
+spec:
+  minReadySeconds: 10
+  progressDeadlineSeconds: 600
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        studio-analytics/artifact-mode: simulation
+        studio-analytics/build-number: "501"
+        studio-analytics/release-origin: fixture-uninitialized
+        studio-analytics/release-version: v0.5.0
+        studio-analytics/render-mode: preview
+        studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      labels:
+        app.kubernetes.io/name: studio-analytics-api
+        app.kubernetes.io/part-of: studio-analytics
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: studio-analytics-api-config-tddg5kcmcg
+        image: 000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-backend@sha256:275aef3b8e41eb2b4add3180895de0a50e54acc8d854bcdc240c4aa2467cee25
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/live
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 2
+        name: api
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/ready
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 750m
+            memory: 512Mi
+          requests:
+            cpu: 150m
+            memory: 192Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+        startupProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /health/startup
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: studio-analytics-api
+      terminationGracePeriodSeconds: 45
+      topologySpreadConstraints:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-api
+        maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-api
+        maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+      volumes:
+      - emptyDir:
+          sizeLimit: 32Mi
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  labels:
+    app.kubernetes.io/name: studio-analytics-ui
+    app.kubernetes.io/part-of: studio-analytics
+  name: studio-analytics-ui
+  namespace: ui-qa
+spec:
+  minReadySeconds: 10
+  progressDeadlineSeconds: 600
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        studio-analytics/artifact-mode: simulation
+        studio-analytics/build-number: "501"
+        studio-analytics/release-origin: fixture-uninitialized
+        studio-analytics/release-version: v0.5.0
+        studio-analytics/render-mode: preview
+        studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      labels:
+        app.kubernetes.io/name: studio-analytics-ui
+        app.kubernetes.io/part-of: studio-analytics
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: studio-analytics-ui-config-4f69t25g4g
+        image: 000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-frontend@sha256:88a917d716dc1af0b395eb11d6e21faea3ac71c2d117fce0b0068be35a34a00f
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/live
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 2
+        name: ui
+        ports:
+        - containerPort: 3000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/ready
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 750m
+            memory: 512Mi
+          requests:
+            cpu: 150m
+            memory: 192Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+        startupProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /health/startup
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /app/.next/cache
+          name: next-cache
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: studio-analytics-ui
+      terminationGracePeriodSeconds: 45
+      topologySpreadConstraints:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-ui
+        maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-ui
+        maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+      volumes:
+      - emptyDir:
+          sizeLimit: 32Mi
+        name: tmp
+      - emptyDir:
+          sizeLimit: 64Mi
+        name: next-cache
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-api
+  namespace: api-qa
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-ui
+  namespace: ui-qa
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-api
+  namespace: api-qa
+spec:
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+    scaleUp:
+      stabilizationWindowSeconds: 30
+  maxReplicas: 4
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 65
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: studio-analytics-api
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: studio-analytics-ui
+  namespace: ui-qa
+spec:
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+    scaleUp:
+      stabilizationWindowSeconds: 30
+  maxReplicas: 4
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 65
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: studio-analytics-ui
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: allow-dns
+  namespace: api-qa
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: api-from-ui
+  namespace: api-qa
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ui-qa
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: studio-analytics-ui
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: default-deny
+  namespace: api-qa
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: allow-dns
+  namespace: ui-qa
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: default-deny
+  namespace: ui-qa
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: simulation
+    studio-analytics/build-number: "501"
+    studio-analytics/release-origin: fixture-uninitialized
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: preview
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  name: ui-to-api
+  namespace: ui-qa
+spec:
+  egress:
+  - ports:
+    - port: 8000
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: api-qa
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: studio-analytics-api
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+  policyTypes:
+  - Egress

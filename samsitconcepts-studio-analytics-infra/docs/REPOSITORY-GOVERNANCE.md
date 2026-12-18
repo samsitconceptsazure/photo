@@ -1,0 +1,2 @@
+# Infrastructure source control
+Private isolated repo; only designated platform/cloud engineers propose changes, independent cloud/security reviewers, infrastructure owner authorizes merge. No Terraform state, .tfvars, generated plan or credentials committed; .terraform.lock.hcl is intended to be versioned later. M02 PR gate verifies branch, commit and ancestry policy only; no Terraform plan/apply, OIDC, AWS credential or resource changes. Existing resource ownership and state boundary must be reviewed in M10.

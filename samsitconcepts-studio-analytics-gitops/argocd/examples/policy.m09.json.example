@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "dedicated-training-sandbox",
+  "sandbox_account": "REPLACE_WITH_APPROVED_SANDBOX_ACCOUNT",
+  "ecr_prefix": "REPLACE_WITH_LAB11_PREFIX",
+  "public_key_sha256": "REPLACE_WITH_INDEPENDENTLY_APPROVED_FINGERPRINT",
+  "enabled_environments": [
+    "dev"
+  ],
+  "release_assurance": {
+    "version": 1,
+    "role_members": {
+      "product_owner": [
+        "REPLACE_WITH_APPROVED_PRODUCT_OWNER_PRINCIPAL"
+      ],
+      "technical_lead": [
+        "REPLACE_WITH_APPROVED_TECHNICAL_LEAD_PRINCIPAL"
+      ],
+      "security_engineer": [
+        "REPLACE_WITH_APPROVED_SECURITY_ENGINEER_PRINCIPAL"
+      ],
+      "qa_engineer": [
+        "REPLACE_WITH_APPROVED_QA_ENGINEER_PRINCIPAL"
+      ],
+      "database_engineer": [
+        "REPLACE_WITH_APPROVED_DATABASE_ENGINEER_PRINCIPAL"
+      ],
+      "sre": [
+        "REPLACE_WITH_APPROVED_SRE_PRINCIPAL"
+      ],
+      "release_manager": [
+        "REPLACE_WITH_APPROVED_RELEASE_MANAGER_PRINCIPAL"
+      ]
+    }
+  }
+}

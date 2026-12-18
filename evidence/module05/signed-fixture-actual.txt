@@ -1,0 +1,3 @@
+PASS: real Cosign local signed envelope -> guarded Kustomize candidate; fictional registry references only
+PASS: tampered signed evidence blocked, no output
+Ephemeral signing key, fictional records and candidate deleted; no AWS assumed or registry claims

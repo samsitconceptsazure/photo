@@ -1,0 +1,21 @@
+# INTERNAL SANDBOX EDGE template only. Not in any overlay.
+# Use actual observed ALB source private subnet CIDRs, never 0.0.0.0/0.
+# SG and IP-target health policy must be validated on your CNI; IP rewriting
+# may affect enforcement. Restrict source at ALB and target groups as well.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ui-from-reviewed-alb
+  namespace: ui-dev
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: REPLACE_REVIEWED_PRIVATE_ALB_SOURCE_CIDR
+    ports:
+    - protocol: TCP
+      port: 3000

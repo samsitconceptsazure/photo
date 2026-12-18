@@ -1,0 +1,21 @@
+Case,Lab,Scenario,Classification,Observed result,Evidence
+M03-01,09,Exact npm ci on Node22; ESLint10 compatible peers; TypeScript and production build,Actual host,PASS,frontend-node22-validation.txt
+M03-02,09,Fixed path allowlist runtime origin invalid URL and redirect rejection,Actual host,PASS,frontend-node22-validation.txt
+M03-03,09,Standalone UI health and original data and version,Actual host,PASS,standalone-host-smoke.txt
+M03-04,09,API outage UI 503 separate readiness and recovery,Actual host,PASS,standalone-host-smoke.txt
+M03-05,09,Actual Docker UI build UID image size hardening,External,PENDING Docker unavailable,EXTERNAL-EVIDENCE-CHECKLIST.md
+M03-06,10,Hash-locked Python development wheel installation,Actual host,PASS,backend-lock-install.txt
+M03-07,10,Exact runtime-only venv no dev tools,Actual host,PASS,backend-runtime-install.txt
+M03-08,10,Invalid package hash rejected,Actual host,PASS,backend-hash-negative.txt
+M03-09,10,Ruff and eight Python tests including invalid profile,Actual host,PASS,backend-tests.txt
+M03-10,10,Actual Docker API build UID read-only private DNS and no published port,External,PENDING Docker unavailable,EXTERNAL-EVIDENCE-CHECKLIST.md
+M03-11,11,Terraform CLI verified provider checksum init and format,Actual local,PASS,terraform-root.txt; terraform-fmt.txt; toolchain.txt
+M03-12,11,Provider schema validation and mocked Terraform tests,Local tool blocked,BLOCKED plugin socket prohibited,terraform-root-retry.txt
+M03-13,11,Publisher argument guard and approved tag plan with real disposable Git,Actual local,PASS,governance-regression.txt
+M03-14,11,Registry and scan validator positive negative cases,Fictional API fixture,PASS,governance-regression.txt
+M03-15,11,Schema-v1 registry reference exact pair through DEV QA PROD,Fictional GitOps fixture,PASS,governance-regression.txt
+M03-16,11,Actual sandbox Terraform plan/apply and repo settings,External,PENDING no cloud,EXTERNAL-EVIDENCE-CHECKLIST.md
+M03-17,11,Real immutable tag push digest and scan verification,External,PENDING no cloud,EXTERNAL-EVIDENCE-CHECKLIST.md
+M03-18,11,Unauthorized publisher/puller IAM denied and lifecycle preview,External,PENDING no cloud,EXTERNAL-EVIDENCE-CHECKLIST.md
+M03-19,05-08,Module 02 32 event disposable Git promotion and rollback regression,Actual local simulation,PASS,m02-demo-regression.txt
+M03-20,01-08,Existing repository governance regression,Actual local,PASS,governance-regression.txt

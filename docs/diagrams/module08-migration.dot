@@ -1,0 +1,8 @@
+digraph M {
+ graph [rankdir=LR bgcolor=white pad=.25 fontname="Helvetica" label="SamsITConcepts Studio Analytics | LAB29 — Controlled schema deployment" labelloc=t fontsize=22];
+ node [shape=box style="rounded,filled" fillcolor="#E5F7F6" color="#137E83" fontcolor="#19385B" fontname="Helvetica" fontsize=13]; edge [color="#137E83" fontname="Helvetica" fontsize=10];
+ src [label="Schema change\nBitbucket PR"]; test [label="Alembic validation\nDisposable PostgreSQL CI"]; sign [label="Immutable ECR digest\nSigned release evidence"]; gate [label="DBA + release review\nBackup + compatibility" fillcolor="#FFF1D1" color="#C08018"]; git [label="Reviewed GitOps + CMP"]; argo [label="Argo CD PreSync"];
+ subgraph cluster_pre {label="Pre-existing platform prerequisites — private DEV"; color="#19385B"; sa [label="Separate migration SA\nPod Identity + CA + policy"]; job [label="PreSync Job\nMetadata, IAM auth, TLS"]; lock [label="Transaction lock\nExpand revisions"]; db [label="Private Aurora\nCommit + revision verify"]; sa -> job [style=dashed]; job -> lock -> db; }
+ app [label="Backend → Frontend\nRolling rollout"]; smoke [label="PostSync smoke\nApproved read-only probe" fillcolor="#E2F6E7" color="#20884E"]; fail [label="Failure: block rollout\nDBA recovery assessment" fillcolor="#FCE9E9" color="#BE3741"];
+ src -> test -> sign -> gate -> git -> argo -> job; db -> app -> smoke; lock -> fail [color="#BE3741" style=dashed]; db -> fail [color="#BE3741" style=dashed];
+}

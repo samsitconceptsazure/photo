@@ -1,0 +1,8 @@
+digraph G {
+ graph [rankdir=LR bgcolor=white pad=.2 fontname="Helvetica" label="SamsITConcepts Studio Analytics | LAB26–28 — Secure DEV path (proposed)" labelloc=t fontsize=20];
+ node [shape=box style="rounded,filled" fillcolor="#e8f7f7" color="#137e83" fontname="Helvetica" fontsize=12 fontcolor="#17365a"]; edge [color="#137e83" fontname="Helvetica" fontsize=10];
+ user [label="Approved test operator"]; google [label="Google OIDC\nExisting reference design"]; dns [label="Route 53 DNS"]; alb [label="HTTPS ALB + ACM + WAF\nAuth then forward"]; git [label="Reviewed GitOps + trusted CMP"]; argo [label="Argo CD"];
+ subgraph cluster_eks {label="Private EKS application subnets"; color="#17365a"; ui [label="Next.js • ui-dev :3000\nServer-side signed header"]; api [label="FastAPI • api-dev :8000\nES256, signer, issuer, client, exp, sub"]; policy [label="Allowlist + config cache\nFail closed"]; pool [label="Fresh IAM token per connection\nverify-full TLS; bounded pool"]; ui -> api [label="Private HTTP lab only"]; api -> policy; api -> pool; }
+ sm [label="Secrets Manager • AWSCURRENT"]; ssm [label="SSM • SecureString"]; aurora [label="Private Aurora PostgreSQL\nRead-only readiness"]; deny [label="No public backend / no invalid claims" fillcolor="#fff0f0" color="#bd313d"]; gate [label="Approval gate\nInternal TLS required for real data" fillcolor="#fff4d6" color="#b9831b"];
+ user -> dns [label="DNS lookup"]; user -> alb [label="HTTPS"]; google -> alb [label="OIDC"]; alb -> ui [label="Approved private target"]; git -> argo -> ui [style=dashed]; argo -> api [style=dashed]; policy -> sm; policy -> ssm; pool -> aurora [label="TLS"]; user -> deny [style=dashed color="#bd313d"]; deny -> api [arrowhead=tee color="#bd313d"]; gate -> ui [style=dashed];
+}

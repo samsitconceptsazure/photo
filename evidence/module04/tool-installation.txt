@@ -1,0 +1,4 @@
+Gitleaks 8.28.0, Cosign 2.6.1, Syft 1.32.0, Kubeconform 0.7.0, Conftest 0.62.0: official release SHA256 checksum matched downloaded archive/binary.
+Semgrep 1.143.0 and Checkov 3.2.495 installed in separate local venvs; Semgrep initially failed dependency compatibility, retried with pydantic 2.11.9.
+Trivy official release downloads attempted for 0.67.2, 0.65.0, 0.66.0, 0.58.2: HTTP 404 in this environment; no binary used and no vulnerability-results claim.
+Docker and AWS CLI not installed; no AWS credentials or live Bitbucket configuration used.

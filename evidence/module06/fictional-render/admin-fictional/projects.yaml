@@ -1,0 +1,171 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: studio-analytics-dev
+  namespace: argocd
+spec:
+  description: Dedicated training sandbox only
+  sourceRepos:
+  - https://bitbucket.org/fictional/samsitconcepts-studio-analytics-gitops.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: ui-dev
+  - server: https://kubernetes.default.svc
+    namespace: api-dev
+  clusterResourceWhitelist: []
+  clusterResourceBlacklist:
+  - group: '*'
+    kind: '*'
+  namespaceResourceWhitelist:
+  - group: ''
+    kind: ConfigMap
+  - group: ''
+    kind: ServiceAccount
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: Pod
+  - group: apps
+    kind: Deployment
+  - group: apps
+    kind: ReplicaSet
+  - group: autoscaling
+    kind: HorizontalPodAutoscaler
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+  - group: batch
+    kind: Job
+  roles:
+  - name: observer
+    description: Read status and logs only
+    groups:
+    - fictional-observers
+    policies:
+    - p, proj:studio-analytics-dev:observer, applications, get, studio-analytics-dev/studio-analytics-dev,
+      allow
+    - p, proj:studio-analytics-dev:observer, logs, get, studio-analytics-dev/studio-analytics-dev,
+      allow
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: studio-analytics-qa
+  namespace: argocd
+spec:
+  description: Dedicated training sandbox only
+  sourceRepos:
+  - https://bitbucket.org/fictional/samsitconcepts-studio-analytics-gitops.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: ui-qa
+  - server: https://kubernetes.default.svc
+    namespace: api-qa
+  clusterResourceWhitelist: []
+  clusterResourceBlacklist:
+  - group: '*'
+    kind: '*'
+  namespaceResourceWhitelist:
+  - group: ''
+    kind: ConfigMap
+  - group: ''
+    kind: ServiceAccount
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: Pod
+  - group: apps
+    kind: Deployment
+  - group: apps
+    kind: ReplicaSet
+  - group: autoscaling
+    kind: HorizontalPodAutoscaler
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+  - group: batch
+    kind: Job
+  roles:
+  - name: observer
+    description: Read status and logs only
+    groups:
+    - fictional-observers
+    policies:
+    - p, proj:studio-analytics-qa:observer, applications, get, studio-analytics-qa/studio-analytics-qa,
+      allow
+    - p, proj:studio-analytics-qa:observer, logs, get, studio-analytics-qa/studio-analytics-qa,
+      allow
+  - name: operator
+    description: Authorized full sync after release evidence; no override or update
+    groups:
+    - fictional-releasers
+    policies:
+    - p, proj:studio-analytics-qa:operator, applications, get, studio-analytics-qa/studio-analytics-qa,
+      allow
+    - p, proj:studio-analytics-qa:operator, applications, sync, studio-analytics-qa/studio-analytics-qa,
+      allow
+    - p, proj:studio-analytics-qa:operator, logs, get, studio-analytics-qa/studio-analytics-qa,
+      allow
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: studio-analytics-prod
+  namespace: argocd
+spec:
+  description: Dedicated training sandbox only
+  sourceRepos:
+  - https://bitbucket.org/fictional/samsitconcepts-studio-analytics-gitops.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: ui
+  - server: https://kubernetes.default.svc
+    namespace: api
+  clusterResourceWhitelist: []
+  clusterResourceBlacklist:
+  - group: '*'
+    kind: '*'
+  namespaceResourceWhitelist:
+  - group: ''
+    kind: ConfigMap
+  - group: ''
+    kind: ServiceAccount
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: Pod
+  - group: apps
+    kind: Deployment
+  - group: apps
+    kind: ReplicaSet
+  - group: autoscaling
+    kind: HorizontalPodAutoscaler
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+  - group: batch
+    kind: Job
+  roles:
+  - name: observer
+    description: Read status and logs only
+    groups:
+    - fictional-observers
+    policies:
+    - p, proj:studio-analytics-prod:observer, applications, get, studio-analytics-prod/studio-analytics-prod,
+      allow
+    - p, proj:studio-analytics-prod:observer, logs, get, studio-analytics-prod/studio-analytics-prod,
+      allow
+  - name: operator
+    description: Authorized full sync after release evidence; no override or update
+    groups:
+    - fictional-releasers
+    policies:
+    - p, proj:studio-analytics-prod:operator, applications, get, studio-analytics-prod/studio-analytics-prod,
+      allow
+    - p, proj:studio-analytics-prod:operator, applications, sync, studio-analytics-prod/studio-analytics-prod,
+      allow
+    - p, proj:studio-analytics-prod:operator, logs, get, studio-analytics-prod/studio-analytics-prod,
+      allow

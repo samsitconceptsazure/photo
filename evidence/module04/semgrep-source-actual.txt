@@ -1,0 +1,62 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 15 files with 3 Code rules:
+                                                                                                                        
+  Language   Rules   Files          Origin   Rules                                                                      
+ ──────────────────────────        ────────────────                                                                     
+  ts             1       8          Custom       3                                                                      
+  python         2       2                                                                                              
+  js             1       1                                                                                              
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 3
+ • Targets scanned: 11
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 3 rules on 11 files: 0 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
+Actual source scan: 11 targets, 0 findings
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1 file with 3 Code rules:
+  Scanning 1 file with 2 python rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 2
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 2 rules on 1 file: 1 finding.
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                              
+    /tmp/tmp.L0RzMq8zcC/bad.py
+   ❯❯❱ security.sia-python-unsafe-eval
+          Do not evaluate untrusted dynamic code.
+                                                 
+            2┆ return eval(s)
+
+Negative fixture exit=1

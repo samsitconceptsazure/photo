@@ -1,0 +1,8 @@
+digraph G {
+ graph [rankdir=LR,bgcolor=white,label="LAB40 | Independent application and infrastructure delivery",labelloc=t,fontname="Helvetica",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#edf6f5",color="#187b83",fontname="Helvetica",fontsize=11];
+ edge [color="#187b83",fontname="Helvetica",fontsize=10];
+ subgraph cluster_app {label="Application path";color="#b4c4ce";Bitbucket->Tests->Docker->ECR->GitOps->Argo->EKS;}
+ subgraph cluster_infra {label="Infrastructure path (scoped monitoring only)";color="#b4c4ce";Terraform->Validate->Plan->Approve->Apply->Verify;Approve [label="Independent approval\ncommit + plan hash",shape=diamond,fillcolor="#fff3d9",color="#c18b25"];Apply [label="Authorized operator\nexact saved plan"];Plan [label="Terraform plan\nscope guard"];State [label="Encrypted S3 state\nversioning + lockfile"];Plan->State [style=dashed];Apply->State [style=dashed];}
+ Handover [label="Operations handover\nEvidence + KT + sign-off",fillcolor="#e3f4e6",color="#418a50"];EKS->Handover;Verify->Handover;
+}

@@ -1,0 +1,4 @@
+Terraform v1.12.2
+on linux_amd64
++ provider registry.terraform.io/hashicorp/aws v6.14.0
+fmt exit=0

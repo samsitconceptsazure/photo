@@ -1,0 +1,4 @@
+PASS frontend /health
+PASS server-rendered dashboard with synthetic data and $773.00 sales
+PASS backend outage renders controlled UI error
+No browser visual, container, AWS or auth tests performed.

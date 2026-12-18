@@ -1,0 +1,8 @@
+digraph Identity {
+ graph [rankdir=LR,bgcolor=white,pad=.25,label="Module 04 | CI Identity & Trust Boundaries (Proposed sandbox)",labelloc=t,fontname="Arial Bold",fontsize=25,fontcolor="#15304d"];
+ node [shape=box,style="rounded,filled",fillcolor="#edf7f7",color="#207b83",fontname="Arial",fontsize=14,margin=".19,.12"];edge [color="#25495c",penwidth=1.5,fontname="Arial",fontsize=11];
+ subgraph cluster_bb {label="Bitbucket";style=rounded;color="#98a7b5"; pipeline [label="Restricted deployment step\nmain + approved maintainer"]; jwt [label="Short-lived OIDC JWT\nissuer • aud • sub"]; pipeline -> jwt;}
+ subgraph cluster_aws {label="Approved AWS sandbox";color="#98a7b5";style=rounded; oidc [label="IAM OIDC provider"]; sts [label="STS verifies signed JWT\nAssumeRoleWithWebIdentity"]; role [label="Temporary CI role\nrepo UUID + deployment UUID",fillcolor="#dff5e5",color="#368447"]; ecr [label="Two ECR repositories\nPublish/read only"]; kms [label="Exact asymmetric KMS key\nSign / GetPublicKey"]; oidc -> sts -> role; role -> ecr; role -> kms;}
+ jwt -> sts; other [label="Wrong repo / environment\nWrong audience / expired JWT",fillcolor="#fde5e5",color="#b13036"]; denied [label="Denied",fillcolor="#fde5e5",color="#b13036"]; other -> denied [color="#b13036"]; 
+ subgraph cluster_runtime {label="Separate identities — not CI role";color="#98a7b5";style=rounded; user [label="Google OIDC SSO\nApplication users"]; pod [label="EKS Pod Identity\nRuntime workload"]; pull [label="EKS image-pull identity\nNode / execution role"];}
+}

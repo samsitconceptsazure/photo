@@ -1,0 +1,17 @@
+
+# M02: local evidence and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kubeconfig
+__pycache__/
+*.pyc
+.pytest_cache/
+evidence/
+.venv/
+release.env
+release.json.local

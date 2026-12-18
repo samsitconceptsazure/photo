@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: studio-cmp-policy
+  namespace: argocd
+data:
+  policy.json: '{"ecr_prefix": "studio-analytics-fixture", "enabled_environments":
+    ["dev", "qa", "prod"], "public_key_sha256": "561deac1e80a725a2c67a4d7e70db16fef923982637d48240f33398091929722",
+    "sandbox_account": "111111111111", "schema_version": 1, "scope": "dedicated-training-sandbox"}'

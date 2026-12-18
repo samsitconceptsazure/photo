@@ -1,0 +1,12 @@
+digraph G {
+ graph [rankdir=LR,bgcolor=white,fontname="Helvetica",label="LAB37 | Proposed observability — approved sandbox only",labelloc=t,fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#edf6f5",color="#187b83",fontname="Helvetica",fontsize=11];
+ edge [color="#187b83",fontname="Helvetica",fontsize=10];
+ subgraph cluster_ci {label="Delivery evidence (separate systems)";color="#b4c4ce";Bitbucket->ECR [label="signed digest"];GitOps->Argo [label="revision"];Bitbucket->GitOps [label="approved PR"];}
+ subgraph cluster_runtime {label="Existing pattern: private EKS";color="#163a54";UI [label="Next.js / server-side"];API [label="FastAPI / ClusterIP"];UI->API [label="W3C correlation"];API->Data [label="bounded probes"];Data [label="Aurora • S3 • Bedrock\nDatabricks SQL/AI"]; }
+ Argo->UI [label="reconcile"];Argo->API;
+ Collector [label="Proposed approved collector\nEMF stdout / optional OTel"];UI->Collector;API->Collector;
+ Native [label="ALB / Aurora / NAT / S3\nAWS-native metrics"];CW [label="CloudWatch dashboard\nlogs • latency • errors • health"];Collector->CW;Native->CW;
+ SNS [label="Encrypted SNS\nsubscription requires approval",fillcolor="#fff3d9",color="#c18b25"];CW->SNS [label="alarms"];
+ Review [label="SRE: correlate commit / digest\nGitOps and cloud evidence"];SNS->Review;Bitbucket->Review [style=dashed];Argo->Review [style=dashed];
+}

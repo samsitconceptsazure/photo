@@ -1,0 +1,25 @@
+Project 10 / preflight
+(node:5248) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Verify PyYAML lock
+Project 10 / setup
+  Check pinned backend versions
+  Python dependency consistency
+  Check installed Node dependency graph
+  Verify installed frontend lock versions
+Project 10 / implement
+  Frontend lint
+  Frontend test
+  Frontend build
+  Frontend typecheck
+  KPI calculation with empty template (unmeasured values)
+Project 10 / validate
+  All four offline governance/regression suites
+  Backend pytest
+  Backend Ruff
+  Actual loopback app smoke
+  Infrastructure validation script syntax
+Project 10 / evidence
+Project 10 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=ed201688f2709c3500c73da2ab2f6c9657f6e4502c0bd289dc0465290ebc3a5f
+Private run evidence: .guided-state/M10/f900c5b5d477468fbe07c1c400117177

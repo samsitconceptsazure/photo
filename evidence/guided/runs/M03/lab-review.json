@@ -1,0 +1,20 @@
+[
+  {
+    "lab": "LAB-09",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Build logs, lock, scan and smoke",
+    "manual": "docs/labs/LAB-09.md"
+  },
+  {
+    "lab": "LAB-10",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Test report, digest, scan",
+    "manual": "docs/labs/LAB-10.md"
+  },
+  {
+    "lab": "LAB-11",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "ECR lifecycle/policy evidence",
+    "manual": "docs/labs/LAB-11.md"
+  }
+]

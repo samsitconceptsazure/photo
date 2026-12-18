@@ -1,0 +1,3 @@
+{"target": "modules", "passed": 28, "failed": 2, "skipped": 0, "failed_check_ids": ["CKV_AWS_136", "CKV_AWS_136"]}
+{"target": "environments", "passed": 38, "failed": 2, "skipped": 0, "failed_check_ids": ["CKV_AWS_136", "CKV_AWS_136"]}
+Strict gate exit=1

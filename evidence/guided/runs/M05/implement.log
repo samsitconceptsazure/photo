@@ -1,0 +1,24 @@
+
+--- Three local preview overlays with Kubernetes schemas and policy | 2026-12-18T13:15:16.088944+00:00 ---
+dev: preview (fixture-uninitialized), v0.5.0, sha256=1b97b575895665e55644a3a721d0dd49910a8c38844fb423180e31f6a0e8510d; generated only, NOT applied
+Summary: 21 resources found in 1 file - Valid: 21, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m210 tests, 210 passed, 0 warnings, 0 failures, 0 exceptions[0m
+qa: preview (fixture-uninitialized), v0.5.0, sha256=cd4735c7ce505abf7514e13b8b8ce4056b50fdf86ca61c6fffc89ddec80c0265; generated only, NOT applied
+Summary: 20 resources found in 1 file - Valid: 20, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m200 tests, 200 passed, 0 warnings, 0 failures, 0 exceptions[0m
+prod: preview (fixture-uninitialized), v0.5.0, sha256=198f80a0ff4d8880b760d78650ddbe4a07107b346c3bab1d4fb5eba1a441c280; generated only, NOT applied
+Summary: 20 resources found in 1 file - Valid: 20, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m200 tests, 200 passed, 0 warnings, 0 failures, 0 exceptions[0m
+All three preview overlays passed. No deployment performed.
+
+exit=0
+
+--- Signed fixture promotion, tamper rejection | 2026-12-18T13:15:40.777408+00:00 ---
+PASS: real Cosign local signed envelope -> guarded Kustomize candidate; fictional registry references only
+PASS: tampered signed evidence blocked, no output
+Ephemeral signing key, fictional records and candidate deleted; no AWS assumed or registry claims
+
+exit=0

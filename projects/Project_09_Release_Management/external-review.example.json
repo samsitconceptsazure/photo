@@ -1,0 +1,33 @@
+{
+  "module": 9,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-33",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "All applicable actual 25-case validation evidence"
+    },
+    {
+      "lab": "LAB-34",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Distinct approval/signature/release window and reviewed protected PR"
+    },
+    {
+      "lab": "LAB-35",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual controlled sync/rollout/smoke and health evidence"
+    },
+    {
+      "lab": "LAB-36",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual approved rollback or recovery exercise and compatibility review"
+    }
+  ]
+}

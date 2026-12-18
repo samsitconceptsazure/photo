@@ -1,0 +1,45 @@
+
+--- Disposable Git PR/release governance exercise (simulation) | 2026-12-18T13:13:40.243641+00:00 ---
+samsitconcepts-studio-analytics: initialize main; origin unchanged
+samsitconcepts-studio-analytics-gitops: initialize main; origin unchanged
+samsitconcepts-studio-analytics-infra: initialize main; origin unchanged
+Applied locally. No commits, pushes or remote connections performed.
+PASS: independent private-local repository initialized
+PASS: independent private-local repository initialized
+PASS: independent private-local repository initialized
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+EXPECTED REJECTION: SIMULATION: direct updates to main forbidden
+PASS: direct main push rejected
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+EXPECTED REJECTION: SIMULATION: release tag changes/deletion forbidden
+PASS: release tag deletion rejected
+PASS: release traceability record generated
+EXPECTED REJECTION: Upstream not initialized
+PASS: skipping upstream denied
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+PASS: first release exact digest pair preserved in DEV QA PROD simulation
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+EXPECTED REJECTION: SIMULATION: release tag changes/deletion forbidden
+PASS: release tag deletion rejected
+PASS: release traceability record generated
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+PASS: second release promoted unchanged
+PASS: PR content gate passed
+PASS: simulated maintainer fast-forward
+PASS: production simulation desired state restored only
+Complete: 32 recorded events; disposable repositories deleted; evidence in git-3992074604db4ef2af1814cef4285fa8
+
+exit=0

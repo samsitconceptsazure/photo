@@ -1,0 +1,24 @@
+Project 04 / preflight
+(node:2676) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Project 04 / setup
+Project 04 / implement
+  Validate hosted pipeline script syntax
+  Shell syntax ci_backend.sh
+  Shell syntax ci_e2e.sh
+  Shell syntax ci_frontend.sh
+  Shell syntax ci_postgres.sh
+  Shell syntax ci_source.sh
+Project 04 / validate
+  samsitconcepts-studio-analytics: test_module04_security.py
+  samsitconcepts-studio-analytics: test_source_policy.py
+  samsitconcepts-studio-analytics-gitops: test_source_policy.py
+  samsitconcepts-studio-analytics-infra: test_source_policy.py
+  Backend pytest
+  Frontend lint
+  Frontend test
+  Frontend typecheck
+Project 04 / evidence
+Project 04 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=3616680b9d21cbab9711eb81d7ed07f83bb08b8976c1aea4676df8003d99cc6f
+Private run evidence: .guided-state/M04/dc408a3d313f4acc91c5a64b4071a55b

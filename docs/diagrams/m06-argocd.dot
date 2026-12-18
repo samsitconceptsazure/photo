@@ -1,0 +1,40 @@
+digraph CD {
+ graph [bgcolor=white,rankdir=LR,labelloc=t,label="SamsITConcepts Studio Analytics | Module 06 — GitOps Continuous Deployment",fontname="DejaVu Sans",fontsize=20,pad=0.4,nodesep=0.4,ranksep=0.75]
+ node [shape=box,style="rounded,filled",fillcolor="#eff7f8",color="#087f8c",fontname="DejaVu Sans",fontsize=11,margin=0.18]
+ edge [color="#087f8c",fontname="DejaVu Sans",fontsize=10]
+ ci [label="Bitbucket CI\nTest • build • sign"]
+ ecr [label="Amazon ECR\nImmutable UI / API digests",fillcolor="#fff0db",color="#d98a16"]
+ git [label="Protected Bitbucket GitOps main\nRelease locks + approved config"]
+ cust [label="Independent evidence custodian\nM04 signed envelope + QA/PROD approval",color="#d98a16",fillcolor="#fff0db"]
+ subgraph cluster_argo {
+ label="Dedicated Argo CD sandbox instance"; color="#163b5b"; fontname="DejaVu Sans";
+ repo [label="Repository Server\nRead-only Git"]
+ cmp [label="Trusted CMP sidecar\nVerify envelope / scope / approval\nKustomize + waves + hooks"]
+ api [label="API server\nRBAC + sync authorization"]
+ controller [label="Application Controller\nCompare • sync • monitor"]
+ cache [label="Redis / cache\nSupport services"]
+ project [label="AppProjects + Applications\nExact repo / namespace / kinds"]
+ repo -> cmp [label="checkout + app name"]
+ cmp -> controller [label="rendered YAML",style=dashed]
+ api -> project
+ project -> controller
+ cache -> controller [style=dotted,dir=both]
+ cache -> repo [style=dotted,dir=both]
+ }
+ subgraph cluster_eks {
+ label="Approved private EKS training workloads"; color="#163b5b"; fontname="DejaVu Sans";
+ dev [label="DEV ui-dev / api-dev\nAuto sync • self-heal"]
+ qa [label="QA ui-qa / api-qa\nManual approved"]
+ prod [label="PROD simulation ui / api\nManual approved"]
+ }
+ ci -> ecr [label="push"]
+ ci -> git [label="release-lock PR"]
+ git -> repo [label="read"]
+ cust -> cmp [label="read-only evidence",color="#d98a16"]
+ controller -> dev [label="Kubernetes API"]
+ controller -> qa
+ controller -> prod
+ ecr -> dev [label="node pull",style=dotted]
+ ecr -> qa [style=dotted]
+ ecr -> prod [style=dotted]
+}

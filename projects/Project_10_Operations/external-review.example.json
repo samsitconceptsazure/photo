@@ -1,0 +1,33 @@
+{
+  "module": 10,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-37",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual sandbox monitoring, log/digest correlation and alert notification; optional trace validation"
+    },
+    {
+      "lab": "LAB-38",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Approved incident drill and measured recovery"
+    },
+    {
+      "lab": "LAB-39",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Reviewed Jira board and actual KPI data, not invented progress"
+    },
+    {
+      "lab": "LAB-40",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual state/plan/apply protection, cleanup and stakeholder sign-off"
+    }
+  ]
+}

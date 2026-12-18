@@ -1,0 +1,10 @@
+
+--- Check pinned backend versions | 2026-12-18T13:17:29.274973+00:00 ---
+Installed Python versions match all pinned lock entries (not a provenance attestation)
+
+exit=0
+
+--- Python dependency consistency | 2026-12-18T13:17:29.492063+00:00 ---
+No broken requirements found.
+
+exit=0

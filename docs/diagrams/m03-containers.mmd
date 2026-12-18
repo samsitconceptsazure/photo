@@ -1,0 +1,10 @@
+flowchart LR
+ Src[Approved Git commit] --> UI[Next.js deps / verify / standalone]
+ Src --> API[FastAPI wheel lock / Ruff / Pytest / venv]
+ UI --> U[Non-root UI 1000 :3000]
+ API --> A[Non-root API 10001 :8000]
+ B[Browser localhost] --> U
+ subgraph Local[Isolated Docker Compose sandbox]
+ U -->|Server-only HTTP via api service DNS| A
+ A -. no published port .-> Block[Public access prohibited]
+ end

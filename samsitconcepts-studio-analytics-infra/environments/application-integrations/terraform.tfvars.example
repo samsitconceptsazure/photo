@@ -1,0 +1,11 @@
+aws_profile = "REPLACE_SANDBOX_SSO_PROFILE"
+account = "REPLACE_SANDBOX_ACCOUNT"
+owner = "REPLACE_OWNER"
+name_prefix = "studio-analytics-REPLACE"
+cluster_name = "REPLACE_OWNED_CLUSTER"
+enable_migration = false
+cluster_resource_id = null
+bucket_name = null
+bedrock_model_id = null
+databricks_secret_arns = []
+databricks_kms_key_arn = null

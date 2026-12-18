@@ -1,0 +1,64 @@
+
+--- samsitconcepts-studio-analytics-gitops: test_module05.py | 2026-12-18T13:15:54.261169+00:00 ---
+test_mismatched_signed_record (test_module05.GuardTests.test_mismatched_signed_record) ... ok
+test_missing_envelope (test_module05.GuardTests.test_missing_envelope) ... ok
+test_scope_pass (test_module05.GuardTests.test_scope_pass) ... ok
+test_scope_placeholder (test_module05.GuardTests.test_scope_placeholder) ... ok
+test_scope_wrong_account (test_module05.GuardTests.test_scope_wrong_account) ... ok
+test_scope_wrong_prefix (test_module05.GuardTests.test_scope_wrong_prefix) ... ok
+test_sim_blocked (test_module05.GuardTests.test_sim_blocked) ... ok
+test_uninitialized_preview (test_module05.GuardTests.test_uninitialized_preview) ... ok
+test_uninitialized_sandbox (test_module05.GuardTests.test_uninitialized_sandbox) ... ok
+test_locks_render_promote_and_rollback (test_module05.PromotionIntegration.test_locks_render_promote_and_rollback) ... ok
+test_allow_all_network (test_module05.RenderTests.test_allow_all_network) ... ok
+test_backend_external_ip (test_module05.RenderTests.test_backend_external_ip) ... ok
+test_backend_loadbalancer (test_module05.RenderTests.test_backend_loadbalancer) ... ok
+test_classification_change (test_module05.RenderTests.test_classification_change) ... ok
+test_cross_environment_network (test_module05.RenderTests.test_cross_environment_network) ... ok
+test_direct_build_blocked (test_module05.RenderTests.test_direct_build_blocked) ... ok
+test_embedded_secret (test_module05.RenderTests.test_embedded_secret) ... ok
+test_extra_policy (test_module05.RenderTests.test_extra_policy) ... ok
+test_host_network (test_module05.RenderTests.test_host_network) ... ok
+test_hpa_replica_pin (test_module05.RenderTests.test_hpa_replica_pin) ... ok
+test_injected_env (test_module05.RenderTests.test_injected_env) ... ok
+test_mutable_tag (test_module05.RenderTests.test_mutable_tag) ... ok
+test_namespace_cross (test_module05.RenderTests.test_namespace_cross) ... ok
+test_no_hpa_replica_pin (test_module05.RenderTests.test_no_hpa_replica_pin) ... ok
+test_no_tracked_generated_patch (test_module05.RenderTests.test_no_tracked_generated_patch) ... ok
+test_pdb_invalid (test_module05.RenderTests.test_pdb_invalid) ... ok
+test_probe_missing (test_module05.RenderTests.test_probe_missing) ... ok
+test_public_ingress (test_module05.RenderTests.test_public_ingress) ... ok
+test_reproducible_render (test_module05.RenderTests.test_reproducible_render) ... ok
+test_root_escalation (test_module05.RenderTests.test_root_escalation) ... ok
+test_same_immutable_pair (test_module05.RenderTests.test_same_immutable_pair) ... ok
+test_three_actual_renders (test_module05.RenderTests.test_three_actual_renders) ... ok
+test_wrong_digest (test_module05.RenderTests.test_wrong_digest) ... ok
+test_smoke_backend_failure (test_module05.SmokeTests.test_smoke_backend_failure) ... ok
+test_smoke_invalid_port (test_module05.SmokeTests.test_smoke_invalid_port) ... ok
+test_smoke_no_dashboard (test_module05.SmokeTests.test_smoke_no_dashboard) ... ok
+test_smoke_positive (test_module05.SmokeTests.test_smoke_positive) ... ok
+test_smoke_wrong_version (test_module05.SmokeTests.test_smoke_wrong_version) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 7.617s
+
+OK
+
+exit=0
+
+--- samsitconcepts-studio-analytics-infra: test_eks_sandbox.py | 2026-12-18T13:16:02.348365+00:00 ---
+test_expected (test_eks_sandbox.ScopeTests.test_expected) ... ok
+test_owned_namespace (test_eks_sandbox.ScopeTests.test_owned_namespace) ... ok
+test_prod_tag (test_eks_sandbox.ScopeTests.test_prod_tag) ... ok
+test_public_api (test_eks_sandbox.ScopeTests.test_public_api) ... ok
+test_unknown_namespace (test_eks_sandbox.ScopeTests.test_unknown_namespace) ... ok
+test_wrong_account (test_eks_sandbox.ScopeTests.test_wrong_account) ... ok
+test_wrong_ca (test_eks_sandbox.ScopeTests.test_wrong_ca) ... ok
+test_wrong_server (test_eks_sandbox.ScopeTests.test_wrong_server) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+
+exit=0

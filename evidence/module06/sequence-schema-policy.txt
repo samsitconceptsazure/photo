@@ -1,0 +1,14 @@
+Summary: 21 resources found in 1 file - Valid: 21, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m168 tests, 168 passed, 0 warnings, 0 failures, 0 exceptions[0m
+Summary: 20 resources found in 1 file - Valid: 20, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m160 tests, 160 passed, 0 warnings, 0 failures, 0 exceptions[0m
+Summary: 20 resources found in 1 file - Valid: 20, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m160 tests, 160 passed, 0 warnings, 0 failures, 0 exceptions[0m
+[31mFAIL[0m - /tmp/tmp.XkWhTufjQF/invalid.yaml - main - Hook image must use approved digest format
+[31mFAIL[0m - /tmp/tmp.XkWhTufjQF/invalid.yaml - main - Hook must run non-root and without token
+
+[31m8 tests, 6 passed, 0 warnings, 2 failures, 0 exceptions[0m
+Fictional sequencing preview and negative policy fixture passed; not deployed

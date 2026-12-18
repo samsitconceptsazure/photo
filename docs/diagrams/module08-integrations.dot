@@ -1,0 +1,8 @@
+digraph I {
+ graph [rankdir=LR bgcolor=white pad=.25 fontname="Helvetica" label="SamsITConcepts Studio Analytics | LAB30–32 — Approved synthetic integrations" labelloc=t fontsize=22];
+ node [shape=box style="rounded,filled" fillcolor="#E5F7F6" color="#137E83" fontcolor="#19385B" fontname="Helvetica" fontsize=12]; edge [color="#137E83" fontname="Helvetica" fontsize=10];
+ operator [label="Authorized operator\nExplicit private probe"]; gate [label="Reviewed DEV profile\nScoped references + budget" fillcolor="#FFF1D1" color="#C08018"];
+ subgraph cluster_aws {label="Dedicated AWS sandbox (proposed)";color="#19385B"; api [label="Private FastAPI\nPod Identity"]; secret [label="Secrets Manager\nSeparate SQL/AI OAuth secrets"]; ssm [label="SSM approved config"]; s3 [label="Encrypted versioned S3\nSynthetic object + verify"]; bed [label="Bedrock Converse\nFixed prompt, 128 tokens"]; aur [label="Aurora\nRead-only aggregate"]; api -> secret; api -> ssm; api -> s3; api -> bed; api -> aur; }
+ subgraph cluster_dbx {label="Separate Databricks workspace (proposed)";color="#19385B"; sql [label="SQL Warehouse\nSeparate SQL principal"]; data [label="Synthetic Silver / Gold\nCounts 3 / 2"]; ai [label="AI Gateway / approved\nchat endpoint\nSeparate AI principal"]; sql -> data; }
+ api -> sql [label="TLS/OAuth fixed SQL"]; api -> ai [label="TLS/OAuth fixed prompt"]; operator -> gate -> api; result [label="Sanitized status\nValidate response" fillcolor="#E2F6E7" color="#20884E"]; api -> result; bed -> ai [style=dashed arrowhead=tee color="#BE3741" label="No routing/failover"];
+}

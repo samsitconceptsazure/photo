@@ -1,0 +1,13 @@
+Evidence field,Source,Verification status,Who verifies
+Jira issue,PR description / Jira,Proposed examples in simulation; actual Jira link pending,Developer and reviewer
+Source SHA,Git tagged commit,Locally validated,CI
+Pull request ID,Bitbucket merged PR,User supplied; real association not verified,Release manager
+Pipeline build number,Bitbucket build metadata,Local demo synthetic numbers; actual pipeline pending,CI
+SemVer tag,Annotated Git tag on main,Locally validated,Release manager
+Frontend digest,ECR manifest digest,Simulation or registry syntax only; actual ECR pending,CI
+Backend digest,ECR manifest digest,Simulation or registry syntax only; actual ECR pending,CI
+GitOps commit,Git PR history,Local demo captures real local hashes; cloud pending,Platform
+Argo CD revision,Application history,Not implemented,Platform
+Kubernetes Deployment,Running image / imageID,Not implemented; note platform-specific manifest digest may differ from multi-arch index digest,SRE
+SBOM and signatures,Artifact evidence,Not implemented,Security
+Release approval,Bitbucket independent reviewer and release ticket,Local simulation only; cloud pending,Release manager

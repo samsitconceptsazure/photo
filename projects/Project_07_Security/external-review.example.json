@@ -1,0 +1,33 @@
+{
+  "module": 7,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-25",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual scoped Pod Identity and forbidden access check"
+    },
+    {
+      "lab": "LAB-26",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Authorized secrets/config retrieval and denied unrelated access"
+    },
+    {
+      "lab": "LAB-27",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual Aurora TLS/IAM DB login and denial"
+    },
+    {
+      "lab": "LAB-28",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Secure SSO/session, TLS/WAF/private backend proof"
+    }
+  ]
+}

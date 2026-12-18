@@ -1,0 +1,171 @@
+Issue ID,Issue Type,Parent,Linked Story,Sprint,Summary,Owner role,Status,Acceptance Criteria
+EP-01,Epic,,,,Architecture and Foundation,Cloud Architect,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-02,Epic,,,,Repository and Source Control,DevOps Engineer,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-03,Epic,,,,Containerization and ECR,DevOps Engineer,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-04,Epic,,,,CI and DevSecOps,Security Engineer,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-05,Epic,,,,Kubernetes and Configuration,Platform Engineer,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-06,Epic,,,,Argo CD and GitOps,Platform Engineer,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-07,Epic,,,,Identity and Application Security,Security Engineer,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-08,Epic,,,,Database and Integrations,Database / Data Engineer,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-09,Epic,,,,Testing and Production Readiness,QA / Release Manager,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+EP-10,Epic,,,,Operations and Handover,SRE / Release Manager,Backlog,All mapped labs reviewed; required live evidence and acceptance signed.
+US-001,Story,EP-01,,Sprint 1,"As an engineer, I want current-state and target-state architecture so that map existing vs proposed boundaries and private API",Cloud Architect,Backlog,Signed topology and documented unknowns
+TASK-001,Task,EP-01,US-001,Sprint 1,Implement LAB 01: Current-State and Target-State Architecture,Cloud Architect,Backlog,Review topology; verify public route reaches only UI
+SUB-001,Subtask,TASK-001,,Sprint 1,Execute lab checks and capture evidence,Cloud Architect,Backlog,Signed topology and documented unknowns
+SUB-041,Subtask,US-001,,Sprint 1,Review prerequisites and negative test for Current-State and Target-State Architecture,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-002,Story,EP-01,,Sprint 1,"As an engineer, I want end-to-end enterprise ci/cd architecture so that explain commit-to-release and failure gates",Cloud Architect,Backlog,Reviewed flow and trust boundary
+TASK-002,Task,EP-01,US-002,Sprint 1,Implement LAB 02: End-to-End Enterprise CI/CD Architecture,Cloud Architect,Backlog,Trace a fictional commit through same digests; confirm no CI-to-EKS prod path
+SUB-002,Subtask,TASK-002,,Sprint 1,Execute lab checks and capture evidence,Cloud Architect,Backlog,Reviewed flow and trust boundary
+SUB-042,Subtask,US-002,,Sprint 1,Review prerequisites and negative test for End-to-End Enterprise CI/CD Architecture,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-003,Story,EP-01,,Sprint 1,"As an engineer, I want infrastructure discovery and gap analysis so that inventory sandbox and confirm ownership before changes",Cloud Architect,Backlog,"Redacted inventory, gap register"
+TASK-003,Task,EP-01,US-003,Sprint 1,Implement LAB 03: Infrastructure Discovery and Gap Analysis,Cloud Architect,Backlog,Run local preflight; optional read-only AWS discovery
+SUB-003,Subtask,TASK-003,,Sprint 1,Execute lab checks and capture evidence,Cloud Architect,Backlog,"Redacted inventory, gap register"
+SUB-043,Subtask,US-003,,Sprint 1,Review prerequisites and negative test for Infrastructure Discovery and Gap Analysis,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-004,Story,EP-01,,Sprint 1,"As an engineer, I want access governance and responsibility matrix so that propose identity roles and segregation",Cloud Architect,Backlog,Reviewed role matrix
+TASK-004,Task,EP-01,US-004,Sprint 1,Implement LAB 04: Access Governance and Responsibility Matrix,Cloud Architect,Backlog,Approve access request; test unauthorized role denial later
+SUB-004,Subtask,TASK-004,,Sprint 1,Execute lab checks and capture evidence,Cloud Architect,Backlog,Reviewed role matrix
+SUB-044,Subtask,US-004,,Sprint 1,Review prerequisites and negative test for Access Governance and Responsibility Matrix,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-005,Story,EP-02,,Sprint 1,"As an engineer, I want bitbucket repository organization so that create separate app, GitOps and infra repos",DevOps Engineer,Backlog,Repo settings and commit hashes
+TASK-005,Task,EP-02,US-005,Sprint 1,Implement LAB 05: Bitbucket Repository Organization,DevOps Engineer,Backlog,Initialize separate repositories; audit fixture; configure hosted settings manually
+SUB-005,Subtask,TASK-005,,Sprint 1,Execute lab checks and capture evidence,DevOps Engineer,Backlog,Repo settings and commit hashes
+SUB-045,Subtask,US-005,,Sprint 1,Review prerequisites and negative test for Bitbucket Repository Organization,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-006,Story,EP-02,,Sprint 1,"As an engineer, I want git branching and pull request governance so that protected main and peer review",DevOps Engineer,Backlog,PR and branch rules evidence
+TASK-006,Task,EP-02,US-006,Sprint 1,Implement LAB 06: Git Branching and Pull Request Governance,DevOps Engineer,Backlog,"Validate Jira branch, commit, ancestry and PR; simulate direct-main rejection"
+SUB-006,Subtask,TASK-006,,Sprint 1,Execute lab checks and capture evidence,DevOps Engineer,Backlog,PR and branch rules evidence
+SUB-046,Subtask,US-006,,Sprint 1,Review prerequisites and negative test for Git Branching and Pull Request Governance,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-007,Story,EP-02,,Sprint 1,"As an engineer, I want end-to-end release traceability so that tie Jira issue to deployed image and revision",DevOps Engineer,Backlog,Sanitized release record
+TASK-007,Task,EP-02,US-007,Sprint 1,Implement LAB 07: End-to-End Release Traceability,DevOps Engineer,Backlog,Validate annotated SemVer tag; generate two digest records and release.env
+SUB-007,Subtask,TASK-007,,Sprint 1,Execute lab checks and capture evidence,DevOps Engineer,Backlog,Sanitized release record
+SUB-047,Subtask,US-007,,Sprint 1,Review prerequisites and negative test for End-to-End Release Traceability,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-008,Story,EP-02,,Sprint 1,"As an engineer, I want gitops repository and configuration governance so that git desired state and drift handling",DevOps Engineer,Backlog,Git diff/review and revert
+TASK-008,Task,EP-02,US-008,Sprint 1,Implement LAB 08: GitOps Repository and Configuration Governance,DevOps Engineer,Backlog,Promote exact pair DEV to QA to PROD simulation; historical rollback; reject invalid change
+SUB-008,Subtask,TASK-008,,Sprint 1,Execute lab checks and capture evidence,DevOps Engineer,Backlog,Git diff/review and revert
+SUB-048,Subtask,US-008,,Sprint 1,Review prerequisites and negative test for GitOps Repository and Configuration Governance,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-009,Story,EP-03,,Sprint 1,"As an engineer, I want next.js production container lifecycle so that standalone multi-stage non-root UI image",DevOps Engineer,Backlog,"Build logs, lock, scan and smoke"
+TASK-009,Task,EP-03,US-009,Sprint 1,Implement LAB 09: Next.js Production Container Lifecycle,DevOps Engineer,Backlog,Node22 npm ci/lint/test/build/tsc and host standalone HTTP; Docker UID/port/health pending
+SUB-009,Subtask,TASK-009,,Sprint 1,Execute lab checks and capture evidence,DevOps Engineer,Backlog,"Build logs, lock, scan and smoke"
+SUB-049,Subtask,US-009,,Sprint 1,Review prerequisites and negative test for Next.js Production Container Lifecycle,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-010,Story,EP-03,,Sprint 1,"As an engineer, I want fastapi production container lifecycle so that non-root private API with health/version",DevOps Engineer,Backlog,"Test report, digest, scan"
+TASK-010,Task,EP-03,US-010,Sprint 1,Implement LAB 10: FastAPI Production Container Lifecycle,DevOps Engineer,Backlog,"Hash-locked install, Pytest, invalid hash and profile, host probe; Docker UID/health pending"
+SUB-010,Subtask,TASK-010,,Sprint 1,Execute lab checks and capture evidence,DevOps Engineer,Backlog,"Test report, digest, scan"
+SUB-050,Subtask,US-010,,Sprint 1,Review prerequisites and negative test for FastAPI Production Container Lifecycle,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-011,Story,EP-03,,Sprint 1,"As an engineer, I want secure amazon ecr artifact management so that separate UI/API repos and retained approved digests",DevOps Engineer,Backlog,ECR lifecycle/policy evidence
+TASK-011,Task,EP-03,US-011,Sprint 1,Implement LAB 11: Secure Amazon ECR Artifact Management,DevOps Engineer,Backlog,"Terraform init/fmt, mocked contract inputs, Git tag dry run, GitOps fixture; real plan/apply, image push, scan, pulls pending"
+SUB-011,Subtask,TASK-011,,Sprint 1,Execute lab checks and capture evidence,DevOps Engineer,Backlog,ECR lifecycle/policy evidence
+SUB-051,Subtask,US-011,,Sprint 1,Review prerequisites and negative test for Secure Amazon ECR Artifact Management,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-012,Story,EP-04,,Sprint 2,"As an engineer, I want secure container software supply chain so that trusted pinned base and no unapproved critical vulnerabilities",Security Engineer,Backlog,"SBOM, scan, verification output"
+TASK-012,Task,EP-04,US-012,Sprint 2,Implement LAB 12: Secure Container Software Supply Chain,Security Engineer,Backlog,Actual local Gitleaks and Cosign blob sign/tamper; Syft source SBOM; report fixture gates; real image scan/signature pending
+SUB-012,Subtask,TASK-012,,Sprint 2,Execute lab checks and capture evidence,Security Engineer,Backlog,"SBOM, scan, verification output"
+SUB-052,Subtask,US-012,,Sprint 2,Review prerequisites and negative test for Secure Container Software Supply Chain,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-013,Story,EP-04,,Sprint 2,"As an engineer, I want passwordless bitbucket aws oidc authentication so that short-lived CI identity and repo/env restriction",Security Engineer,Backlog,Trust policy and sanitized role result
+TASK-013,Task,EP-04,US-013,Sprint 2,Implement LAB 13: Passwordless Bitbucket AWS OIDC Authentication,Security Engineer,Backlog,OIDC claim fixtures and environment sanitization; Terraform fmt/init; STS trust requires hosted sandbox
+SUB-013,Subtask,TASK-013,,Sprint 2,Execute lab checks and capture evidence,Security Engineer,Backlog,Trust policy and sanitized role result
+SUB-053,Subtask,US-013,,Sprint 2,Review prerequisites and negative test for Passwordless Bitbucket AWS OIDC Authentication,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-014,Story,EP-04,,Sprint 2,"As an engineer, I want automated bitbucket ci pipeline so that parallel PR checks; protected main publication",Security Engineer,Backlog,Pipeline logs and release metadata
+TASK-014,Task,EP-04,US-014,Sprint 2,Implement LAB 14: Automated Bitbucket CI Pipeline,Security Engineer,Backlog,Actual host frontend/backend checks; local GitOps proposal; YAML parse; hosted runner/pipeline external
+SUB-014,Subtask,TASK-014,,Sprint 2,Execute lab checks and capture evidence,Security Engineer,Backlog,Pipeline logs and release metadata
+SUB-054,Subtask,US-014,,Sprint 2,Review prerequisites and negative test for Automated Bitbucket CI Pipeline,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-015,Story,EP-04,,Sprint 2,"As an engineer, I want shift-left devsecops controls so that block unapproved risk; exception with expiry",Security Engineer,Backlog,Policy reports and remediation
+TASK-015,Task,EP-04,US-015,Sprint 2,Implement LAB 15: Shift-Left DevSecOps Controls,Security Engineer,Backlog,"Actual Gitleaks, Semgrep, Checkov, Kubeconform and Conftest fixtures; Trivy unavailable; two distinct ECR KMS policy findings remain open"
+SUB-015,Subtask,TASK-015,,Sprint 2,Execute lab checks and capture evidence,Security Engineer,Backlog,Policy reports and remediation
+SUB-055,Subtask,US-015,,Sprint 2,Review prerequisites and negative test for Shift-Left DevSecOps Controls,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-016,Story,EP-05,,Sprint 2,"As an engineer, I want immutable artifact promotion strategy so that promote same frontend/backend digest",Platform Engineer,Backlog,Git diffs and runtime digests
+TASK-016,Task,EP-05,US-016,Sprint 2,Implement LAB 16: Immutable Artifact Promotion Strategy,Platform Engineer,Backlog,LAB-16.md; exact digest and signed envelope; local promotion/rollback; hosted approval pending
+SUB-016,Subtask,TASK-016,,Sprint 2,Execute lab checks and capture evidence,Platform Engineer,Backlog,Git diffs and runtime digests
+SUB-056,Subtask,US-016,,Sprint 2,Review prerequisites and negative test for Immutable Artifact Promotion Strategy,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-017,Story,EP-05,,Sprint 2,"As an engineer, I want kubernetes application deployment so that deploy UI publicly, backend privately",Platform Engineer,Backlog,"Pod, service and ingress evidence"
+TASK-017,Task,EP-05,US-017,Sprint 2,Implement LAB 17: Kubernetes Application Deployment,Platform Engineer,Backlog,LAB-17.md; review sandbox ownership; render and validate; approved DEV dry run
+SUB-017,Subtask,TASK-017,,Sprint 2,Execute lab checks and capture evidence,Platform Engineer,Backlog,"Pod, service and ingress evidence"
+SUB-057,Subtask,US-017,,Sprint 2,Review prerequisites and negative test for Kubernetes Application Deployment,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-018,Story,EP-05,,Sprint 2,"As an engineer, I want secure application networking so that server-side API forwarding; no public API",Platform Engineer,Backlog,Connectivity and denied-path tests
+TASK-018,Task,EP-05,US-018,Sprint 2,Implement LAB 18: Secure Application Networking,Platform Engineer,Backlog,LAB-18.md; DNS + same-environment UI-to-API; negative access tests
+SUB-018,Subtask,TASK-018,,Sprint 2,Execute lab checks and capture evidence,Platform Engineer,Backlog,Connectivity and denied-path tests
+SUB-058,Subtask,US-018,,Sprint 2,Review prerequisites and negative test for Secure Application Networking,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-019,Story,EP-05,,Sprint 2,"As an engineer, I want eks reliability and self-healing so that replace failed pods; keep ready replicas",Platform Engineer,Backlog,"Events, readiness, measured capacity"
+TASK-019,Task,EP-05,US-019,Sprint 2,Implement LAB 19: EKS Reliability and Self-Healing,Platform Engineer,Backlog,"LAB-19.md; inspect probes and resources; run controlled failure, scaling, rollout tests"
+SUB-019,Subtask,TASK-019,,Sprint 2,Execute lab checks and capture evidence,Platform Engineer,Backlog,"Events, readiness, measured capacity"
+SUB-059,Subtask,US-019,,Sprint 2,Review prerequisites and negative test for EKS Reliability and Self-Healing,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-020,Story,EP-05,,Sprint 2,"As an engineer, I want kustomize configuration management so that reuse base with independent env values",Platform Engineer,Backlog,Rendered manifest validation
+TASK-020,Task,EP-05,US-020,Sprint 2,Implement LAB 20: Kustomize Configuration Management,Platform Engineer,Backlog,LAB-20.md; build three overlays; review isolation and exact digests; test CI
+SUB-020,Subtask,TASK-020,,Sprint 2,Execute lab checks and capture evidence,Platform Engineer,Backlog,Rendered manifest validation
+SUB-060,Subtask,US-020,,Sprint 2,Review prerequisites and negative test for Kustomize Configuration Management,QA Engineer,Backlog,"Document denied or failure path, no unsafe changes, and obtain reviewer sign-off."
+US-021,Story,EP-06,,Sprint 3,"As an engineer, I want argo cd continuous deployment architecture so that restricted destination and read-only Git credentials",Platform Engineer,Backlog,"App health, tree, repo policy"
+TASK-021,Task,EP-06,US-021,Sprint 3,Implement LAB 21: Argo CD Continuous Deployment Architecture,Platform Engineer,Backlog,"LAB-21.md and operator runbook; sandbox-only installation; source, destination, role and read-only repository validation"
+SUB-021,Subtask,TASK-021,,Sprint 3,Execute lab checks and capture evidence,Platform Engineer,Backlog,"App health, tree, repo policy"
+US-022,Story,EP-06,,Sprint 3,"As an engineer, I want gitops reconciliation and drift detection so that authorized demonstration of manual config drift",Platform Engineer,Backlog,Before/after state and events
+TASK-022,Task,EP-06,US-022,Sprint 3,Implement LAB 22: GitOps Reconciliation and Drift Detection,Platform Engineer,Backlog,LAB-22.md; selected drift comparison; approved DEV annotation drill
+SUB-022,Subtask,TASK-022,,Sprint 3,Execute lab checks and capture evidence,Platform Engineer,Backlog,Before/after state and events
+US-023,Story,EP-06,,Sprint 3,"As an engineer, I want controlled multi-environment promotion so that dEV auto, controlled QA and PROD approval",Platform Engineer,Backlog,"PR history, digest equality"
+TASK-023,Task,EP-06,US-023,Sprint 3,Implement LAB 23: Controlled Multi-Environment Promotion,Platform Engineer,Backlog,"LAB-23.md; exact digest, signed evidence, external approval and DEV auto / QA PROD manual sync"
+SUB-023,Subtask,TASK-023,,Sprint 3,Execute lab checks and capture evidence,Platform Engineer,Backlog,"PR history, digest equality"
+US-024,Story,EP-06,,Sprint 3,"As an engineer, I want argo cd sync waves and deployment sequencing so that separate prerequisites; migration fail stops rollout",Platform Engineer,Backlog,"Job logs, Argo event sequence"
+TASK-024,Task,EP-06,US-024,Sprint 3,Implement LAB 24: Argo CD Sync Waves and Deployment Sequencing,Platform Engineer,Backlog,LAB-24.md; separate prereqs; PreSync metadata and PostSync smoke Jobs; real migration LAB29
+SUB-024,Subtask,TASK-024,,Sprint 3,Execute lab checks and capture evidence,Platform Engineer,Backlog,"Job logs, Argo event sequence"
+US-025,Story,EP-07,,Sprint 3,"As an engineer, I want eks pod identity and workload authentication so that scoped app/migration roles separate from CI and image pulls",Security Engineer,Backlog,Redacted association and caller identity; denied tests
+TASK-025,Task,EP-07,US-025,Sprint 3,Implement LAB 25: EKS Pod Identity and Workload Authentication,Security Engineer,Backlog,LAB-25.md; role and association; exact identity checks
+SUB-025,Subtask,TASK-025,,Sprint 3,Execute lab checks and capture evidence,Security Engineer,Backlog,Redacted association and caller identity; denied tests
+US-026,Story,EP-07,,Sprint 3,"As an engineer, I want secrets and runtime configuration management so that read references at runtime; no plaintext secret",Security Engineer,Backlog,Redacted retrieval and rotation evidence
+TASK-026,Task,EP-07,US-026,Sprint 3,Implement LAB 26: Secrets and Runtime Configuration Management,Security Engineer,Backlog,"LAB-26.md; secret/parameter retrieval, caching, rotation and deny"
+SUB-026,Subtask,TASK-026,,Sprint 3,Execute lab checks and capture evidence,Security Engineer,Backlog,Redacted retrieval and rotation evidence
+US-027,Story,EP-07,,Sprint 3,"As an engineer, I want aurora postgresql iam authentication so that fresh IAM tokens for connections; no master secret",Security Engineer,Backlog,"TLS verified live SQL evidence, denied user"
+TASK-027,Task,EP-07,US-027,Sprint 3,Implement LAB 27: Aurora PostgreSQL IAM Authentication,Security Engineer,Backlog,"LAB-27.md; fresh IAM token per new connection, TLS and read-only readiness"
+SUB-027,Subtask,TASK-027,,Sprint 3,Execute lab checks and capture evidence,Security Engineer,Backlog,"TLS verified live SQL evidence, denied user"
+US-028,Story,EP-07,,Sprint 3,"As an engineer, I want end-to-end application security architecture so that authenticate and authorize sessions; layered isolation",Security Engineer,Backlog,Approved edge login and denial; private connectivity and TLS evidence
+TASK-028,Task,EP-07,US-028,Sprint 3,Implement LAB 28: End-to-End Application Security Architecture,Security Engineer,Backlog,"LAB-28.md; ALB signed claim verification; secure profile, egress and private backend"
+SUB-028,Subtask,TASK-028,,Sprint 3,Execute lab checks and capture evidence,Security Engineer,Backlog,Approved edge login and denial; private connectivity and TLS evidence
+US-029,Story,EP-08,,Sprint 3,"As an engineer, I want automated aurora database migration pipeline so that backwards-compatible schema changes and recovery assessment",Database / Data Engineer,Backlog,Revision and lock evidence; backup readiness
+TASK-029,Task,EP-08,US-029,Sprint 3,Implement LAB 29: Automated Aurora Database Migration Pipeline,Database / Data Engineer,Backlog,LAB-29; SQLite migration and guarded mandatory PG runner; PreSync identity and lock
+SUB-029,Subtask,TASK-029,,Sprint 3,Execute lab checks and capture evidence,Database / Data Engineer,Backlog,Revision and lock evidence; backup readiness
+US-030,Story,EP-08,,Sprint 3,"As an engineer, I want amazon s3 and bedrock integration validation so that upload/download, independently call approved model",Database / Data Engineer,Backlog,Versioned object verification and sanitized inference status
+TASK-030,Task,EP-08,US-030,Sprint 3,Implement LAB 30: Amazon S3 and Bedrock Integration Validation,Database / Data Engineer,Backlog,LAB-30; versioned encrypted S3 synthetic round trip and bounded Converse
+SUB-030,Subtask,TASK-030,,Sprint 3,Execute lab checks and capture evidence,Database / Data Engineer,Backlog,Versioned object verification and sanitized inference status
+US-031,Story,EP-08,,Sprint 3,"As an engineer, I want databricks sql warehouse integration so that create synthetic data and read-only app reporting",Database / Data Engineer,Backlog,"Warehouse counts, grants, query history"
+TASK-031,Task,EP-08,US-031,Sprint 3,Implement LAB 31: Databricks SQL Warehouse Integration,Database / Data Engineer,Backlog,LAB-31; scoped M2M OAuth + fixed synthetic Silver/Gold SQL
+SUB-031,Subtask,TASK-031,,Sprint 3,Execute lab checks and capture evidence,Database / Data Engineer,Backlog,"Warehouse counts, grants, query history"
+US-032,Story,EP-08,,Sprint 3,"As an engineer, I want databricks ai gateway integration so that independent LLM integration; validate responses",Database / Data Engineer,Backlog,Usage and response validation evidence
+TASK-032,Task,EP-08,US-032,Sprint 3,Implement LAB 32: Databricks AI Gateway Integration,Database / Data Engineer,Backlog,LAB-32; independent AI OAuth and fixed chat request; approved operator probe
+SUB-032,Subtask,TASK-032,,Sprint 3,Execute lab checks and capture evidence,Database / Data Engineer,Backlog,Usage and response validation evidence
+US-033,Story,EP-09,,Sprint 4,"As an engineer, I want complete automated ci/cd testing strategy so that all 25 scenarios mandatory for applicable profile",QA / Release Manager,Backlog,Test report per ID and revision
+TASK-033,Task,EP-09,US-033,Sprint 4,Implement LAB 33: Complete Automated CI/CD Testing Strategy,QA / Release Manager,Backlog,"LAB33; 25-case matrix, CI host E2E, mandatory PostgreSQL and security gates"
+SUB-033,Subtask,TASK-033,,Sprint 4,Execute lab checks and capture evidence,QA / Release Manager,Backlog,Test report per ID and revision
+US-034,Story,EP-09,,Sprint 4,"As an engineer, I want production release approval and governance so that separate technical/business approval and release window",QA / Release Manager,Backlog,Approvals and linked release record
+TASK-034,Task,EP-09,US-034,Sprint 4,Implement LAB 34: Production Release Approval and Governance,QA / Release Manager,Backlog,"LAB34; evidence hashes, 7 role approvals, exact release/lock/config/envelope, UTC window"
+SUB-034,Subtask,TASK-034,,Sprint 4,Execute lab checks and capture evidence,QA / Release Manager,Backlog,Approvals and linked release record
+US-035,Story,EP-09,,Sprint 4,"As an engineer, I want production deployment and smoke testing so that measure old/new capacity and critical integrations",QA / Release Manager,Backlog,Deployment history and timings
+TASK-035,Task,EP-09,US-035,Sprint 4,Implement LAB 35: Production Deployment and Smoke Testing,QA / Release Manager,Backlog,LAB35; exact Git revision and imageID; full sync health; ALB/CloudWatch threshold review
+SUB-035,Subtask,TASK-035,,Sprint 4,Execute lab checks and capture evidence,QA / Release Manager,Backlog,Deployment history and timings
+US-036,Story,EP-09,,Sprint 4,"As an engineer, I want ci/cd rollback and recovery so that separate app/config/data/external recovery",QA / Release Manager,Backlog,Recovery timings and smoke verification
+TASK-036,Task,EP-09,US-036,Sprint 4,Implement LAB 36: CI/CD Rollback and Recovery,QA / Release Manager,Backlog,"LAB36; prior ancestor/digest recovery, schema compatibility, separate recovery routes"
+SUB-036,Subtask,TASK-036,,Sprint 4,Execute lab checks and capture evidence,QA / Release Manager,Backlog,Recovery timings and smoke verification
+US-037,Story,EP-10,,Sprint 4,"As an engineer, I want end-to-end ci/cd and application observability so that release correlation across services",SRE / Release Manager,Backlog,Dashboard screenshots and trace IDs
+TASK-037,Task,EP-10,US-037,Sprint 4,Implement LAB 37: End-to-End CI/CD and Application Observability,SRE / Release Manager,Backlog,"LAB37 enabled/disabled, redaction, wrong source SHA, host correlation; approved sandbox collector and CloudWatch"
+SUB-037,Subtask,TASK-037,,Sprint 4,Execute lab checks and capture evidence,SRE / Release Manager,Backlog,Dashboard screenshots and trace IDs
+US-038,Story,EP-10,,Sprint 4,"As an engineer, I want ci/cd alerting and incident troubleshooting so that 40 isolated fault scenarios with diagnosis",SRE / Release Manager,Backlog,Incident timelines; prevention notes
+TASK-038,Task,EP-10,US-038,Sprint 4,Implement LAB 38: CI/CD Alerting and Incident Troubleshooting,SRE / Release Manager,Backlog,"LAB38 tabletop all 40 potential faults, hold on unvalidated and incompatible rollback"
+SUB-038,Subtask,TASK-038,,Sprint 4,Execute lab checks and capture evidence,SRE / Release Manager,Backlog,Incident timelines; prevention notes
+US-039,Story,EP-10,,Sprint 4,"As an engineer, I want jira agile delivery and engineering kpis so that build issue map and real metrics formulas",SRE / Release Manager,Backlog,Issue export and KPI definitions
+TASK-039,Task,EP-10,US-039,Sprint 4,Implement LAB 39: Jira Agile Delivery and Engineering KPIs,SRE / Release Manager,Backlog,"LAB39 verify issue counts/hierarchy, KPI fixture and empty inputs"
+SUB-039,Subtask,TASK-039,,Sprint 4,Execute lab checks and capture evidence,SRE / Release Manager,Backlog,Issue export and KPI definitions
+US-040,Story,EP-10,,Sprint 4,"As an engineer, I want infrastructure automation and operational handover so that protected infrastructure changes and final handover",SRE / Release Manager,Backlog,"Plan/apply logs, sign-off and cost review"
+TASK-040,Task,EP-10,US-040,Sprint 4,Implement LAB 40: Infrastructure Automation and Operational Handover,SRE / Release Manager,Backlog,"LAB40 fixture plan scope checks; fmt; external state, plan, apply, drift, handover"
+SUB-040,Subtask,TASK-040,,Sprint 4,Execute lab checks and capture evidence,SRE / Release Manager,Backlog,"Plan/apply logs, sign-off and cost review"
+BUG-001,Bug,EP-04,US-013,Sprint 2,POTENTIAL ONLY: OIDC AccessDenied,SRE / owning engineer,Backlog,"Only create incident after observation. Test unauthorized repository denied, use temporary credentials"
+BUG-002,Bug,EP-04,US-013,Sprint 2,POTENTIAL ONLY: Invalid OIDC trust policy,SRE / owning engineer,Backlog,Only create incident after observation. Negative issuer/audience/repo tests
+BUG-003,Bug,EP-03,US-009,Sprint 1,POTENTIAL ONLY: Docker build failure,SRE / owning engineer,Backlog,Only create incident after observation. Build both images and pinned dependencies
+BUG-004,Bug,EP-03,US-010,Sprint 1,POTENTIAL ONLY: Dependency install failure,SRE / owning engineer,Backlog,Only create incident after observation. Dependency lock checks and clean install
+BUG-005,Bug,EP-04,US-015,Sprint 2,POTENTIAL ONLY: Secret detection failure,SRE / owning engineer,Backlog,Only create incident after observation. Pre-commit scan and protected secret storage
+BUG-006,Bug,EP-04,US-012,Sprint 2,POTENTIAL ONLY: Vulnerable container image,SRE / owning engineer,Backlog,Only create incident after observation. Continuous rescan and evidence gate
+BUG-007,Bug,EP-04,US-012,Sprint 2,POTENTIAL ONLY: Signature verification failure,SRE / owning engineer,Backlog,Only create incident after observation. Independent key custody and mandatory verification
+BUG-008,Bug,EP-03,US-011,Sprint 1,POTENTIAL ONLY: ECR push failure,SRE / owning engineer,Backlog,Only create incident after observation. Test allowed repo and denied unrelated repo
+BUG-009,Bug,EP-03,US-011,Sprint 1,POTENTIAL ONLY: Immutable tag conflict,SRE / owning engineer,Backlog,Only create incident after observation. Immutable tags and unique release ID
+BUG-010,Bug,EP-05,US-016,Sprint 2,POTENTIAL ONLY: Incorrect digest,SRE / owning engineer,Backlog,Only create incident after observation. Verify both digests before promotion
+BUG-011,Bug,EP-05,US-017,Sprint 2,POTENTIAL ONLY: ImagePullBackOff,SRE / owning engineer,Backlog,Only create incident after observation. Test pull identity separate from workload identity
+BUG-012,Bug,EP-05,US-019,Sprint 2,POTENTIAL ONLY: CrashLoopBackOff,SRE / owning engineer,Backlog,Only create incident after observation. Startup probes and staged smoke tests
+BUG-013,Bug,EP-05,US-019,Sprint 2,POTENTIAL ONLY: Pending Pods,SRE / owning engineer,Backlog,Only create incident after observation. Capacity validation before promotion
+BUG-014,Bug,EP-05,US-019,Sprint 2,POTENTIAL ONLY: Failed liveness,SRE / owning engineer,Backlog,Only create incident after observation. Separate startup/liveness/readiness tests
+BUG-015,Bug,EP-05,US-019,Sprint 2,POTENTIAL ONLY: Failed readiness,SRE / owning engineer,Backlog,Only create incident after observation. Readiness-based routing
+BUG-016,Bug,EP-05,US-019,Sprint 2,POTENTIAL ONLY: Resource exhaustion,SRE / owning engineer,Backlog,Only create incident after observation. Load and memory regression tests
+BUG-017,Bug,EP-05,US-019,Sprint 2,POTENTIAL ONLY: HPA scaling issues,SRE / owning engineer,Backlog,Only create incident after observation. Check metrics availability and capacity
+BUG-018,Bug,EP-05,US-018,Sprint 2,POTENTIAL ONLY: Unhealthy ALB targets,SRE / owning engineer,Backlog,Only create incident after observation. Validate target health pre/post release
+BUG-019,Bug,EP-05,US-018,Sprint 2,POTENTIAL ONLY: DNS resolution failure,SRE / owning engineer,Backlog,Only create incident after observation. DNS and internal resolution smoke tests
+BUG-020,Bug,EP-07,US-028,Sprint 3,POTENTIAL ONLY: TLS certificate error,SRE / owning engineer,Backlog,Only create incident after observation. Expiry alert and hostname validation

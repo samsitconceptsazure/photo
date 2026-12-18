@@ -1,0 +1,832 @@
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: studio-analytics-api
+  namespace: api
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: studio-analytics-ui
+  namespace: ui
+---
+apiVersion: v1
+data:
+  APP_PROFILE: local-demo
+  ENVIRONMENT: prod
+kind: ConfigMap
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: studio-analytics-api-config-7gdbkgttkf
+  namespace: api
+---
+apiVersion: v1
+data:
+  ENVIRONMENT: prod
+  INTERNAL_API_URL: http://studio-analytics-api.api.svc.cluster.local:8000
+kind: ConfigMap
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: studio-analytics-ui-config-ght8fkt74c
+  namespace: ui
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: studio-analytics-api
+  namespace: api
+spec:
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: studio-analytics-api
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: studio-analytics-ui
+  namespace: ui
+spec:
+  ports:
+  - name: http
+    port: 3000
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: studio-analytics-ui
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '0'
+  labels:
+    app.kubernetes.io/name: studio-analytics-api
+    app.kubernetes.io/part-of: studio-analytics
+  name: studio-analytics-api
+  namespace: api
+spec:
+  minReadySeconds: 10
+  progressDeadlineSeconds: 600
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        studio-analytics/artifact-mode: registry-reference
+        studio-analytics/build-number: '501'
+        studio-analytics/release-origin: committed-lock
+        studio-analytics/release-version: v0.5.0
+        studio-analytics/render-mode: sandbox
+        studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      labels:
+        app.kubernetes.io/name: studio-analytics-api
+        app.kubernetes.io/part-of: studio-analytics
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: studio-analytics-api-config-7gdbkgttkf
+        image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-fixture-backend@sha256:2222222222222222222222222222222222222222222222222222222222222222
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/live
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 2
+        name: api
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/ready
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 768Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+        startupProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /health/startup
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: studio-analytics-api
+      terminationGracePeriodSeconds: 45
+      topologySpreadConstraints:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-api
+        maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-api
+        maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+      volumes:
+      - emptyDir:
+          sizeLimit: 32Mi
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '1'
+  labels:
+    app.kubernetes.io/name: studio-analytics-ui
+    app.kubernetes.io/part-of: studio-analytics
+  name: studio-analytics-ui
+  namespace: ui
+spec:
+  minReadySeconds: 10
+  progressDeadlineSeconds: 600
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        studio-analytics/artifact-mode: registry-reference
+        studio-analytics/build-number: '501'
+        studio-analytics/release-origin: committed-lock
+        studio-analytics/release-version: v0.5.0
+        studio-analytics/render-mode: sandbox
+        studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      labels:
+        app.kubernetes.io/name: studio-analytics-ui
+        app.kubernetes.io/part-of: studio-analytics
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: studio-analytics-ui-config-ght8fkt74c
+        image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-fixture-frontend@sha256:1111111111111111111111111111111111111111111111111111111111111111
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/live
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 2
+        name: ui
+        ports:
+        - containerPort: 3000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health/ready
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 768Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+        startupProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /health/startup
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /app/.next/cache
+          name: next-cache
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: studio-analytics-ui
+      terminationGracePeriodSeconds: 45
+      topologySpreadConstraints:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-ui
+        maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: studio-analytics-ui
+        maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+      volumes:
+      - emptyDir:
+          sizeLimit: 32Mi
+        name: tmp
+      - emptyDir:
+          sizeLimit: 64Mi
+        name: next-cache
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '2'
+  name: studio-analytics-api
+  namespace: api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '2'
+  name: studio-analytics-ui
+  namespace: ui
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '2'
+  name: studio-analytics-api
+  namespace: api
+spec:
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+    scaleUp:
+      stabilizationWindowSeconds: 30
+  maxReplicas: 6
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 65
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: studio-analytics-api
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '2'
+  name: studio-analytics-ui
+  namespace: ui
+spec:
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+    scaleUp:
+      stabilizationWindowSeconds: 30
+  maxReplicas: 6
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 65
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: studio-analytics-ui
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: allow-dns
+  namespace: api
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: api-from-ui
+  namespace: api
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ui
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: studio-analytics-ui
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-api
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: default-deny
+  namespace: api
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: allow-dns
+  namespace: ui
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: default-deny
+  namespace: ui
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    studio-analytics/artifact-mode: registry-reference
+    studio-analytics/build-number: '501'
+    studio-analytics/release-origin: committed-lock
+    studio-analytics/release-version: v0.5.0
+    studio-analytics/render-mode: sandbox
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    argocd.argoproj.io/sync-wave: '-2'
+  name: ui-to-api
+  namespace: ui
+spec:
+  egress:
+  - ports:
+    - port: 8000
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: api
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: studio-analytics-api
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: studio-analytics-ui
+  policyTypes:
+  - Egress
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: studio-analytics-preflight
+  namespace: api
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: '-1'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    studio-analytics/release-version: v0.5.0
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  template:
+    metadata:
+      labels:
+        studio-analytics/hook: studio-analytics-preflight
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      serviceAccountName: studio-analytics-hooks
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: check
+        image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-fixture-backend@sha256:2222222222222222222222222222222222222222222222222222222222222222
+        imagePullPolicy: IfNotPresent
+        command:
+        - python
+        - -c
+        - 'import os
+
+          expected={''APP_VERSION'': ''0.5.0'', ''GIT_COMMIT'': ''aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'',
+          ''BUILD_NUMBER'': ''501''}
+
+          if any(os.getenv(k)!=v for k,v in expected.items()): raise SystemExit(''release
+          metadata mismatch'')
+
+          print(''PreSync metadata verified; no database operation'')
+
+          '
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          runAsGroup: 10001
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: studio-analytics-smoke
+  namespace: ui
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/sync-wave: '10'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    studio-analytics/release-version: v0.5.0
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  template:
+    metadata:
+      labels:
+        studio-analytics/hook: studio-analytics-smoke
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      serviceAccountName: studio-analytics-hooks
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: check
+        image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-fixture-backend@sha256:2222222222222222222222222222222222222222222222222222222222222222
+        imagePullPolicy: IfNotPresent
+        command:
+        - python
+        - -c
+        - "import json, urllib.request\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n\
+          \    def redirect_request(self,*args,**kwargs): return None\nop=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())\n\
+          base='http://studio-analytics-ui.ui.svc.cluster.local:3000'\ndef get(path):\n\
+          \    with op.open(base+path,timeout=5) as r:\n        if r.status!=200:\
+          \ raise RuntimeError('unhealthy')\n        return r.read(262144)\ndef demand(v):\n\
+          \    if not v: raise RuntimeError('Smoke gate failed')\nfor path in ('/health/startup','/health/live','/health/ready'):\n\
+          \    demand(json.loads(get(path)).get('status') in ('ok','ready'))\nd=json.loads(get('/health/dependencies'))\n\
+          demand(d.get('status')=='ready' and d.get('api')=='ready')\nv=json.loads(get('/version'))\n\
+          demand(v.get('git_commit')=='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' and\
+          \ v.get('version')=='0.5.0' and str(v.get('build_number'))=='501')\nhtml=get('/').decode()\n\
+          demand('API connected' in html and 'SYN-1001' in html and 'API unavailable'\
+          \ not in html)\nprint('PostSync smoke PASS; private synthetic data, not\
+          \ DB/SSO/ECR validation')\n"
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          runAsGroup: 10001
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: studio-analytics-release-window
+  namespace: api
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: '-5'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    studio-analytics/source-commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    studio-analytics/release-version: v0.5.0
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  template:
+    metadata:
+      labels:
+        studio-analytics/hook: studio-analytics-preflight
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      serviceAccountName: studio-analytics-hooks
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: check
+        image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-fixture-backend@sha256:2222222222222222222222222222222222222222222222222222222222222222
+        imagePullPolicy: IfNotPresent
+        command:
+        - python
+        - -c
+        - 'from datetime import datetime, timezone
+
+          now=datetime.now(timezone.utc)
+
+          start=datetime.fromisoformat(''2026-12-18T13:17:17+00:00'')
+
+          end=datetime.fromisoformat(''2026-12-18T14:19:17+00:00'')
+
+          if not start <= now < end: raise SystemExit(''Release window closed'')
+
+          print(''M09 release window open; full sync only'')
+
+          '
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          runAsGroup: 10001
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi

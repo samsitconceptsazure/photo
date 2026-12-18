@@ -1,0 +1,15 @@
+Project 06 / preflight
+(node:3825) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Verify PyYAML lock
+Project 06 / setup
+Project 06 / implement
+  Signed CMP, reconciliation and sync-wave fixture
+Project 06 / validate
+  samsitconcepts-studio-analytics-gitops: test_module06.py
+  samsitconcepts-studio-analytics-infra: test_argocd_scope.py
+  Argo sequencing and negative policy check
+Project 06 / evidence
+Project 06 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=dff4e2c1be0c405d3b8ffa3026202f646977f6a91434f725bdc48d642057f800
+Private run evidence: .guided-state/M06/da7e8c183cd844ea935ce2041995581e

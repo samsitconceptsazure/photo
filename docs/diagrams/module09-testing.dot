@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=0.25,label="Studio Analytics | LAB33 — Quality gates (proposed sandbox)",labelloc=t,fontsize=24,fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#ECF7F7",color="#147D80",fontname="DejaVu Sans",fontsize=13,margin="0.18,0.12"];
+edge [color="#244766",penwidth=1.6,fontname="DejaVu Sans",fontsize=11];
+subgraph cluster_ci {label="Bitbucket CI";color="#183751"; pr[label="Protected PR\nUnit + lint + contract\nSAST / secrets"]; e2e[label="Local host E2E\nDependency outage\ncommit/build-bound artifact"]; build[label="Approved build & scan\nSigned FE + BE digests"]; {rank=same;pr;e2e;build} pr->e2e->build}
+subgraph cluster_qual {label="Independent qualification";color="#183751"; dev[label="DEV proposed\n12 live cases required"];qa[label="QA proposed\n25 live cases required"];prod[label="PROD sandbox only\nProtected release approval",fillcolor="#FFF0CC",color="#C48720"];{rank=same;dev;qa;prod} dev->qa->prod}
+build->dev[label="immutable pair"];
+fail[label="STOP\nFAIL / NOT_RUN / missing evidence",fillcolor="#FCE6E6",color="#B52F36"];
+{pr e2e build dev qa}->fail[style=dashed,color="#B52F36",constraint=false];
+{rank=same;fail;argo}
+argo[label="Argo CD full sync\nEKS (private API)"];prod->argo;
+ok[label="Smoke + metrics\nRelease Manager confirms",fillcolor="#DFF4E5",color="#28884A"];argo->ok;
+}

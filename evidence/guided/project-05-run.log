@@ -1,0 +1,15 @@
+Project 05 / preflight
+(node:3464) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Verify PyYAML lock
+Project 05 / setup
+Project 05 / implement
+  Three local preview overlays with Kubernetes schemas and policy
+  Signed fixture promotion, tamper rejection
+Project 05 / validate
+  samsitconcepts-studio-analytics-gitops: test_module05.py
+  samsitconcepts-studio-analytics-infra: test_eks_sandbox.py
+Project 05 / evidence
+Project 05 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=10e2e1fc197e958f7f9a1b5b888421a2ec43d393526e02a2f3b8088cddedaf99
+Private run evidence: .guided-state/M05/0e2d73a1dbf24e4794b7b20d83628d9b

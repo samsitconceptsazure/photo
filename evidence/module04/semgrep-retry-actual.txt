@@ -1,0 +1,125 @@
+Collecting pydantic==2.11.9
+  Downloading pydantic-2.11.9-py3-none-any.whl.metadata (68 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in ./m04/tooling/semgrep-venv/lib/python3.12/site-packages (from pydantic==2.11.9) (0.8.0)
+Collecting pydantic-core==2.33.2 (from pydantic==2.11.9)
+  Downloading pydantic_core-2.33.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Requirement already satisfied: typing-extensions>=4.12.2 in ./m04/tooling/semgrep-venv/lib/python3.12/site-packages (from pydantic==2.11.9) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.0 in ./m04/tooling/semgrep-venv/lib/python3.12/site-packages (from pydantic==2.11.9) (0.4.5)
+Downloading pydantic-2.11.9-py3-none-any.whl (444 kB)
+Downloading pydantic_core-2.33.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 20.9 MB/s  0:00:00
+Installing collected packages: pydantic-core, pydantic
+  Attempting uninstall: pydantic-core
+    Found existing installation: pydantic_core 2.50.5
+    Uninstalling pydantic_core-2.50.5:
+      Successfully uninstalled pydantic_core-2.50.5
+  Attempting uninstall: pydantic
+    Found existing installation: pydantic 2.14.4
+    Uninstalling pydantic-2.14.4:
+      Successfully uninstalled pydantic-2.14.4
+
+Successfully installed pydantic-2.11.9 pydantic-core-2.33.2
+1.143.0
+RPC response indicated an error: Error handling RPC request:
+Git_wrapper.Git_error("Could not get files from git ls-files: exit 128; command: 'git' '-C' '/workspace/scratch/6f806eeb7233/m04/SamsITConcepts_Studio_Analytics/samsitconcepts-studio-analytics/backend/app' 'ls-files' '-z' '--cached'")
+Raised at Git_wrapper.fatal in file "OSS/libs/git_wrapper/Git_wrapper.ml", line 101, characters 17-38
+Called from Find_targets.git_list_files.(fun) in file "OSS/src/targeting/Find_targets.ml", lines 520-522, characters 17-54
+Called from Stdlib__List.concat_map in file "list.ml", line 286, characters 32-37
+Called from Find_targets.git_list_files in file "OSS/src/targeting/Find_targets.ml", lines 505-532, characters 9-21
+Called from Find_targets.git_list_tracked_files in file "OSS/src/targeting/Find_targets.ml" (inlined), lines 553-554, characters 2-17
+Called from Find_targets.get_targets_for_project in file "OSS/src/targeting/Find_targets.ml", line 804, characters 4-78
+Called from List_.fast_map in file "OSS/libs/collections/List_.ml", line 79, characters 17-20
+Called from Find_targets.get_targets in file "OSS/src/targeting/Find_targets.ml", lines 865-866, characters 2-50
+Called from Core_scan.targets_of_scanning_roots in file "OSS/src/core_scan/Core_scan.ml", line 324, characters 4-63
+Called from Core_scan.get_targets_for_pysemgrep in file "OSS/src/core_scan/Core_scan.ml", line 334, characters 4-44
+Called from RPC.handle_call in file "OSS/src/rpc/RPC.ml", line 118, characters 25-77
+Called from RPC.handle_single_request in file "OSS/src/rpc/RPC.ml", line 171, characters 8-29
+
+Failed to obtain target files from semgrep-core
+RPC response indicated an error: Error handling RPC request:
+Git_wrapper.Git_error("Could not get files from git ls-files: exit 128; command: 'git' '-C' '/workspace/scratch/6f806eeb7233/m04/SamsITConcepts_Studio_Analytics/samsitconcepts-studio-analytics/frontend/lib' 'ls-files' '-z' '--cached'")
+Raised at Git_wrapper.fatal in file "OSS/libs/git_wrapper/Git_wrapper.ml", line 101, characters 17-38
+Called from Find_targets.git_list_files.(fun) in file "OSS/src/targeting/Find_targets.ml", lines 520-522, characters 17-54
+Called from Stdlib__List.concat_map in file "list.ml", line 286, characters 32-37
+Called from Find_targets.git_list_files in file "OSS/src/targeting/Find_targets.ml", lines 505-532, characters 9-21
+Called from Find_targets.git_list_tracked_files in file "OSS/src/targeting/Find_targets.ml" (inlined), lines 553-554, characters 2-17
+Called from Find_targets.get_targets_for_project in file "OSS/src/targeting/Find_targets.ml", line 804, characters 4-78
+Called from List_.fast_map in file "OSS/libs/collections/List_.ml", line 79, characters 17-20
+Called from Find_targets.get_targets in file "OSS/src/targeting/Find_targets.ml", lines 865-866, characters 2-50
+Called from Core_scan.targets_of_scanning_roots in file "OSS/src/core_scan/Core_scan.ml", line 324, characters 4-63
+Called from Core_scan.get_targets_for_pysemgrep in file "OSS/src/core_scan/Core_scan.ml", line 334, characters 4-44
+Called from RPC.handle_call in file "OSS/src/rpc/RPC.ml", line 118, characters 25-77
+Called from RPC.handle_single_request in file "OSS/src/rpc/RPC.ml", line 171, characters 8-29
+
+Failed to obtain target files from semgrep-core
+RPC response indicated an error: Error handling RPC request:
+Git_wrapper.Git_error("Could not get files from git ls-files: exit 128; command: 'git' '-C' '/workspace/scratch/6f806eeb7233/m04/SamsITConcepts_Studio_Analytics/samsitconcepts-studio-analytics/frontend/app' 'ls-files' '-z' '--cached'")
+Raised at Git_wrapper.fatal in file "OSS/libs/git_wrapper/Git_wrapper.ml", line 101, characters 17-38
+Called from Find_targets.git_list_files.(fun) in file "OSS/src/targeting/Find_targets.ml", lines 520-522, characters 17-54
+Called from Stdlib__List.concat_map in file "list.ml", line 286, characters 32-37
+Called from Find_targets.git_list_files in file "OSS/src/targeting/Find_targets.ml", lines 505-532, characters 9-21
+Called from Find_targets.git_list_tracked_files in file "OSS/src/targeting/Find_targets.ml" (inlined), lines 553-554, characters 2-17
+Called from Find_targets.get_targets_for_project in file "OSS/src/targeting/Find_targets.ml", line 804, characters 4-78
+Called from List_.fast_map in file "OSS/libs/collections/List_.ml", line 79, characters 17-20
+Called from Find_targets.get_targets in file "OSS/src/targeting/Find_targets.ml", lines 865-866, characters 2-50
+Called from Core_scan.targets_of_scanning_roots in file "OSS/src/core_scan/Core_scan.ml", line 324, characters 4-63
+Called from Core_scan.get_targets_for_pysemgrep in file "OSS/src/core_scan/Core_scan.ml", line 334, characters 4-44
+Called from RPC.handle_call in file "OSS/src/rpc/RPC.ml", line 118, characters 25-77
+Called from RPC.handle_single_request in file "OSS/src/rpc/RPC.ml", line 171, characters 8-29
+
+Failed to obtain target files from semgrep-core
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 0 files tracked by git with 3 Code rules:
+  Nothing to scan.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 3
+ • Targets scanned: 0
+ • Parsed lines: an unknown percentage
+ • No ignore information available
+Ran 3 rules on 0 files: 0 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1 file tracked by git with 3 Code rules:
+  Scanning 1 file with 2 python rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 2
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 2 rules on 1 file: 1 finding.
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                              
+    /tmp/tmp.SMssY4K23P/bad.py
+   ❯❯❱ security.sia-python-unsafe-eval
+          Do not evaluate untrusted dynamic code.
+                                                 
+            2┆ return eval(s)
+
+Synthetic evaluation exit=1

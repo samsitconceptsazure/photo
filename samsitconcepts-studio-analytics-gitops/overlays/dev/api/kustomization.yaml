@@ -1,0 +1,48 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../../../base/backend
+namespace: api-dev
+configMapGenerator:
+- name: studio-analytics-api-config
+  literals:
+  - ENVIRONMENT=dev
+  - APP_PROFILE=local-demo
+patches:
+- target:
+    kind: NetworkPolicy
+    name: api-from-ui
+  patch: |
+    - op: replace
+      path: /spec/ingress/0/from/0/namespaceSelector/matchLabels/kubernetes.io~1metadata.name
+      value: ui-dev
+- target:
+    kind: HorizontalPodAutoscaler
+    name: studio-analytics-api
+  patch: |
+    - op: replace
+      path: /spec/minReplicas
+      value: 1
+    - op: replace
+      path: /spec/maxReplicas
+      value: 3
+- target:
+    kind: PodDisruptionBudget
+    name: studio-analytics-api
+  patch: |
+    - op: replace
+      path: /spec/minAvailable
+      value: 0
+- target:
+    kind: Deployment
+    name: studio-analytics-api
+  patch: |
+    - op: replace
+      path: /spec/template/spec/containers/0/resources
+      value:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 384Mi

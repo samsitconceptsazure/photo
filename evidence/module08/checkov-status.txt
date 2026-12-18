@@ -1,0 +1,1 @@
+BLOCKED: automated review prevented Checkov scanner contacting an external Prisma Cloud API. No scan result or external disclosure confirmed. Run only in organizationally approved scanner context; do not bypass. Local HCL parse and static review are not equivalent to Checkov.

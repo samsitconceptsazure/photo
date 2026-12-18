@@ -1,0 +1,8 @@
+# Learner evidence / external dependencies — NOT collected by authoring environment
+- [ ] LAB09/10: approved Linux amd64 Docker engine and Compose version, exact base image digest, both Docker build logs, image size, UID, capability/no-new-privilege/read-only config, health and outage recovery smoke, no API port published, negative lock/hash/profile tests, redacted user receipt.
+- [ ] LAB11: dedicated AWS sandbox account approval, region us-east-1, named temporary profile, budget, dedicated prefix ownership and no shared repo conflict, actual Terraform init/validate/mock tests, reviewed plan and apply, state protection/owner.
+- [ ] ECR actual strict IMMUTABLE, AES256/KMS, effective BASIC scan-on-push filter; lifecycle preview protects tagged digests; no account-wide scanning changes without owner approval.
+- [ ] IAM separate approved publisher and puller identity effective access; positive digest pull and denied unauthorized push/overwrite, no delete permissions for publisher.
+- [ ] Real published frontend/backend manifest digests cross-checked with push, completed scan findings, no HIGH/CRITICAL OS findings (no bypass), exact released source tag/PR/build. Keep scan summaries, provenance and actual images until approved cleanup.
+- [ ] Approved DEV GitOps PR with true registry-reference release JSON, QA/PROD simulation exact same record, review evidence, no EKS/Argo deployment. No sensitive credential or actual AWS account ID in shared evidence.
+- [ ] Record tester, date, actual observed result, evidence path, signed acceptance and cleanup/retention. Update coverage CSV for live validation rather than marking complete based on local tests.

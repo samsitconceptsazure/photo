@@ -1,0 +1,5 @@
+{'http': 'PASS', 'profile': 'local-demo', 'scope': 'loopback only; does not prove public TLS/ALB/SSO/integrations'}
+PASS negative: version mismatch rejected
+PASS negative: API outage rejected
+{"mode": "actual loopback with fictional release metadata", "emf_events": 12, "matching_trace_ids": 3, "example_trace_id": "2baccb7fa28fe02ef2c14d16faf45af4", "cloud_ingestion": false}
+Real loopback HTTP smoke only; no EKS, SSO, AWS or actual ECR image executed.

@@ -1,0 +1,30 @@
+# M04: PR policy + scanner checks on isolated no-credential runner; no apply or sync.
+image: python:3.12-bookworm
+clone:
+  depth: full
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Validate source policy and tests
+          runs-on: [self.hosted, linux.shell, studio.analytics.scan]
+          script:
+            - python3 scripts/validate_pr.py
+            - python3 -m unittest discover -s tests -v
+            - bash security/check.sh
+  custom:
+    validate-observability:
+      - step:
+          name: Observability Terraform validation (no state or credentials)
+          runs-on: [self.hosted, linux.shell, studio.analytics.scan]
+          script:
+            - python3 -m unittest discover -s tests -v
+            - bash scripts/validate_observability.sh
+  branches:
+    main:
+      - step:
+          name: Governance regression tests
+          runs-on: [self.hosted, linux.shell, studio.analytics.scan]
+          script:
+            - python3 -m unittest discover -s tests -v
+            - bash security/check.sh

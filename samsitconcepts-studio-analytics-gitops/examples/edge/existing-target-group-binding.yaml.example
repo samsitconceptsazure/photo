@@ -1,0 +1,17 @@
+# CONCEPTUAL APPROVED OWNER ONLY; not part of overlay.
+# Existing listener/ALB/ACM/WAF/Route53 must not be recreated or altered.
+# The target group must be dedicated to this workload, targetType ip, correct
+# VPC, port, health, cross-account and SG settings reviewed by edge owners.
+# Binding a shared existing target group can alter registrations; do not apply
+# until actual account, target group ownership, health and rollback are verified.
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: studio-analytics-ui
+  namespace: ui
+spec:
+  serviceRef:
+    name: studio-analytics-ui
+    port: 3000
+  targetGroupARN: REPLACE_APPROVED_DEDICATED_TARGET_GROUP_ARN
+  targetType: ip

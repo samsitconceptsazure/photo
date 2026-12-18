@@ -1,0 +1,92 @@
+# M04: separate ephemeral runner pools. Never put AWS, GitOps tokens, or Docker
+# socket on PR runners. See LAB14 before enabling. No Kubernetes deployment.
+image: python:3.12-bookworm
+clone:
+  depth: full
+definitions:
+  caches:
+    npm-downloads: ~/.npm
+    pip-downloads: ~/.cache/pip
+  steps:
+    - step: &frontend
+        name: Next.js validation
+        runs-on: [self.hosted, linux.shell, studio.analytics.validation]
+        caches: [npm-downloads]
+        script:
+          - bash scripts/ci_frontend.sh
+        artifacts:
+          - ci-evidence/frontend/**
+    - step: &backend
+        name: FastAPI validation
+        runs-on: [self.hosted, linux.shell, studio.analytics.validation]
+        caches: [pip-downloads]
+        script:
+          - bash scripts/ci_backend.sh
+        artifacts:
+          - ci-evidence/backend/**
+    - step: &security
+        name: Gitleaks, Semgrep and Trivy source gates
+        runs-on: [self.hosted, linux.shell, studio.analytics.scan]
+        script:
+          - python3 -m unittest discover -s tests -v
+          - bash scripts/ci_source.sh
+        artifacts:
+          - ci-evidence/source/**
+    - step: &e2e
+        name: Loopback end-to-end and dependency failure tests
+        runs-on: [self.hosted, linux.shell, studio.analytics.validation]
+        caches: [npm-downloads, pip-downloads]
+        script:
+          - bash scripts/ci_e2e.sh
+        artifacts:
+          - ci-evidence/e2e/**
+    - step: &pr
+        name: PR governance
+        runs-on: [self.hosted, linux.shell, studio.analytics.validation]
+        script:
+          - python3 scripts/validate_pr.py
+pipelines:
+  pull-requests:
+    '**':
+      - parallel:
+          - step: *frontend
+          - step: *backend
+          - step: *security
+          - step: *pr
+      - step: *e2e
+  branches:
+    main:
+      - parallel:
+          - step: *frontend
+          - step: *backend
+          - step: *security
+      - step: *e2e
+  custom:
+    release-sandbox:
+      - variables:
+          - name: RELEASE_TAG
+          - name: RELEASE_ISSUE
+          - name: RELEASE_PR
+      - parallel:
+          - step: *frontend
+          - step: *backend
+          - step: *security
+      - step: *e2e
+      - step:
+          name: Approved sandbox build, scan, publish and sign
+          runs-on: [self.hosted, linux.shell, studio.analytics.release]
+          deployment: sandbox-release
+          trigger: manual
+          oidc: true
+          max-time: 60
+          script:
+            - python3 scripts/ci_release.py
+          artifacts:
+            - ci-evidence/release/**
+      - step:
+          name: Verify signed evidence and open DEV GitOps PR
+          runs-on: [self.hosted, linux.shell, studio.analytics.proposal]
+          deployment: gitops-proposal
+          trigger: manual
+          script:
+            - python3 scripts/propose_gitops.py --execute

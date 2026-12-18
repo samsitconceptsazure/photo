@@ -1,0 +1,36 @@
+# M06: M05 + guarded Argo sequencing fixture; M04 PR policy + actual three-overlay preview validation. No apply or sync.
+# Provision isolated approved Kustomize, locked PyYAML, Kubeconform, Conftest first.
+image: python:3.12-bookworm
+clone:
+  depth: full
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Validate source policy and tests
+          runs-on: [self.hosted, linux.shell, studio.analytics.scan]
+          script:
+            - python3 scripts/validate_gitops_change.py
+            - command -v kustomize
+            - python3 -c 'import yaml; assert yaml.__version__ == "6.0.3"'
+            - python3 -m unittest discover -s tests -v
+            - bash security/check.sh
+            - bash security/check_argocd_preview.sh
+            - bash security/check_module07_preview.sh
+            - bash security/check_module08_preview.sh
+            - bash security/check_module09_preview.sh
+  branches:
+    main:
+      - step:
+          name: Governance regression tests
+          runs-on: [self.hosted, linux.shell, studio.analytics.scan]
+          script:
+            - python3 scripts/gitops_release.py validate
+            - command -v kustomize
+            - python3 -c 'import yaml; assert yaml.__version__ == "6.0.3"'
+            - python3 -m unittest discover -s tests -v
+            - bash security/check.sh
+            - bash security/check_argocd_preview.sh
+            - bash security/check_module07_preview.sh
+            - bash security/check_module08_preview.sh
+            - bash security/check_module09_preview.sh

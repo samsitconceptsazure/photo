@@ -1,0 +1,142 @@
+
+--- Frontend lint | 2026-12-18T13:20:26.703526+00:00 ---
+(node:5279) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 lint
+> eslint . --max-warnings 0
+
+(node:5292) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+exit=0
+
+--- Frontend test | 2026-12-18T13:20:29.684238+00:00 ---
+(node:5304) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 test
+> node --test tests/*.test.mjs
+
+(node:5317) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:5324) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: runtime origin, safe fallback and invalid config
+ok 1 - runtime origin, safe fallback and invalid config
+  ---
+  duration_ms: 2.131736
+  type: 'test'
+  ...
+# Subtest: server-side request, invalid path, unavailable dependency and redirect
+ok 2 - server-side request, invalid path, unavailable dependency and redirect
+  ---
+  duration_ms: 60.983768
+  type: 'test'
+  ...
+# Subtest: release runtime metadata reflects non-secret build variables
+ok 3 - release runtime metadata reflects non-secret build variables
+  ---
+  duration_ms: 0.63147
+  type: 'test'
+  ...
+# Subtest: secure profile forwards only signed identity for dashboard
+ok 4 - secure profile forwards only signed identity for dashboard
+  ---
+  duration_ms: 20.664629
+  type: 'test'
+  ...
+# (node:5325) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bounded frontend logs, correlation, disabled default
+ok 5 - bounded frontend logs, correlation, disabled default
+  ---
+  duration_ms: 2.159598
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 432.724824
+
+exit=0
+
+--- Frontend build | 2026-12-18T13:20:30.726059+00:00 ---
+(node:5340) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 build
+> next build
+
+(node:5353) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.5.2 (Turbopack)
+✓ Running next.config.ts took 77ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 413ms
+  Running TypeScript ...
+  Finished TypeScript in 4.1s ...
+  Collecting page data using 8 workers ...
+(node:5396) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5412) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5427) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 8 workers (0/3) ...
+✓ Generating static pages using 8 workers (3/3) in 250ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/aurora
+├ ƒ /api/dashboard
+├ ƒ /health
+├ ƒ /health/dependencies
+├ ƒ /health/live
+├ ƒ /health/ready
+├ ƒ /health/startup
+└ ƒ /version
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+exit=0
+
+--- Frontend typecheck | 2026-12-18T13:20:39.041940+00:00 ---
+(node:5450) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 typecheck
+> tsc --noEmit
+
+
+exit=0
+
+--- KPI calculation with empty template (unmeasured values) | 2026-12-18T13:20:42.947937+00:00 ---
+{
+  "window_start": "2026-01-01T00:00:00Z",
+  "window_end_exclusive": "2027-01-01T00:00:00Z",
+  "event_count": 0,
+  "deployment_frequency_per_day": null,
+  "change_lead_time_hours_mean": null,
+  "change_failure_rate": null,
+  "failed_deployment_recovery_hours_mean": null,
+  "pipeline_success_rate": null,
+  "pipeline_duration_hours_mean": null,
+  "vulnerability_remediation_hours_mean": null
+}
+
+exit=0

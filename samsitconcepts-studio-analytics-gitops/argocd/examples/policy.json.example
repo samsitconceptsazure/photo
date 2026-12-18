@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "scope": "dedicated-training-sandbox",
+  "sandbox_account": "REPLACE_WITH_APPROVED_SANDBOX_ACCOUNT",
+  "ecr_prefix": "REPLACE_WITH_LAB11_PREFIX",
+  "public_key_sha256": "REPLACE_WITH_INDEPENDENTLY_APPROVED_FINGERPRINT",
+  "enabled_environments": ["dev"]
+}

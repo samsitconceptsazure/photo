@@ -1,0 +1,11 @@
+aws_profile         = "REPLACE_SANDBOX_SSO_PROFILE"
+allowed_account_id  = "REPLACE_ACCOUNT"
+owner               = "REPLACE_LAB_OWNER"
+name_prefix         = "studio-analytics-REPLACE"
+cluster_name        = "studio-analytics-REPLACE"
+authz_secret_arn    = "REPLACE_EXACT_SECRET_ARN"
+parameter_name      = "/studio-analytics/REPLACE/dev/runtime"
+cluster_resource_id = "REPLACE_DB_CLUSTER_RESOURCE_ID"
+# Set exact customer-managed key ARN(s) if used; otherwise null.
+secret_kms_key_arn    = null
+parameter_kms_key_arn = null

@@ -1,0 +1,33 @@
+{
+  "module": 1,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-01",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Architecture facts, approved sandbox boundary and topology sign-off"
+    },
+    {
+      "lab": "LAB-02",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "CI/CD trust boundary review (CI has no deploy permission)"
+    },
+    {
+      "lab": "LAB-03",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Redacted actual inventory and gap register"
+    },
+    {
+      "lab": "LAB-04",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Role matrix approved by cloud/security owners"
+    }
+  ]
+}

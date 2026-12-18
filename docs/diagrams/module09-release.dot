@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=0.25,label="Studio Analytics | LAB34–35 — Evidence-bound release",labelloc=t,fontsize=24,fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#ECF7F7",color="#147D80",fontname="DejaVu Sans",fontsize=13,margin="0.18,0.12"];
+edge [color="#244766",penwidth=1.6,fontname="DejaVu Sans",fontsize=11];
+ci[label="Bitbucket CI\nECR immutable pair\nSigned envelope"];
+git[label="Protected GitOps PR\nExact release lock"];
+evidence[label="Independent custodian\nTest artifacts + hashes\nTrusted configuration fingerprint"];
+roles[label="Seven distinct reviewers\nTicket + release window",fillcolor="#FFF0CC",color="#C48720"];
+cmp[label="Trusted Argo CMP\nSignature + exact evidence"];
+{rank=same;git;evidence;roles} ci->git;ci->evidence;git->cmp;evidence->roles->cmp;
+pre[label="PreSync -5\nWindow gate",fillcolor="#FFF0CC",color="#C48720"];mig[label="PreSync -1\nMetadata / migration"];be[label="Sync 0\nPrivate FastAPI"];fe[label="Sync 1\nNext.js"];post[label="PostSync 10\nPrivate smoke"];
+{rank=same;pre;mig;be;fe;post} cmp->pre->mig->be->fe->post;
+check[label="ALB / HTTPS / SSO\nCloudWatch review",fillcolor="#DFF4E5",color="#28884A"];post->check;
+no[label="Blocked / assess recovery",fillcolor="#FCE6E6",color="#B52F36"];{cmp pre mig post}->no[style=dashed,color="#B52F36",constraint=false]; {rank=same;no;check}
+}

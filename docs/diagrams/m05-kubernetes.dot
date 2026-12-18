@@ -1,0 +1,29 @@
+digraph M05 {
+ graph [bgcolor="white",fontname="Helvetica",label="Studio Analytics | Proposed Kubernetes training deployment (DEV only)",labelloc=t,fontsize=22,rankdir=LR,pad=.3,nodesep=.40,ranksep=.65]
+ node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=12,fillcolor="#eaf4f4",color="#237f82",margin=".18,.10"]
+ edge [fontname="Helvetica",fontsize=11,color="#294662",penwidth=1.5]
+ subgraph cluster_existing {label="Existing production edge — preserved, not deployed here"; color="#9eafc0"; style=dashed;
+   dns [label="Route 53 / public DNS",fillcolor="#f0f3f6"]; edgeal [label="HTTPS ALB • ACM • WAF\nproduction only",fillcolor="#f0f3f6"];
+   dns -> edgeal [style=dashed,label="conceptual"];
+ }
+ op [label="Authorized operator\n127.0.0.1 port-forward",fillcolor="#fff2d4",color="#b6811f"];
+ subgraph cluster_aws {label="Approved isolated sandbox EKS • private worker subnet placement requires validation"; style=rounded;color="#173653";
+   subgraph cluster_ui {label="ui-dev namespace";style=rounded;color="#237f82";
+     us [label="ClusterIP :3000"]; ui [label="Next.js Deployment / Pods\nnon-root • probes • resources\nHPA 1–3 • PDB • topology"]; uconf [label="Hashed ConfigMap\nUI ServiceAccount"];
+     us -> ui [label="ready targets"]; uconf -> ui [style=dashed,label="runtime config"];
+   }
+   subgraph cluster_api {label="api-dev namespace • no ingress";style=rounded;color="#237f82";
+     as [label="ClusterIP :8000"]; api [label="FastAPI Deployment / Pods\nnon-root • probes • resources\nHPA 1–3 • PDB • topology"]; aconf [label="Hashed ConfigMap\nAPI ServiceAccount"];
+     as -> api [label="ready targets"]; aconf -> api [style=dashed,label="runtime config"];
+   }
+   ui -> as [label="allow TCP 8000\nsame-env namespace + label",color="#24834e"];
+   block [label="Other namespaces / internet / backend public ingress\nDENIED (requires CNI live verification)",fillcolor="#fde8e8",color="#b52b32"];
+   block -> as [style=dashed,color="#b52b32",arrowhead=tee];
+   core [label="CoreDNS\nTCP / UDP 53"]; ui -> core [style=dotted]; api -> core [style=dotted];
+   guard [shape=note,label="Default-deny ingress + egress\nRestricted pod security\nNo AWS workload credentials yet",fillcolor="#f0f3f6"]; guard -> api [style=dashed,arrowhead=none];
+ }
+ op -> us [label="operator only"];
+ edgeal -> us [style=dashed,color="#8d9aaa",label="not connected: future reviewed edge",arrowhead=none];
+ ecr [label="Approved ECR digests\nseparate node pull identity",fillcolor="#f0f3f6"];
+ ecr -> ui [style=dashed,label="image pulls"];ecr -> api [style=dashed];
+}

@@ -1,0 +1,10 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ConfigManagementPlugin
+metadata:
+  name: studio-lock
+spec:
+  version: v1
+  generate:
+    command: [python3, /opt/studio/gitops/scripts/argocd_generate.py]
+  preserveFileMode: false
+  provideGitCreds: false

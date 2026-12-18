@@ -1,0 +1,762 @@
+[
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F01",
+    "observed_fixture": "STS AccessDenied",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check pipeline step OIDC enabled, role ARN, aws sts get-caller-identity after auth; inspect sanitized STS error",
+    "remediation": "Restore reviewed trust claims and correct role",
+    "prevention": "Test unauthorized repository denied, use temporary credentials",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F02",
+    "observed_fixture": "aud/sub mismatch",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Compare IAM trust conditions with documented repository and deployment environment UUID (never token in logs)",
+    "remediation": "Correct IaC trust via approved PR",
+    "prevention": "Negative issuer/audience/repo tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F03",
+    "observed_fixture": "Docker build nonzero",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Review failing stage and locked base digest in pipeline",
+    "remediation": "Fix Dockerfile or source and rerun CI",
+    "prevention": "Build both images and pinned dependencies",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F04",
+    "observed_fixture": "Lock integrity error",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check npm ci / pip --require-hashes and matching lock",
+    "remediation": "Regenerate lock in controlled PR; never bypass hashes",
+    "prevention": "Dependency lock checks and clean install",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F05",
+    "observed_fixture": "Gitleaks finding",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Inspect redacted scan rule only; avoid exposing discovered value",
+    "remediation": "Revoke and rotate real secret if exposed; purge per policy",
+    "prevention": "Pre-commit scan and protected secret storage",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F06",
+    "observed_fixture": "Trivy blocked severity",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Review digest-matched report and CVE policy",
+    "remediation": "Update base/dependency, rebuild; approved expiring exception only",
+    "prevention": "Continuous rescan and evidence gate",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F07",
+    "observed_fixture": "Cosign verification failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Verify trusted public key hash and signed envelope/digest",
+    "remediation": "Rebuild or retrieve original signed evidence; never skip verification",
+    "prevention": "Independent key custody and mandatory verification",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F08",
+    "observed_fixture": "ECR push denied",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check STS role, region, repository policy and docker login stderr",
+    "remediation": "Correct reviewed ECR scoped IAM or endpoint authorization",
+    "prevention": "Test allowed repo and denied unrelated repo",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F09",
+    "observed_fixture": "ImageTagAlreadyExists",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Describe image tag and compare digest",
+    "remediation": "Reuse only exact identical artifact or new unique build tag; no overwrite",
+    "prevention": "Immutable tags and unique release ID",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F10",
+    "observed_fixture": "Digest mismatch",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Compare release.json, ECR describe-images and lock",
+    "remediation": "Restore signed immutable pair via PR",
+    "prevention": "Verify both digests before promotion",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F11",
+    "observed_fixture": "ImagePullBackOff",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "kubectl describe pod in sandbox namespace; check ECR image exists",
+    "remediation": "Correct lock or node image pull role via review",
+    "prevention": "Test pull identity separate from workload identity",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F12",
+    "observed_fixture": "CrashLoopBackOff",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "kubectl logs --previous and describe deployment; scrub logs",
+    "remediation": "Fix startup/config or approved app rollback",
+    "prevention": "Startup probes and staged smoke tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F13",
+    "observed_fixture": "FailedScheduling",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "kubectl describe pod; check node allocatable and taints",
+    "remediation": "Correct resource requests or approved capacity",
+    "prevention": "Capacity validation before promotion",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F14",
+    "observed_fixture": "Liveness failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Inspect container logs, probe port and path",
+    "remediation": "Fix liveness endpoint; do not mask real deadlock",
+    "prevention": "Separate startup/liveness/readiness tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F15",
+    "observed_fixture": "Readiness failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check endpointslices, readiness response and dependencies",
+    "remediation": "Restore dependency or correct readiness config",
+    "prevention": "Readiness-based routing",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F16",
+    "observed_fixture": "OOMKilled",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "kubectl describe pod and check memory metrics",
+    "remediation": "Profile leak; revise requests/limits via PR",
+    "prevention": "Load and memory regression tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F17",
+    "observed_fixture": "HPA metric unavailable",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "kubectl describe hpa; kubectl top pods; check metrics API",
+    "remediation": "Restore approved metrics provider or HPA config",
+    "prevention": "Check metrics availability and capacity",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F18",
+    "observed_fixture": "Unhealthy targets",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "aws elbv2 describe-target-health; check UI endpoint/probe and SG",
+    "remediation": "Fix target configuration or UI rollout via GitOps",
+    "prevention": "Validate target health pre/post release",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F19",
+    "observed_fixture": "DNS NXDOMAIN",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "dig approved hostname, check Route 53 record or CoreDNS for service",
+    "remediation": "Correct record/service via ownership-approved change",
+    "prevention": "DNS and internal resolution smoke tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F20",
+    "observed_fixture": "Certificate validation failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Inspect curl TLS verification and ACM certificate status",
+    "remediation": "Renew/rebind approved certificate; never use -k",
+    "prevention": "Expiry alert and hostname validation",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F21",
+    "observed_fixture": "WAF blocked",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Review approved redacted WAF sampled requests/rule IDs",
+    "remediation": "Correct false positive with security review; do not bypass WAF",
+    "prevention": "Rule regression tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F22",
+    "observed_fixture": "Internal upstream unavailable",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "kubectl get svc,endpointslices; check server-side UI fetch results",
+    "remediation": "Restore backend service/ready replicas and DNS",
+    "prevention": "Backend remains ClusterIP; contract tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F23",
+    "observed_fixture": "NetworkPolicy drop",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Inspect policies, CNI support, namespace/pod selectors",
+    "remediation": "Amend least-privilege approved traffic policy",
+    "prevention": "Allow UI-to-API; deny unauthorized test client",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F24",
+    "observed_fixture": "OutOfSync",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "argocd app get and diff (redact outputs)",
+    "remediation": "Review desired/live difference and approved sync",
+    "prevention": "Protected Git and policy-based self-heal",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F25",
+    "observed_fixture": "Sync operation failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "argocd app get; inspect hook Job status and logs",
+    "remediation": "Fix failing prerequisite or approved recovery; full sync",
+    "prevention": "Dependency sequencing and smoke hooks",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F26",
+    "observed_fixture": "Untracked manual mutation",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Compare desired and live; inspect audit trail",
+    "remediation": "Reconcile approved state after assessing emergency patch",
+    "prevention": "Restrict direct mutation; Git drift audit",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F27",
+    "observed_fixture": "Credential provider unavailable",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check ServiceAccount, EKS Pod Identity association and agent",
+    "remediation": "Restore correct approved association / agent",
+    "prevention": "Identity separation and denial test",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F28",
+    "observed_fixture": "SecretsManager AccessDenied",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check role policy/resource ARN/key policy; CloudTrail if authorized",
+    "remediation": "Correct least privilege and approved KMS permissions",
+    "prevention": "No value logging; test denied unapproved secret",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F29",
+    "observed_fixture": "SSM AccessDenied",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check parameter path, action and KMS policy",
+    "remediation": "Correct scoped allowed path or key authorization",
+    "prevention": "No wildcard secrets/paths",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F30",
+    "observed_fixture": "DB IAM authentication failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check rds-db:connect, db resource ID, username, rds_iam, TLS",
+    "remediation": "Fix scoped policy or DB mapping; mint fresh token",
+    "prevention": "IAM auth positive and denied user tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F31",
+    "observed_fixture": "DB new connection token expired",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Inspect pool connection creation and token generation timestamps only",
+    "remediation": "Regenerate token for new connection, rotate pool safely",
+    "prevention": "Connection factory generates fresh token",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F32",
+    "observed_fixture": "Migration Job failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check Job result and migration history with DBA",
+    "remediation": "Stop rollout; DBA assesses transaction/schema and backup",
+    "prevention": "Test isolated schema, locking, expand-contract",
+    "decision": "HOLD: DBA recovery assessment; do not roll back application blindly"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F33",
+    "observed_fixture": "DB pool exhausted",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check Aurora connections, pool limit, query wait and leaks",
+    "remediation": "Bound pool size; release connection and tune queries",
+    "prevention": "Load and saturation tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F34",
+    "observed_fixture": "S3 access denied",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check authorized bucket/prefix, KMS, object/version action",
+    "remediation": "Restore reviewed scoped role or key policy",
+    "prevention": "Synthetic object roundtrip and cross-prefix denial",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F35",
+    "observed_fixture": "Bedrock invocation denied",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check model permission, region, supported inference request",
+    "remediation": "Review approved model access; no automatic provider fallback",
+    "prevention": "Synthetic bounded probe and denied model test",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F36",
+    "observed_fixture": "Bedrock throttled",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check throttling metric, quota and probe frequency",
+    "remediation": "Back off within approved limits; reduce load",
+    "prevention": "Bound retries and concurrency",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F37",
+    "observed_fixture": "Databricks OAuth rejected",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check service principal, secret rotation and token audience without printing token",
+    "remediation": "Restore approved credentials/authorization",
+    "prevention": "Separate SQL/AI permission tests",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F38",
+    "observed_fixture": "Databricks query failed",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check warehouse status, grants, query history and synthetic result contract",
+    "remediation": "Correct grant/schema or query; no production writes",
+    "prevention": "Read-only scoped fixture queries",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F39",
+    "observed_fixture": "AI Gateway unavailable",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Check approved endpoint status, route, timeout and usage",
+    "remediation": "Restore approved endpoint; fail safely, no assumed failover",
+    "prevention": "Synthetic inference and unavailable endpoint test",
+    "decision": "HOLD: corrective action and independent validation pending"
+  },
+  {
+    "mode": "TABLETOP_SIMULATION",
+    "fault_id": "F40",
+    "observed_fixture": "Rollback schema incompatible",
+    "timeline": [
+      "detect",
+      "notify",
+      "triage",
+      "freeze promotion",
+      "diagnose",
+      "assess remediation",
+      "validate",
+      "post-incident review"
+    ],
+    "diagnosis": "Compare current migration history with previous application compatibility record",
+    "remediation": "Stop rollback; DBA-led forward fix or separate recovery assessment",
+    "prevention": "Expand-contract and explicit compatibility evidence",
+    "decision": "HOLD: DBA recovery assessment; do not roll back application blindly"
+  }
+]

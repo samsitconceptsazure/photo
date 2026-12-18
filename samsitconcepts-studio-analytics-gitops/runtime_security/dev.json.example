@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "mode": "aws-secure",
+  "account": "REPLACE_ACCOUNT",
+  "role_arn": "REPLACE_TERRAFORM_ROLE_ARN",
+  "secret_arn": "REPLACE_EXACT_SECRET_ARN",
+  "parameter": "/studio-analytics/REPLACE/dev/runtime",
+  "db_host": "REPLACE_REAL_AURORA_WRITER_ENDPOINT",
+  "db_name": "REPLACE_DB_NAME",
+  "db_user": "studio_analytics_app",
+  "ca_sha256": "REPLACE_VERIFIED_CA_SHA256",
+  "alb_arn": "REPLACE_EXACT_APPROVED_SANDBOX_ALB_ARN",
+  "oidc_client": "REPLACE_APPROVED_GOOGLE_CLIENT_ID",
+  "https_cidrs": ["REPLACE_APPROVED_API_AND_ALB_PUBLIC_KEY_HTTPS_CIDRS"],
+  "db_cidrs": ["REPLACE_APPROVED_PRIVATE_DB_SUBNET_CIDRS"],
+  "edge_cidrs": ["REPLACE_APPROVED_PRIVATE_ALB_SUBNET_CIDRS"]
+}

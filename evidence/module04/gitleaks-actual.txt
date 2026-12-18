@@ -1,0 +1,39 @@
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:58PM INF scanned ~21 bytes (21 bytes) in 2.18ms
+7:58PM INF no leaks found
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:58PM INF scanned ~79 bytes (79 bytes) in 19.5ms
+7:58PM WRN leaks found: 1
+Synthetic test exit=1
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:58PM INF 1 commits scanned.
+7:58PM INF scanned ~216852 bytes (216.85 KB) in 275ms
+7:58PM INF no leaks found
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:58PM INF scanned ~121140 bytes (121.14 KB) in 69ms
+7:58PM INF no leaks found
+Actual application snapshot Gitleaks checks passed.

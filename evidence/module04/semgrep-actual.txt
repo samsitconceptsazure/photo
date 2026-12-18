@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/bin/pysemgrep", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/semgrep/console_scripts/pysemgrep.py", line 64, in main
+    sys.exit(semgrep.main.main())
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/semgrep/main.py", line 141, in main
+    from semgrep.cli import cli
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/semgrep/cli.py", line 25, in <module>
+    from semgrep.commands.mcp import semgrep_mcp
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/semgrep/commands/mcp.py", line 16, in <module>
+    from mcp.server.fastmcp import FastMCP
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/mcp/__init__.py", line 4, in <module>
+    from .server.session import ServerSession
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/mcp/server/__init__.py", line 1, in <module>
+    from .fastmcp import FastMCP
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/mcp/server/fastmcp/__init__.py", line 7, in <module>
+    from .server import Context, FastMCP
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/mcp/server/fastmcp/server.py", line 30, in <module>
+    from mcp.server.fastmcp.prompts import Prompt, PromptManager
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/mcp/server/fastmcp/prompts/__init__.py", line 1, in <module>
+    from .base import Prompt
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/mcp/server/fastmcp/prompts/base.py", line 13, in <module>
+    from mcp.server.fastmcp.utilities.func_metadata import func_metadata
+  File "/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/mcp/server/fastmcp/utilities/func_metadata.py", line 17, in <module>
+    from pydantic._internal._typing_extra import eval_type_backport
+ImportError: cannot import name 'eval_type_backport' from 'pydantic._internal._typing_extra' (/workspace/scratch/6f806eeb7233/m04/tooling/semgrep-venv/lib/python3.12/site-packages/pydantic/_internal/_typing_extra.py)

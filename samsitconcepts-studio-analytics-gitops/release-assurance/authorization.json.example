@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "decision": "PENDING",
+  "environment": "prod",
+  "action": "promote",
+  "lock_sha256": "",
+  "report_sha256": "",
+  "config_sha256": "",
+  "change_ticket": "",
+  "author": "",
+  "approvers": {
+    "product_owner": "",
+    "technical_lead": "",
+    "security_engineer": "",
+    "qa_engineer": "",
+    "database_engineer": "",
+    "sre": "",
+    "release_manager": ""
+  },
+  "approved_at": "",
+  "window_start": "",
+  "window_end": "",
+  "readiness": {
+    "qa_signoff": "",
+    "security_review": "",
+    "digest_verification": "",
+    "protected_pr": "",
+    "database_readiness": "",
+    "monitoring_readiness": "",
+    "rollback_readiness": ""
+  },
+  "previous_revision": null
+}

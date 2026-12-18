@@ -1,0 +1,12 @@
+[
+  {
+    "component": "backend",
+    "id": "CVE-2025-1234",
+    "package": "fictional-training-package",
+    "version": "1.0.0",
+    "issue": "SIA-15",
+    "approver": "Example security reviewer (fictional)",
+    "expires": "2026-01-10",
+    "reason": "Fictional expired example: replace only after independent approval."
+  }
+]

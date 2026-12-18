@@ -1,0 +1,12 @@
+# TRAINING FIXTURE ONLY. Never apply.
+apiVersion: v1
+kind: Service
+metadata:
+  name: fixture
+  namespace: api
+spec:
+  type: LoadBalancer
+  selector:
+    app: fixture
+  ports:
+  - port: 8000

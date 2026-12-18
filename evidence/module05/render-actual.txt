@@ -1,0 +1,3 @@
+dev: preview (fixture-uninitialized), v0.5.0, sha256=1b97b575895665e55644a3a721d0dd49910a8c38844fb423180e31f6a0e8510d; generated only, NOT applied
+qa: preview (fixture-uninitialized), v0.5.0, sha256=cd4735c7ce505abf7514e13b8b8ce4056b50fdf86ca61c6fffc89ddec80c0265; generated only, NOT applied
+prod: preview (fixture-uninitialized), v0.5.0, sha256=198f80a0ff4d8880b760d78650ddbe4a07107b346c3bab1d4fb5eba1a441c280; generated only, NOT applied

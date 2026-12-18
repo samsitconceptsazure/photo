@@ -1,0 +1,23 @@
+digraph containers {
+ graph [rankdir=LR,bgcolor=white,pad=0.25,nodesep=0.48,ranksep=0.75,label="Studio Analytics | Module 03 — private container runtime",labelloc=t,fontsize=22,fontname="DejaVu Sans",fontcolor="#15304B"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=13,color="#15304B",fillcolor="#F0F6FB",margin="0.17,0.12"];
+ edge [color="#087F85",penwidth=1.8,arrowsize=.75,fontname="DejaVu Sans",fontsize=11,fontcolor="#15304B"];
+ commit [label="Approved source\nGit commit"];
+ next [label="Next.js build\nnpm ci • lint • test\nstandalone output"];
+ fast [label="FastAPI build\nSHA256 wheel lock\nRuff • Pytest • venv"];
+ commit -> next; commit -> fast;
+ subgraph cluster_local {
+  label="Local Compose sandbox — proposed hardened runtime";fontname="DejaVu Sans";fontsize=15;color="#087F85";style="rounded,dashed";
+
+  ui [label="Next.js UI\nUID 1000 • port 3000\nRead-only • readiness",fillcolor="#E4F7EF"];
+  api [label="FastAPI API\nUID 10001 • port 8000\nRead-only • health",fillcolor="#E4F7EF"];
+  no [label="NO public API port",fillcolor="#FDEBEA",color="#B42318",fontcolor="#B42318"];
+
+  ui -> api [label="Private service DNS\nserver-side requests"];
+  api -> no [style=dashed,arrowhead=none,color="#B42318"];
+ }
+ browser [label="Browser\n127.0.0.1:3000",fillcolor="#FFFFFF"];
+ browser -> ui [label="Loopback only"];
+ next -> ui;
+ fast -> api;
+}

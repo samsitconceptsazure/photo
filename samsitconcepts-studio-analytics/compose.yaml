@@ -1,0 +1,48 @@
+# Local sandbox only; no public ingress and no live AWS services.
+services:
+  api:
+    image: ${API_IMAGE:-studio-analytics-backend:local}
+    platform: linux/amd64
+    pull_policy: never
+    build:
+      context: ./backend
+      args:
+        PYTHON_BASE: ${PYTHON_BASE:-python:3.12-slim-bookworm}
+    environment:
+      APP_PROFILE: local-demo
+    expose: ["8000"]
+    networks: [backend]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=32m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    stop_grace_period: 25s
+  ui:
+    image: ${UI_IMAGE:-studio-analytics-frontend:local}
+    platform: linux/amd64
+    pull_policy: never
+    build:
+      context: ./frontend
+      args:
+        NODE_BASE: ${NODE_BASE:-node:22-bookworm-slim}
+    environment:
+      INTERNAL_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${UI_PORT:-3000}:3000"
+    networks: [edge, backend]
+    read_only: true
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,size=32m"
+      - "/app/.next/cache:rw,nosuid,size=64m,uid=1000,gid=1000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    stop_grace_period: 25s
+    depends_on:
+      api:
+        condition: service_healthy
+networks:
+  edge: {}
+  backend:
+    internal: true

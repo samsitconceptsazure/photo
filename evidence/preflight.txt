@@ -1,0 +1,13 @@
+AVAILABLE  git
+AVAILABLE  python3
+AVAILABLE  node
+AVAILABLE  npm
+MISSING    docker
+MISSING    aws
+MISSING    kubectl
+MISSING    helm
+MISSING    kustomize
+MISSING    argocd
+MISSING    terraform
+
+Missing cloud tools are expected for local pilot. No resources modified.

@@ -1,0 +1,35 @@
+# DEV ONLY. Replace image with security-reviewed digest-pinned probe image
+# containing curl and a shell. No permanent credentials. Never impersonate
+# frontend labels to bypass private service controls.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: studio-analytics-smoke
+  namespace: ui-dev
+  labels:
+    studio-analytics/test-client: approved
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+  - name: client
+    image: REPLACE_APPROVED_PROBE_IMAGE_AT_SHA256_DIGEST
+    command: ["/bin/sh","-c","sleep 600"]
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 10001
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop: [ALL]
+    resources:
+      requests:
+        cpu: 25m
+        memory: 32Mi
+      limits:
+        cpu: 100m
+        memory: 64Mi

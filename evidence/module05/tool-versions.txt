@@ -1,0 +1,12 @@
+Module05 actual tool versions:
+v5.7.1
+v0.7.0
+Conftest: 0.62.0
+OPA: 1.6.0
+GitVersion:    v2.6.1
+GoVersion:     go1.25.1
+Platform:      linux/amd64
+Python 3.12.16
+PyYAML 6.0.3
+ea375e7372f9aa029129d4b2d16c66b7750b7f1213c4f66f910d981c895818d8  ../tooling/kustomize.tar.gz
+ea375e7372f9aa029129d4b2d16c66b7750b7f1213c4f66f910d981c895818d8  kustomize_v5.7.1_linux_amd64.tar.gz

@@ -1,0 +1,27 @@
+{
+  "module": 3,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-09",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual frontend Docker build/security/health evidence"
+    },
+    {
+      "lab": "LAB-10",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual backend Docker build/private networking/health evidence"
+    },
+    {
+      "lab": "LAB-11",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Approved ECR ownership, plan/apply, scan and immutable digest publication"
+    }
+  ]
+}

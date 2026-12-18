@@ -1,0 +1,56 @@
+
+--- Backend pytest | 2026-12-18T13:14:46.743650+00:00 ---
+........                                                              [100%]
+=============================== warnings summary ===============================
+../../../../m08/work/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/scratch/6f806eeb7233/m08/work/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning, 3 subtests passed in 3.92s
+
+exit=0
+
+--- samsitconcepts-studio-analytics: test_artifact_release.py | 2026-12-18T13:14:51.859111+00:00 ---
+test_actual_local_git_plan_no_aws_docker (test_artifact_release.RegistryContractTests.test_actual_local_git_plan_no_aws_docker) ... ok
+test_complete_scan (test_artifact_release.RegistryContractTests.test_complete_scan) ... ok
+test_failed_or_unknown_or_wrong_digest (test_artifact_release.RegistryContractTests.test_failed_or_unknown_or_wrong_digest) ... ok
+test_high_and_critical_block (test_artifact_release.RegistryContractTests.test_high_and_critical_block) ... ok
+test_missing_scan_evidence (test_artifact_release.RegistryContractTests.test_missing_scan_evidence) ... ok
+test_pending_scan (test_artifact_release.RegistryContractTests.test_pending_scan) ... ok
+test_plan_inputs (test_artifact_release.RegistryContractTests.test_plan_inputs) ... ok
+test_registry_digest (test_artifact_release.RegistryContractTests.test_registry_digest) ... ok
+test_registry_scan_config (test_artifact_release.RegistryContractTests.test_registry_scan_config) ... ok
+test_reject_missing_confirmation (test_artifact_release.RegistryContractTests.test_reject_missing_confirmation) ... ok
+test_reject_mutable_base (test_artifact_release.RegistryContractTests.test_reject_mutable_base) ... ok
+test_reject_placeholder_and_default (test_artifact_release.RegistryContractTests.test_reject_placeholder_and_default) ... ok
+test_reject_wrong_prefix (test_artifact_release.RegistryContractTests.test_reject_wrong_prefix) ... ok
+test_release_record_compatible (test_artifact_release.RegistryContractTests.test_release_record_compatible) ... ok
+test_repository_strict_immutable (test_artifact_release.RegistryContractTests.test_repository_strict_immutable) ... ok
+test_retention_policy (test_artifact_release.RegistryContractTests.test_retention_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.705s
+
+OK
+
+exit=0
+
+--- Actual loopback app smoke | 2026-12-18T13:14:53.081399+00:00 ---
+PASS: API probe live
+PASS: UI probe live
+PASS: API probe startup
+PASS: UI probe startup
+PASS: API probe ready
+PASS: UI probe ready
+PASS: UI server-side dependency
+PASS: original dashboard
+PASS: runtime metadata
+PASS: runtime metadata
+PASS: dependency outage
+PASS: UI graceful degradation
+PASS: UI remains ready
+PASS: API recovery
+Host standalone smoke complete; not Docker or AWS deployment.
+
+exit=0

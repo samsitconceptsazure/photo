@@ -1,0 +1,4 @@
+samsitconcepts-studio-analytics-gitops/bitbucket-pipelines.yml: YAML parsed, not provider schema validation
+samsitconcepts-studio-analytics/bitbucket-pipelines.yml: YAML parsed, not provider schema validation
+samsitconcepts-studio-analytics-infra/bitbucket-pipelines.yml: YAML parsed, not provider schema validation
+Shell syntax checks passed.

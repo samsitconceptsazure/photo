@@ -1,0 +1,3 @@
+BLOCKED: trivy unavailable or timed out
+Mandatory integrated source-gate exit=2
+No pass status produced when Trivy unavailable.

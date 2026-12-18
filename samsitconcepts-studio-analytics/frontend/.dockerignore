@@ -1,0 +1,25 @@
+# Deny by default; only needed build context paths are included.
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!next-env.d.ts
+!tsconfig.json
+!eslint.config.mjs
+!app/
+!app/**
+!lib/
+!lib/**
+!public/
+!public/**
+!tests/
+!tests/**
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/.git
+**/node_modules
+**/.next
+**/*.tsbuildinfo

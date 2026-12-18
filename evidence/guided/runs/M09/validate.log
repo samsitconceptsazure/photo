@@ -1,0 +1,115 @@
+
+--- Backend pytest | 2026-12-18T13:19:39.195190+00:00 ---
+...................................................                   [100%]
+=============================== warnings summary ===============================
+../../../../m08/work/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/scratch/6f806eeb7233/m08/work/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+51 passed, 1 warning, 3 subtests passed in 4.54s
+
+exit=0
+
+--- samsitconcepts-studio-analytics: test_module09_e2e.py | 2026-12-18T13:19:45.474785+00:00 ---
+test_failed (test_module09_e2e.E2EGate.test_failed) ... ok
+test_missing (test_module09_e2e.E2EGate.test_missing) ... ok
+test_tamper (test_module09_e2e.E2EGate.test_tamper) ... ok
+test_valid (test_module09_e2e.E2EGate.test_valid) ... ok
+test_wrong_build (test_module09_e2e.E2EGate.test_wrong_build) ... ok
+test_wrong_commit (test_module09_e2e.E2EGate.test_wrong_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+
+exit=0
+
+--- samsitconcepts-studio-analytics-gitops: test_module09.py | 2026-12-18T13:19:45.743441+00:00 ---
+test_all_25 (test_module09.Assurance.test_all_25) ... ok
+test_draft_not_approval (test_module09.Assurance.test_draft_not_approval) ... ok
+test_failed (test_module09.Assurance.test_failed) ... ok
+test_future (test_module09.Assurance.test_future) ... ok
+test_hook_order_and_rollback (test_module09.Assurance.test_hook_order_and_rollback) ... ok
+test_live_requires_strict_policy (test_module09.Assurance.test_live_requires_strict_policy) ... ok
+test_missing (test_module09.Assurance.test_missing) ... ok
+test_missing_readiness (test_module09.Assurance.test_missing_readiness) ... ok
+test_missing_role (test_module09.Assurance.test_missing_role) ... ok
+test_not_run (test_module09.Assurance.test_not_run) ... ok
+test_pending (test_module09.Assurance.test_pending) ... ok
+test_policy (test_module09.Assurance.test_policy) ... ok
+test_qa_dev_gate (test_module09.Assurance.test_qa_dev_gate) ... ok
+test_report_digest_mismatch (test_module09.Assurance.test_report_digest_mismatch) ... ok
+test_rollback (test_module09.Assurance.test_rollback) ... ok
+test_same_person_roles (test_module09.Assurance.test_same_person_roles) ... ok
+test_self_approval (test_module09.Assurance.test_self_approval) ... ok
+test_simulation (test_module09.Assurance.test_simulation) ... ok
+test_stale (test_module09.Assurance.test_stale) ... ok
+test_symlink (test_module09.Assurance.test_symlink) ... ok
+test_tamper (test_module09.Assurance.test_tamper) ... ok
+test_ticket (test_module09.Assurance.test_ticket) ... ok
+test_window_check_success (test_module09.Assurance.test_window_check_success) ... ok
+test_window_closed (test_module09.Assurance.test_window_closed) ... ok
+test_window_too_long (test_module09.Assurance.test_window_too_long) ... ok
+test_wrong_config (test_module09.Assurance.test_wrong_config) ... ok
+test_wrong_envelope (test_module09.Assurance.test_wrong_envelope) ... ok
+test_wrong_release (test_module09.Assurance.test_wrong_release) ... ok
+test_wrong_revision (test_module09.Assurance.test_wrong_revision) ... ok
+test_wrong_role (test_module09.Assurance.test_wrong_role) ... ok
+test_wrong_upstream (test_module09.Assurance.test_wrong_upstream) ... ok
+test_cloudwatch_pending (test_module09.Decision.test_cloudwatch_pending) ... ok
+test_error (test_module09.Decision.test_error) ... ok
+test_healthy (test_module09.Decision.test_healthy) ... ok
+test_latency (test_module09.Decision.test_latency) ... ok
+test_local_profile (test_module09.Decision.test_local_profile) ... ok
+test_metric_window_before_observation (test_module09.Decision.test_metric_window_before_observation) ... ok
+test_missing_metric (test_module09.Decision.test_missing_metric) ... ok
+test_no_traffic (test_module09.Decision.test_no_traffic) ... ok
+test_tls_failed (test_module09.Decision.test_tls_failed) ... ok
+test_unhealthy_target (test_module09.Decision.test_unhealthy_target) ... ok
+test_wrong_lock (test_module09.Decision.test_wrong_lock) ... ok
+test_argo (test_module09.Observation.test_argo) ... ok
+test_ingress (test_module09.Observation.test_ingress) ... ok
+test_old_replicas (test_module09.Observation.test_old_replicas) ... ok
+test_profile_missing (test_module09.Observation.test_profile_missing) ... ok
+test_public_service (test_module09.Observation.test_public_service) ... ok
+test_ready (test_module09.Observation.test_ready) ... ok
+test_stale_generation (test_module09.Observation.test_stale_generation) ... ok
+test_terminating (test_module09.Observation.test_terminating) ... ok
+test_unavailable (test_module09.Observation.test_unavailable) ... ok
+test_unowned (test_module09.Observation.test_unowned) ... ok
+test_wrong_image (test_module09.Observation.test_wrong_image) ... ok
+test_freeze_required (test_module09.Recovery.test_freeze_required) ... ok
+test_history (test_module09.Recovery.test_history) ... ok
+test_incompatible (test_module09.Recovery.test_incompatible) ... ok
+test_other_recovery_paths (test_module09.Recovery.test_other_recovery_paths) ... ok
+test_previous_not_retained (test_module09.Recovery.test_previous_not_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 9.845s
+
+OK
+
+exit=0
+
+--- Actual loopback app smoke | 2026-12-18T13:19:56.314218+00:00 ---
+{'http': 'PASS', 'profile': 'local-demo', 'scope': 'loopback only; does not prove public TLS/ALB/SSO/integrations'}
+PASS negative: version mismatch rejected
+PASS negative: API outage rejected
+Real loopback HTTP smoke only; no EKS, SSO, AWS or actual ECR image executed.
+
+exit=0
+
+--- QA/PROD and rollback schema/policy regression | 2026-12-18T13:20:00.325409+00:00 ---
+Summary: 24 resources found in 1 file - Valid: 24, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m192 tests, 192 passed, 0 warnings, 0 failures, 0 exceptions[0m
+Summary: 21 resources found in 1 file - Valid: 21, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m168 tests, 168 passed, 0 warnings, 0 failures, 0 exceptions[0m
+Summary: 21 resources found in 1 file - Valid: 21, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m168 tests, 168 passed, 0 warnings, 0 failures, 0 exceptions[0m
+
+exit=0

@@ -1,0 +1,39 @@
+{
+  "module": 5,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-16",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Approved immutable pair across environments"
+    },
+    {
+      "lab": "LAB-17",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Scoped EKS workload/service deployment proof"
+    },
+    {
+      "lab": "LAB-18",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Private routing and allowed/denied network tests"
+    },
+    {
+      "lab": "LAB-19",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Probe/HPA/PDB/rolling update evidence"
+    },
+    {
+      "lab": "LAB-20",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Reviewed base and environment overlay differences"
+    }
+  ]
+}

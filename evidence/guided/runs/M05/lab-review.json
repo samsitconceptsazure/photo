@@ -1,0 +1,32 @@
+[
+  {
+    "lab": "LAB-16",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Git diffs and runtime digests",
+    "manual": "docs/labs/LAB-16.md"
+  },
+  {
+    "lab": "LAB-17",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Pod, service and ingress evidence",
+    "manual": "docs/labs/LAB-17.md"
+  },
+  {
+    "lab": "LAB-18",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Connectivity and denied-path tests",
+    "manual": "docs/labs/LAB-18.md"
+  },
+  {
+    "lab": "LAB-19",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Events, readiness, measured capacity",
+    "manual": "docs/labs/LAB-19.md"
+  },
+  {
+    "lab": "LAB-20",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Rendered manifest validation",
+    "manual": "docs/labs/LAB-20.md"
+  }
+]

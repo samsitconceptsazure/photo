@@ -1,0 +1,103 @@
+Reused previous byte-identical lock dependencies
+(node:45) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 lint
+> eslint . --max-warnings 0
+
+(node:58) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 test
+> node --test tests/*.test.mjs
+
+(node:83) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:90) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: runtime origin, safe fallback and invalid config
+ok 1 - runtime origin, safe fallback and invalid config
+  ---
+  duration_ms: 1.174899
+  type: 'test'
+  ...
+# Subtest: server-side request, invalid path, unavailable dependency and redirect
+ok 2 - server-side request, invalid path, unavailable dependency and redirect
+  ---
+  duration_ms: 34.436911
+  type: 'test'
+  ...
+# Subtest: release runtime metadata reflects non-secret build variables
+ok 3 - release runtime metadata reflects non-secret build variables
+  ---
+  duration_ms: 0.318766
+  type: 'test'
+  ...
+# Subtest: secure profile forwards only signed identity for dashboard
+ok 4 - secure profile forwards only signed identity for dashboard
+  ---
+  duration_ms: 10.628315
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.0351
+(node:98) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 build
+> next build
+
+(node:111) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.5.2 (Turbopack)
+✓ Running next.config.ts took 119ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.8s
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 8 workers ...
+(node:166) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:167) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:182) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:183) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 8 workers (0/3) ...
+✓ Generating static pages using 8 workers (3/3) in 214ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/aurora
+├ ƒ /api/dashboard
+├ ƒ /health
+├ ƒ /health/dependencies
+├ ƒ /health/live
+├ ƒ /health/ready
+├ ƒ /health/startup
+└ ƒ /version
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+(node:44) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 typecheck
+> tsc --noEmit
+

@@ -1,0 +1,13 @@
+{
+  "kind": "stdlib line execution, not branch coverage",
+  "files": {
+    "__init__.py": {
+      "covered_lines": 0,
+      "traceable_lines": 0
+    },
+    "main.py": {
+      "covered_lines": 19,
+      "traceable_lines": 37
+    }
+  }
+}

@@ -1,0 +1,91 @@
+Input ZIP: SamsITConcepts_Studio_Analytics_M03_Containerization_ECR.zip
+Input SHA256: f7f97d2b1907cc2f37121d509fd61f9484e4e3409366e331ceeac5e8adc53d8e
+Original files: 231
+Preserved files: 231
+Unchanged: 214
+Intentionally updated: 17
+New files: 62
+Missing: 0
+
+Updated files:
+QUICKSTART.md
+README.md
+REPOSITORY-TREE.txt
+docs/ACCESS-MATRIX.md
+docs/COST-ESTIMATION.md
+docs/COVERAGE-MATRIX.csv
+docs/LAB-ROADMAP.md
+docs/PROJECT-STATE.md
+docs/labs/README.md
+samsitconcepts-studio-analytics/.gitignore
+samsitconcepts-studio-analytics/README.md
+samsitconcepts-studio-analytics/bitbucket-pipelines.yml
+samsitconcepts-studio-analytics/scripts/publish_release.py
+samsitconcepts-studio-analytics-gitops/README.md
+samsitconcepts-studio-analytics-gitops/bitbucket-pipelines.yml
+samsitconcepts-studio-analytics-infra/README.md
+samsitconcepts-studio-analytics-infra/bitbucket-pipelines.yml
+
+New files:
+docs/diagrams/module04-ci.dot
+docs/diagrams/module04-ci.png
+docs/diagrams/module04-ci.svg
+docs/diagrams/module04-identity.dot
+docs/diagrams/module04-identity.png
+docs/diagrams/module04-identity.svg
+docs/labs/LAB-12.md
+docs/labs/LAB-13.md
+docs/labs/LAB-14.md
+docs/labs/LAB-15.md
+docs/module04/README.md
+docs/module04/TEST-SCENARIOS.csv
+docs/module04/TOOLCHAIN.md
+docs/module04/exception.example.json
+evidence/module04/VALIDATION.md
+evidence/module04/backend-checks-actual.txt
+evidence/module04/backend-ci-script-actual.txt
+evidence/module04/backend-junit.xml
+evidence/module04/backend-line-coverage.json
+evidence/module04/checkov-actual.txt
+evidence/module04/checkov-full-actual.txt
+evidence/module04/checkov-sanitized-actual.txt
+evidence/module04/config-static.txt
+evidence/module04/cosign-gitleaks-actual.txt
+evidence/module04/cumulative-unit-tests.txt
+evidence/module04/frontend-checks-actual.txt
+evidence/module04/gitleaks-actual.txt
+evidence/module04/integrated-source-gate-negative.txt
+evidence/module04/kubeconform-conftest-actual.txt
+evidence/module04/preservation-report.txt
+evidence/module04/semgrep-actual.txt
+evidence/module04/semgrep-retry-actual.txt
+evidence/module04/semgrep-source-actual.txt
+evidence/module04/syft-actual.txt
+evidence/module04/syft-backend-source.cdx.json
+evidence/module04/terraform-validation.txt
+evidence/module04/tool-installation.txt
+samsitconcepts-studio-analytics-gitops/security/check.sh
+samsitconcepts-studio-analytics-gitops/security/fixtures/invalid.yaml
+samsitconcepts-studio-analytics-gitops/security/fixtures/valid.yaml
+samsitconcepts-studio-analytics-gitops/security/policy/workload.rego
+samsitconcepts-studio-analytics-infra/environments/ci-identity/.terraform.lock.hcl
+samsitconcepts-studio-analytics-infra/environments/ci-identity/main.tf
+samsitconcepts-studio-analytics-infra/environments/ci-identity/terraform.tfvars.example
+samsitconcepts-studio-analytics-infra/environments/ci-identity/tests/ci-identity.tftest.hcl
+samsitconcepts-studio-analytics-infra/environments/ci-identity/variables.tf
+samsitconcepts-studio-analytics-infra/environments/ci-identity/versions.tf
+samsitconcepts-studio-analytics-infra/modules/ci-oidc/main.tf
+samsitconcepts-studio-analytics-infra/security/check.sh
+samsitconcepts-studio-analytics/scripts/ci_backend.sh
+samsitconcepts-studio-analytics/scripts/ci_frontend.sh
+samsitconcepts-studio-analytics/scripts/ci_release.py
+samsitconcepts-studio-analytics/scripts/ci_source.sh
+samsitconcepts-studio-analytics/scripts/line_coverage.py
+samsitconcepts-studio-analytics/scripts/propose_gitops.py
+samsitconcepts-studio-analytics/scripts/security_gate.py
+samsitconcepts-studio-analytics/security/exceptions.json
+samsitconcepts-studio-analytics/security/semgrep.yml
+samsitconcepts-studio-analytics/security/sonar-project.properties
+samsitconcepts-studio-analytics/security/zap-local.sh
+samsitconcepts-studio-analytics/tests/test_module04_security.py
+scripts/run_module04_tests.sh

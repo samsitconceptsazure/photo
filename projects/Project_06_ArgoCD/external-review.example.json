@@ -1,0 +1,33 @@
+{
+  "module": 6,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-21",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual Argo components/RBAC/CMP/repo connection"
+    },
+    {
+      "lab": "LAB-22",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Observed reconciliation/drift and safeguards"
+    },
+    {
+      "lab": "LAB-23",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Real promotion evidence and independent approval as applicable"
+    },
+    {
+      "lab": "LAB-24",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Sync waves and migration hook failure/health assessment"
+    }
+  ]
+}

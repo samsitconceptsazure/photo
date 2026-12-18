@@ -1,0 +1,24 @@
+# DEV NEGATIVE TEST ONLY: temporarily let approved smoke client initiate API traffic.
+# Backend ingress should still deny it because the client is not the UI workload.
+# Delete this policy immediately after the isolation test.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: temporary-smoke-api-deny-test
+  namespace: ui-dev
+spec:
+  podSelector:
+    matchLabels:
+      studio-analytics/test-client: approved
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: api-dev
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: studio-analytics-api
+    ports:
+    - protocol: TCP
+      port: 8000

@@ -1,0 +1,8 @@
+ID,Required evidence,Reviewer,Expected result
+R01,Incident timeline and confirmed freeze of further promotion,Release Manager,Incident identified and new releases stopped
+R02,Prior approved immutable pair and ancestor revision,Technical Lead,Previous approved lock matches signed release and retained registry artifacts
+R03,Current schema/data compatibility with restored app and verified backup readiness,Database Engineer,Compatible without downgrade or data restore; otherwise stop
+R04,Prior verified QA/regression evidence and isolated recovery rehearsal,QA Engineer,Prior release evidence independently linked and smoke criteria agreed
+R05,Prior artifact security review and acceptable current findings,Security Engineer,No unapproved blocking risks
+R06,Recovery window monitoring and operator permissions,SRE,Approved recovery plan and monitoring baseline
+R07,Business decision and rollback impact authorization,Product Owner,Approved scope and business impact

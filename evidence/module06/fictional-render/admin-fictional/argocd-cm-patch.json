@@ -1,0 +1,6 @@
+{
+  "data": {
+    "application.resourceTrackingMethod": "annotation",
+    "application.sync.requireOverridePrivilegeForRevisionSync": "true"
+  }
+}

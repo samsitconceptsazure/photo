@@ -1,0 +1,27 @@
+digraph waves {
+ graph [bgcolor=white,rankdir=TB,labelloc=t,label="SamsITConcepts Studio Analytics | Module 06 — Dependency-aware deployment",fontname="DejaVu Sans",fontsize=21,pad=0.4,nodesep=0.45,ranksep=0.53]
+ node [shape=box,style="rounded,filled",fillcolor="#eff7f8",color="#087f8c",fontname="DejaVu Sans",fontsize=12,margin=0.18]
+ edge [color="#087f8c",fontname="DejaVu Sans",fontsize=10]
+ boot [label="Platform prerequisite resources\nNamespaces • hook ServiceAccounts • policies",color="#163b5b"]
+ lock [label="Approved Git lock + signed evidence\nTrusted CMP renders exact digests"]
+ pre [label="PreSync wave −1\nBackend image metadata check"]
+ gate [label="PreSync passed?",shape=diamond,color="#d98a16",fillcolor="#fff0db"]
+ config [label="Sync wave −2\nConfigMaps • Services • policies • app ServiceAccounts"]
+ backend [label="Sync wave 0\nFastAPI deployment + readiness"]
+ front [label="Sync wave 1\nNext.js deployment + readiness"]
+ scale [label="Sync wave 2\nHPA • PDB"]
+ post [label="PostSync wave 10\nUI health • API forwarding • version • synthetic dashboard"]
+ end [label="Operation succeeded\nRetain evidence • enable next approval",color="#208550",fillcolor="#e6f7ea"]
+ blocked [label="Stop rollout / promotion\nInvestigate • approved recovery",color="#af333a",fillcolor="#ffe8e8"]
+ recovery [label="Stop promotion\nAssess application rollback separately from DB recovery",color="#af333a",fillcolor="#ffe8e8"]
+ boot -> pre
+ lock -> pre
+ pre -> gate
+ gate -> config [label="PASS",color="#208550"]
+ gate -> blocked [label="FAIL",color="#af333a"]
+ config -> backend -> front -> scale -> post
+ backend -> recovery [label="Degraded",color="#af333a"]
+ front -> recovery [label="Degraded",color="#af333a"]
+ post -> end [label="PASS",color="#208550"]
+ post -> recovery [label="FAIL",color="#af333a"]
+}

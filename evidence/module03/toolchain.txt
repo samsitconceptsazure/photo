@@ -1,0 +1,7 @@
+No broken requirements found.
+Terraform v1.12.2
+on linux_amd64
+v22.24.0
+Python 3.12.16
+Docker unavailable (no executable)
+AWS CLI unavailable (no executable)

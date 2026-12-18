@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "module": 7,
+  "run_id": "6857165bb2bb484db593264b314ae02b",
+  "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+  "predecessor": "dff4e2c1be0c405d3b8ffa3026202f646977f6a91434f725bdc48d642057f800",
+  "source_sha256": "fb1593a2714ced7dc4247c7fd12c7577e31e87ec60ae58548e6453ccd5b17753",
+  "options": {
+    "docker": false,
+    "postgres": false
+  },
+  "completed_utc": "2026-12-18T13:17:28.722283+00:00",
+  "evidence": {
+    "validate.log": "e182d796ae6611411b0948e54d5f389010e2f5fe67cb238add3b409afcdb0922",
+    "implement.log": "4bac5ac54537fd7c1bff8151762b1029e72770ff208bed4561bf6c235d8b2965",
+    "preflight.log": "c7df1ab132a3d82743ceb5b6f601136e0e48fb9a36551ef5c724988365f02bbc",
+    "setup.log": "7ef34264ea9ad64e5fa9023346782670efc26537796f3fc0179bf63a612d2fd2",
+    "cleanup.log": "03ba935222dfe0b1584e101fa73ca3050e1dcfb867840b5cd37d19fee33aecc8",
+    "lab-review.json": "6b29da1fac91fe809504ca4e0963029895b2c81c3d57f95454c64175ea69e06a",
+    "evidence.log": "2da7b6ace21c9f11711447784b8a5a5f3f31c8af9b39980e1058522013d0a695"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "samsitconcepts-studio-analytics": {
+    "repository": {
+      "is_private": true,
+      "mainbranch": {
+        "name": "main"
+      }
+    },
+    "rules": [
+      {
+        "kind": "push",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "users": [],
+        "groups": []
+      },
+      {
+        "kind": "force",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "delete",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "restrict_merges",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "users": [],
+        "groups": [
+          {
+            "type": "group"
+          }
+        ]
+      },
+      {
+        "kind": "require_approvals_to_merge",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "value": 1
+      },
+      {
+        "kind": "require_passing_builds_to_merge",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "value": 1
+      },
+      {
+        "kind": "require_tasks_to_be_completed",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "require_no_changes_requested",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "reset_pullrequest_approvals_on_change",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      }
+    ]
+  },
+  "samsitconcepts-studio-analytics-gitops": {
+    "repository": {
+      "is_private": true,
+      "mainbranch": {
+        "name": "main"
+      }
+    },
+    "rules": [
+      {
+        "kind": "push",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "users": [],
+        "groups": []
+      },
+      {
+        "kind": "force",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "delete",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "restrict_merges",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "users": [],
+        "groups": [
+          {
+            "type": "group"
+          }
+        ]
+      },
+      {
+        "kind": "require_approvals_to_merge",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "value": 2
+      },
+      {
+        "kind": "require_passing_builds_to_merge",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "value": 1
+      },
+      {
+        "kind": "require_tasks_to_be_completed",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "require_no_changes_requested",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "reset_pullrequest_approvals_on_change",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      }
+    ]
+  },
+  "samsitconcepts-studio-analytics-infra": {
+    "repository": {
+      "is_private": true,
+      "mainbranch": {
+        "name": "main"
+      }
+    },
+    "rules": [
+      {
+        "kind": "push",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "users": [],
+        "groups": []
+      },
+      {
+        "kind": "force",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "delete",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "restrict_merges",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "users": [],
+        "groups": [
+          {
+            "type": "group"
+          }
+        ]
+      },
+      {
+        "kind": "require_approvals_to_merge",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "value": 2
+      },
+      {
+        "kind": "require_passing_builds_to_merge",
+        "branch_match_kind": "glob",
+        "pattern": "main",
+        "value": 1
+      },
+      {
+        "kind": "require_tasks_to_be_completed",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "require_no_changes_requested",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      },
+      {
+        "kind": "reset_pullrequest_approvals_on_change",
+        "branch_match_kind": "glob",
+        "pattern": "main"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+FAIL - ../negative-hook.yaml - main - Hook image must use approved digest format
+FAIL - ../negative-hook.yaml - main - Hook must run non-root and without token
+
+8 tests, 6 passed, 0 warnings, 2 failures, 0 exceptions
+
+Expected exit code: 1; actual: 1

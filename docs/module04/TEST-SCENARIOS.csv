@@ -1,0 +1,32 @@
+ID,Lab,Scenario,Expected,Type,Status,Evidence
+M04-001,LAB-12,Valid low vulnerability result,Pass,Fixture,Passed,cumulative-unit-tests.txt
+M04-002,LAB-12,High critical unknown findings,Block,Fixture,Passed,cumulative-unit-tests.txt
+M04-003,LAB-12,Any secret with redacted output,Block,Fixture,Passed,cumulative-unit-tests.txt
+M04-004,LAB-12,Missing report or tool unavailable,Block,Fixture,Passed,cumulative-unit-tests.txt
+M04-005,LAB-12,Actual local detached signature,Verify,Actual local,Passed,cosign-gitleaks-actual.txt
+M04-006,LAB-12,Tampered blob,Reject,Actual local,Passed,cosign-gitleaks-actual.txt
+M04-007,LAB-12,Actual source CycloneDX inventory,Nonempty inventory,Actual local,Passed,syft-actual.txt
+M04-008,LAB-12,Docker image Syft and Trivy,Scans and SBOMs,External,Pending,Requires Docker and DB
+M04-009,LAB-12,OCI digest signature with KMS,Verified,External,Pending,Requires ECR KMS
+M04-010,LAB-13,Allowed repo and env claims,Local sanity passes,Fixture,Passed,cumulative-unit-tests.txt
+M04-011,LAB-13,Wrong issuer audience repo env expired,Reject,Fixture,Passed,cumulative-unit-tests.txt
+M04-012,LAB-13,Inherited key environment scrubbed,No static credentials,Fixture,Passed,cumulative-unit-tests.txt
+M04-013,LAB-13,Terraform provider init fmt,Successful,Actual local,Passed,terraform-validation.txt
+M04-014,LAB-13,Terraform validate and test,Successful,External,Blocked,Provider handshake unavailable
+M04-015,LAB-13,Live STS permitted and denied,Correct role or AccessDenied,External,Pending,Requires sandbox
+M04-016,LAB-14,Frontend tests and build,Pass,Actual local,Passed,frontend-checks-actual.txt
+M04-017,LAB-14,Backend tests and line report,Pass,Actual local,Passed,backend-checks-actual.txt
+M04-018,LAB-14,Local DEV proposal with fictional registry references,Only DEV lock,Fixture Git,Passed,cumulative-unit-tests.txt
+M04-019,LAB-14,Altered evidence or wrong key,Reject,Fixture,Passed,cumulative-unit-tests.txt
+M04-020,LAB-14,Hosted pipeline successful and failed,Fail prevents downstream,External,Pending,Requires Bitbucket
+M04-021,LAB-14,Remote DEV-only PR,Open no merge,External,Pending,Requires scoped token
+M04-022,LAB-15,Actual Gitleaks clean and synthetic secret,Pass and block,Actual local,Passed,gitleaks-actual.txt
+M04-023,LAB-15,Expired duplicate wildcard exception,Reject,Fixture,Passed,cumulative-unit-tests.txt
+M04-024,LAB-15,Kubeconform fixture,Valid,Actual local,Passed,kubeconform-conftest-actual.txt
+M04-025,LAB-15,Conftest allowed and forbidden backend Service,Pass and block,Actual local,Passed,kubeconform-conftest-actual.txt
+M04-026,LAB-15,Checkov strict IaC gate,Block existing findings,Actual local,Blocked findings,checkov-actual.txt
+M04-027,LAB-15,Trivy vulnerability DB scan,Pass or block,External,Pending,Tool download unavailable
+M04-028,LAB-15,SonarQube and ZAP,Approved gate,External,Pending,Server and runtime required
+M04-029,LAB-15,Semgrep real source target coverage,11 targets and no local rule findings,Actual local,Passed,semgrep-source-actual.txt
+M04-030,LAB-15,Semgrep unsafe eval fixture,Exit 1,Actual local,Passed,semgrep-source-actual.txt
+M04-031,LAB-15,Integrated wrapper without Trivy,Exit 2 no PASS evidence,Actual local,Passed negative,integrated-source-gate-negative.txt

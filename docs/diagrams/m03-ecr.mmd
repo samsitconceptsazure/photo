@@ -1,0 +1,12 @@
+flowchart LR
+ IaC[Terraform approved sandbox plan] --> ECR[(2 private immutable ECR repositories)]
+ Git[Approved main tag] --> Build[Build UI and API once]
+ Build --> Smoke{Container smoke}
+ Smoke -->|pass| ECR
+ ECR --> Scan{Compare digest + Basic scan}
+ Scan -->|pass| Record[Release JSON and env]
+ Scan -->|fail| Stop[Hold promotion]
+ Record --> PR[Reviewed DEV lock PR]
+ PR --> QA[QA: same digests]
+ QA --> Prod[PROD simulation: same digests]
+ Prod -. Future modules .-> Argo[Argo CD / EKS]

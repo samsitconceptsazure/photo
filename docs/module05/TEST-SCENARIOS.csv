@@ -1,0 +1,34 @@
+ID,Lab,Scenario,Execution classification,Acceptance,Evidence/status
+M05-01,LAB-16,Exact frontend/backend digests across DEV QA PROD,Local fixture,Match exact digests; pass,Passed; real Git/Kustomize on fictional artifacts
+M05-02,LAB-16,Reject unauthorized or skipped promotion,Local fixture,Nonzero exit; no promotion,Passed; cumulative regression
+M05-03,LAB-16,Rollback to previous approved pair,Local fixture,"Prior pair restored, audit retained",Passed
+M05-04,LAB-16,Signed DEV candidate,Local fixture,Verify actual local Cosign signature; candidate only,Passed with fictional registry
+M05-05,LAB-16,Tampered or missing signed evidence,Local fixture,No candidate output,Passed
+M05-06,LAB-16,Wrong account or repository prefix,Local fixture,Blocked,Passed
+M05-07,LAB-16,Actual ECR digest and approval trace,External,"Verify exact digest, release record, approved PRs",Pending
+M05-08,LAB-17,Render all three overlays,Local actual,61 objects schema-valid,Passed
+M05-09,LAB-17,No public backend,Local actual,ClusterIP only; reject Ingress or external IP,Passed
+M05-10,LAB-17,Reject host capabilities and root,Local actual,Policy validation fails,Passed
+M05-11,LAB-17,Sandbox cluster/account/CA mismatch,Local fixture,Scope guard rejects,Passed
+M05-12,LAB-17,Actual EKS discovery and API dry run,External,Approved cluster and exact resources accepted,Pending
+M05-13,LAB-17,DEV Pods and actual digest pull,External,Ready Pods; actual imageIDs match release,Pending
+M05-14,LAB-18,Cross-environment and unrestricted policy,Local actual,Reject mutations,Passed
+M05-15,LAB-18,UI DNS and internal API path,External,UI reaches same-env API on 8000,Pending
+M05-16,LAB-18,Unauthorized namespace or pod,External,API connection refused/times out while positive control works,Pending
+M05-17,LAB-18,Restricted outbound and DNS,External,DNS allowed; unauthorized egress denied,Pending
+M05-18,LAB-18,Negative public access,External,No public service/Ingress; no API endpoint,Pending
+M05-19,LAB-19,Probe deletion and invalid PDB,Local actual,Reject changes,Passed
+M05-20,LAB-19,HPA owns replica count,Local actual,No direct replica pin,Passed
+M05-21,LAB-19,Startup/liveness/readiness events,External,Probes observed in running sandbox,Pending
+M05-22,LAB-19,Failed Pod replacement,External,Controller replaces pod; measure recovery,Pending
+M05-23,LAB-19,HPA CPU load and scale down,External,Measured replica changes and limits respected,Pending
+M05-24,LAB-19,PDB and eviction,External,Voluntary evictions respect budget,Pending
+M05-25,LAB-19,Rolling update and graceful termination,External,"Measure ready capacity, latency and errors; no zero downtime claim",Pending
+M05-26,LAB-19,AZ and hostname spreading,External,Observed distribution where capacity supports it,Pending
+M05-27,LAB-20,Deterministic Kustomize renderer,Local actual,Repeat byte-identical output,Passed
+M05-28,LAB-20,"Environment labels, namespace and config isolation",Local actual,Reject cross-env config and unexpected keys,Passed
+M05-29,LAB-20,No secret or mutable tag in rendered state,Local actual,Reject injected Secret or mutable ref,Passed
+M05-30,LAB-20,Direct raw overlay build,Local actual,Fail closed: generated component absent,Passed
+M05-31,LAB-20,CI schema and policy gate,Local actual,"61 valid, 610 rule evaluations passed",Passed
+M05-32,LAB-20,Approved hosted Bitbucket validation,External,Required PR status and artifacts available,Pending
+M05-33,LAB-20,Argo desired state rendering,Later module,Approved CMP/render integration; restricted sync,Module 06 pending

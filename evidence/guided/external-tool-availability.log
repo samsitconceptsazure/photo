@@ -1,0 +1,7 @@
+docker: unavailable on PATH
+pg_config: unavailable on PATH
+initdb: unavailable on PATH
+pg_ctl: unavailable on PATH
+postgres: unavailable on PATH
+aws: unavailable on PATH
+kubectl: unavailable on PATH

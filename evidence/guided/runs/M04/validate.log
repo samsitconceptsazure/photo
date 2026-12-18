@@ -1,0 +1,193 @@
+
+--- samsitconcepts-studio-analytics: test_module04_security.py | 2026-12-18T13:15:02.400462+00:00 ---
+test_local_dev_proposal (test_module04_security.TestEnvelopeAndProposal.test_local_dev_proposal) ... ok
+test_signature_failure (test_module04_security.TestEnvelopeAndProposal.test_signature_failure) ... ok
+test_tamper_release (test_module04_security.TestEnvelopeAndProposal.test_tamper_release) ... ok
+test_tamper_sbom (test_module04_security.TestEnvelopeAndProposal.test_tamper_sbom) ... ok
+test_valid_fixture (test_module04_security.TestEnvelopeAndProposal.test_valid_fixture) ... ok
+test_wrong_key (test_module04_security.TestEnvelopeAndProposal.test_wrong_key) ... ok
+test_bad_jwt (test_module04_security.TestOIDC.test_bad_jwt) ... ok
+test_expected_claims (test_module04_security.TestOIDC.test_expected_claims) ... ok
+test_expiry (test_module04_security.TestOIDC.test_expiry) ... ok
+test_future_iat (test_module04_security.TestOIDC.test_future_iat) ... ok
+test_missing_env (test_module04_security.TestOIDC.test_missing_env) ... ok
+test_nbf (test_module04_security.TestOIDC.test_nbf) ... ok
+test_other_env (test_module04_security.TestOIDC.test_other_env) ... ok
+test_other_repo (test_module04_security.TestOIDC.test_other_repo) ... ok
+test_static_credentials_removed (test_module04_security.TestOIDC.test_static_credentials_removed) ... ok
+test_wrong_audience (test_module04_security.TestOIDC.test_wrong_audience) ... ok
+test_wrong_issuer (test_module04_security.TestOIDC.test_wrong_issuer) ... ok
+test_block_critical (test_module04_security.TestSecurity.test_block_critical) ... ok
+test_block_high (test_module04_security.TestSecurity.test_block_high) ... ok
+test_block_unknown (test_module04_security.TestSecurity.test_block_unknown) ... ok
+test_duplicate (test_module04_security.TestSecurity.test_duplicate) ... ok
+test_exact_exception (test_module04_security.TestSecurity.test_exact_exception) ... ok
+test_expired (test_module04_security.TestSecurity.test_expired) ... ok
+test_long (test_module04_security.TestSecurity.test_long) ... ok
+test_low (test_module04_security.TestSecurity.test_low) ... ok
+test_malformed_findings (test_module04_security.TestSecurity.test_malformed_findings) ... ok
+test_malformed_severity (test_module04_security.TestSecurity.test_malformed_severity) ... ok
+test_missing_report (test_module04_security.TestSecurity.test_missing_report) ... ok
+test_nonzero_tool (test_module04_security.TestSecurity.test_nonzero_tool) ... ok
+test_secret_no_leak (test_module04_security.TestSecurity.test_secret_no_leak) ... ok
+test_sign_key_mismatch (test_module04_security.TestSecurity.test_sign_key_mismatch) ... ok
+test_trivy_bad_report (test_module04_security.TestSecurity.test_trivy_bad_report) ... ok
+test_unavailable_tool (test_module04_security.TestSecurity.test_unavailable_tool) ... ok
+test_wildcard (test_module04_security.TestSecurity.test_wildcard) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.657s
+
+OK
+
+exit=0
+
+--- samsitconcepts-studio-analytics: test_source_policy.py | 2026-12-18T13:15:03.429687+00:00 ---
+test_all_commits_checked (test_source_policy.SourcePolicyTests.test_all_commits_checked) ... ok
+test_bad_branch (test_source_policy.SourcePolicyTests.test_bad_branch) ... ok
+test_bad_sha (test_source_policy.SourcePolicyTests.test_bad_sha) ... ok
+test_bugfix (test_source_policy.SourcePolicyTests.test_bugfix) ... ok
+test_good_feature (test_source_policy.SourcePolicyTests.test_good_feature) ... ok
+test_good_hotfix (test_source_policy.SourcePolicyTests.test_good_hotfix) ... ok
+test_merge_commits_disallowed (test_source_policy.SourcePolicyTests.test_merge_commits_disallowed) ... ok
+test_no_new_commits (test_source_policy.SourcePolicyTests.test_no_new_commits) ... ok
+test_stale_base (test_source_policy.SourcePolicyTests.test_stale_base) ... ok
+test_wrong_destination (test_source_policy.SourcePolicyTests.test_wrong_destination) ... ok
+test_wrong_issue (test_source_policy.SourcePolicyTests.test_wrong_issue) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.605s
+
+OK
+
+exit=0
+
+--- samsitconcepts-studio-analytics-gitops: test_source_policy.py | 2026-12-18T13:15:05.272357+00:00 ---
+test_all_commits_checked (test_source_policy.SourcePolicyTests.test_all_commits_checked) ... ok
+test_bad_branch (test_source_policy.SourcePolicyTests.test_bad_branch) ... ok
+test_bad_sha (test_source_policy.SourcePolicyTests.test_bad_sha) ... ok
+test_bugfix (test_source_policy.SourcePolicyTests.test_bugfix) ... ok
+test_good_feature (test_source_policy.SourcePolicyTests.test_good_feature) ... ok
+test_good_hotfix (test_source_policy.SourcePolicyTests.test_good_hotfix) ... ok
+test_merge_commits_disallowed (test_source_policy.SourcePolicyTests.test_merge_commits_disallowed) ... ok
+test_no_new_commits (test_source_policy.SourcePolicyTests.test_no_new_commits) ... ok
+test_stale_base (test_source_policy.SourcePolicyTests.test_stale_base) ... ok
+test_wrong_destination (test_source_policy.SourcePolicyTests.test_wrong_destination) ... ok
+test_wrong_issue (test_source_policy.SourcePolicyTests.test_wrong_issue) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.943s
+
+OK
+
+exit=0
+
+--- samsitconcepts-studio-analytics-infra: test_source_policy.py | 2026-12-18T13:15:06.364996+00:00 ---
+test_all_commits_checked (test_source_policy.SourcePolicyTests.test_all_commits_checked) ... ok
+test_bad_branch (test_source_policy.SourcePolicyTests.test_bad_branch) ... ok
+test_bad_sha (test_source_policy.SourcePolicyTests.test_bad_sha) ... ok
+test_bugfix (test_source_policy.SourcePolicyTests.test_bugfix) ... ok
+test_good_feature (test_source_policy.SourcePolicyTests.test_good_feature) ... ok
+test_good_hotfix (test_source_policy.SourcePolicyTests.test_good_hotfix) ... ok
+test_merge_commits_disallowed (test_source_policy.SourcePolicyTests.test_merge_commits_disallowed) ... ok
+test_no_new_commits (test_source_policy.SourcePolicyTests.test_no_new_commits) ... ok
+test_stale_base (test_source_policy.SourcePolicyTests.test_stale_base) ... ok
+test_wrong_destination (test_source_policy.SourcePolicyTests.test_wrong_destination) ... ok
+test_wrong_issue (test_source_policy.SourcePolicyTests.test_wrong_issue) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.902s
+
+OK
+
+exit=0
+
+--- Backend pytest | 2026-12-18T13:15:07.434703+00:00 ---
+........                                                              [100%]
+=============================== warnings summary ===============================
+../../../../m08/work/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/scratch/6f806eeb7233/m08/work/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning, 3 subtests passed in 1.97s
+
+exit=0
+
+--- Frontend lint | 2026-12-18T13:15:10.375278+00:00 ---
+(node:3378) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 lint
+> eslint . --max-warnings 0
+
+(node:3391) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+exit=0
+
+--- Frontend test | 2026-12-18T13:15:11.905629+00:00 ---
+(node:3403) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 test
+> node --test tests/*.test.mjs
+
+(node:3416) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:3423) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: runtime origin, safe fallback and invalid config
+ok 1 - runtime origin, safe fallback and invalid config
+  ---
+  duration_ms: 4.957439
+  type: 'test'
+  ...
+# Subtest: server-side request, invalid path, unavailable dependency and redirect
+ok 2 - server-side request, invalid path, unavailable dependency and redirect
+  ---
+  duration_ms: 55.902439
+  type: 'test'
+  ...
+# Subtest: release runtime metadata reflects non-secret build variables
+ok 3 - release runtime metadata reflects non-secret build variables
+  ---
+  duration_ms: 0.564996
+  type: 'test'
+  ...
+# Subtest: secure profile forwards only signed identity for dashboard
+ok 4 - secure profile forwards only signed identity for dashboard
+  ---
+  duration_ms: 29.532737
+  type: 'test'
+  ...
+# (node:3424) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bounded frontend logs, correlation, disabled default
+ok 5 - bounded frontend logs, correlation, disabled default
+  ---
+  duration_ms: 2.848675
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 331.76713
+
+exit=0
+
+--- Frontend typecheck | 2026-12-18T13:15:12.628407+00:00 ---
+(node:3439) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> studio-analytics-ui@0.1.0 typecheck
+> tsc --noEmit
+
+
+exit=0

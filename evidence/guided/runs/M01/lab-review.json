@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-01",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Signed topology and documented unknowns",
+    "manual": "docs/labs/LAB-01.md"
+  },
+  {
+    "lab": "LAB-02",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Reviewed flow and trust boundary",
+    "manual": "docs/labs/LAB-02.md"
+  },
+  {
+    "lab": "LAB-03",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Redacted inventory, gap register",
+    "manual": "docs/labs/LAB-03.md"
+  },
+  {
+    "lab": "LAB-04",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Reviewed role matrix",
+    "manual": "docs/labs/LAB-04.md"
+  }
+]

@@ -1,0 +1,21 @@
+Fresh archive extraction; no active learner state:
+M01: NOT_STARTED
+M02: NOT_STARTED
+M03: NOT_STARTED
+M04: NOT_STARTED
+M05: NOT_STARTED
+M06: NOT_STARTED
+M07: NOT_STARTED
+M08: NOT_STARTED
+M09: NOT_STARTED
+M10: NOT_STARTED
+Project 10 — Observability, Incident Management, Agile Delivery and Operational Handover | LAB 37–40
+Purpose: Telemetry, 40 incident drills, Jira/KPI mapping, protected Terraform and handover
+Stages: preflight -> setup -> implement -> validate -> evidence -> cleanup
+Read: projects/Project_10_Operations/README.md
+Cloud/hosted steps are manual and separately gated. No mutation is automated.
+Out-of-order negative test: Project 02 must be blocked
+BLOCKED: Complete Project 01 first
+exit=2
+Archive fingerprint check
+Exact tracked source fingerprint verified

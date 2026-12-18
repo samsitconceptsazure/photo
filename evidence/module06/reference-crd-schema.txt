@@ -1,0 +1,5 @@
+Reference CRDs: upstream Argo CD v3.2.0
+8f7ab4fc146af169e1033a97ea55ad77687b98d7ba95bf39f286ab751e7504f3  ../tooling/application-crd.yaml
+d3b1e7d1c88146d6476d6458c824fea85aac56c1129f7d9c97acca14d98f76ad  ../tooling/appproject-crd.yaml
+Validated 6 Argo custom resources against reference CRD schema
+Summary: 83 resources found in 5 files - Valid: 83, Invalid: 0, Errors: 0, Skipped: 0

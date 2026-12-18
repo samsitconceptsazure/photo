@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-05",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Repo settings and commit hashes",
+    "manual": "docs/labs/LAB-05.md"
+  },
+  {
+    "lab": "LAB-06",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "PR and branch rules evidence",
+    "manual": "docs/labs/LAB-06.md"
+  },
+  {
+    "lab": "LAB-07",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Sanitized release record",
+    "manual": "docs/labs/LAB-07.md"
+  },
+  {
+    "lab": "LAB-08",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Git diff/review and revert",
+    "manual": "docs/labs/LAB-08.md"
+  }
+]

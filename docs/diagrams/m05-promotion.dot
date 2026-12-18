@@ -1,0 +1,23 @@
+digraph M05 {
+ graph [bgcolor=white,fontname="Helvetica",label="Studio Analytics | Build once, render many (Module 05)",labelloc=t,fontsize=22,rankdir=TB,pad=.25,nodesep=.42,ranksep=.55]
+ node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=12,fillcolor="#eaf4f4",color="#237f82",margin=".20,.12"]
+ edge [fontname="Helvetica",fontsize=11,color="#263d55",penwidth=1.4]
+ ci [label="Bitbucket CI (Module 04)\nNext.js + FastAPI independent builds"];
+ ecr [label="ECR immutable digest pair\nSigned release envelope + SBOM", fillcolor="#e3f3e7",color="#22804d"];
+ ci -> ecr [label="publish once"];
+ dev [label="DEV proposed\nrelease-lock.json"]; qa [label="QA proposed\ncopy exact DEV pair"]; prod [label="PROD review only\ncopy exact QA pair"];
+ ecr -> dev [label="reviewed GitOps PR"];
+ dev -> qa [label="DEV evidence + PR",color="#b6811f"];qa -> prod [label="QA evidence + approval",color="#b6811f"];
+ {rank=same; dev; qa; prod}
+ base [label="Reusable Kubernetes bases\nUI + private API",fillcolor="#f0f3f6"];
+ stage [label="Staged Kustomize render\nlock → temporary image component\nno duplicate digest patch"];
+ {dev qa prod base} -> stage;
+ gate [label="Static validation\nKubeconform • Conftest • exact inventory",fillcolor="#e3f3e7",color="#22804d"];
+ stage -> gate; fail [label="Block: wrong digest / namespace / signature / policy",fillcolor="#fde8e8",color="#b52b32"];
+ stage -> fail [style=dashed,color="#b52b32"];
+ review [label="DEV sandbox candidate only\nM04 signature + ECR scope + operator review",fillcolor="#fff2d4",color="#b6811f"];
+ preview [label="Preview DEV / QA / PROD\nNo deploy",fillcolor="#f0f3f6"];
+ gate -> preview; gate -> review;
+ argo [label="Argo CD integration in Module 06\nNo native raw overlay sync yet",fillcolor="#f0f3f6"];
+ review -> argo [style=dashed,arrowhead=none];
+}

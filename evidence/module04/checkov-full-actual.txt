@@ -1,0 +1,118 @@
+3.2.495
+terraform scan results:
+
+Passed checks: 28, Failed checks: 2, Skipped checks: 0
+
+Check: CKV_AWS_136: "Ensure that ECR repositories are encrypted using KMS"
+	FAILED for resource: aws_ecr_repository.artifact["backend"]
+	File: /ecr/main.tf:18-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ecr-repositories-are-encrypted
+
+		18 | resource "aws_ecr_repository" "artifact" {
+		19 |   for_each             = local.components
+		20 |   name                 = "${var.name_prefix}-${each.key}"
+		21 |   image_tag_mutability = "IMMUTABLE"
+		22 |   force_delete         = false
+		23 |   encryption_configuration {
+		24 |     encryption_type = var.encryption_type
+		25 |     kms_key         = var.kms_key_arn
+		26 |   }
+		27 |   image_scanning_configuration {
+		28 |     scan_on_push = true
+		29 |   }
+		30 |   tags = merge(var.tags, { Component = each.key })
+		31 |   lifecycle {
+		32 |     precondition {
+		33 |       condition     = var.encryption_type == "KMS" ? var.kms_key_arn != null : var.kms_key_arn == null
+		34 |       error_message = "KMS requires an approved key ARN; AES256 must not specify one."
+		35 |     }
+		36 |   }
+		37 | }
+
+Check: CKV_AWS_136: "Ensure that ECR repositories are encrypted using KMS"
+	FAILED for resource: aws_ecr_repository.artifact["frontend"]
+	File: /ecr/main.tf:18-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ecr-repositories-are-encrypted
+
+		18 | resource "aws_ecr_repository" "artifact" {
+		19 |   for_each             = local.components
+		20 |   name                 = "${var.name_prefix}-${each.key}"
+		21 |   image_tag_mutability = "IMMUTABLE"
+		22 |   force_delete         = false
+		23 |   encryption_configuration {
+		24 |     encryption_type = var.encryption_type
+		25 |     kms_key         = var.kms_key_arn
+		26 |   }
+		27 |   image_scanning_configuration {
+		28 |     scan_on_push = true
+		29 |   }
+		30 |   tags = merge(var.tags, { Component = each.key })
+		31 |   lifecycle {
+		32 |     precondition {
+		33 |       condition     = var.encryption_type == "KMS" ? var.kms_key_arn != null : var.kms_key_arn == null
+		34 |       error_message = "KMS requires an approved key ARN; AES256 must not specify one."
+		35 |     }
+		36 |   }
+		37 | }
+
+
+terraform scan results:
+
+Passed checks: 38, Failed checks: 2, Skipped checks: 0
+
+Check: CKV_AWS_136: "Ensure that ECR repositories are encrypted using KMS"
+	FAILED for resource: module.ecr.aws_ecr_repository.artifact["frontend"]
+	File: /../modules/ecr/main.tf:18-37
+	Calling File: /artifacts/main.tf:1-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ecr-repositories-are-encrypted
+
+		18 | resource "aws_ecr_repository" "artifact" {
+		19 |   for_each             = local.components
+		20 |   name                 = "${var.name_prefix}-${each.key}"
+		21 |   image_tag_mutability = "IMMUTABLE"
+		22 |   force_delete         = false
+		23 |   encryption_configuration {
+		24 |     encryption_type = var.encryption_type
+		25 |     kms_key         = var.kms_key_arn
+		26 |   }
+		27 |   image_scanning_configuration {
+		28 |     scan_on_push = true
+		29 |   }
+		30 |   tags = merge(var.tags, { Component = each.key })
+		31 |   lifecycle {
+		32 |     precondition {
+		33 |       condition     = var.encryption_type == "KMS" ? var.kms_key_arn != null : var.kms_key_arn == null
+		34 |       error_message = "KMS requires an approved key ARN; AES256 must not specify one."
+		35 |     }
+		36 |   }
+		37 | }
+
+Check: CKV_AWS_136: "Ensure that ECR repositories are encrypted using KMS"
+	FAILED for resource: module.ecr.aws_ecr_repository.artifact["backend"]
+	File: /../modules/ecr/main.tf:18-37
+	Calling File: /artifacts/main.tf:1-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ecr-repositories-are-encrypted
+
+		18 | resource "aws_ecr_repository" "artifact" {
+		19 |   for_each             = local.components
+		20 |   name                 = "${var.name_prefix}-${each.key}"
+		21 |   image_tag_mutability = "IMMUTABLE"
+		22 |   force_delete         = false
+		23 |   encryption_configuration {
+		24 |     encryption_type = var.encryption_type
+		25 |     kms_key         = var.kms_key_arn
+		26 |   }
+		27 |   image_scanning_configuration {
+		28 |     scan_on_push = true
+		29 |   }
+		30 |   tags = merge(var.tags, { Component = each.key })
+		31 |   lifecycle {
+		32 |     precondition {
+		33 |       condition     = var.encryption_type == "KMS" ? var.kms_key_arn != null : var.kms_key_arn == null
+		34 |       error_message = "KMS requires an approved key ARN; AES256 must not specify one."
+		35 |     }
+		36 |   }
+		37 | }
+
+
+Gate exit=1

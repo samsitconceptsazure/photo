@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "module": 6,
+  "run_id": "da7e8c183cd844ea935ce2041995581e",
+  "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+  "predecessor": "10e2e1fc197e958f7f9a1b5b888421a2ec43d393526e02a2f3b8088cddedaf99",
+  "source_sha256": "fb1593a2714ced7dc4247c7fd12c7577e31e87ec60ae58548e6453ccd5b17753",
+  "options": {
+    "docker": false,
+    "postgres": false
+  },
+  "completed_utc": "2026-12-18T13:17:10.484304+00:00",
+  "evidence": {
+    "validate.log": "bc9a70deaf4a6f41a4bfbc3042024060462cee130a52623c9df65492b3c7d376",
+    "implement.log": "26ac929bbd55b9c058eb07d52b5bec010600d74152c55852389bdf0fda787839",
+    "preflight.log": "e3ca868f4bed760860bec6848666ee279cbeea8f7db640b32dd74f6f4ec0e97e",
+    "setup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cleanup.log": "03ba935222dfe0b1584e101fa73ca3050e1dcfb867840b5cd37d19fee33aecc8",
+    "lab-review.json": "0d352feb8d2e1673526b610f27dfd3e8c7a84f19d29ccea8943096b31a98e670",
+    "evidence.log": "2da7b6ace21c9f11711447784b8a5a5f3f31c8af9b39980e1058522013d0a695",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/README.txt": "5ae056790f4cdac4a07ed5643829027878a78916671f786b1cd2dabe2d767c47",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/drift-simulation.json": "eded513a896128a37c90ee1ea9be83bd7993365d6e3e0aa232c2bddde74300a5",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/prod-fictional.yaml": "8e56df21c39e600ca008ab8cd53a0dda20a1f39fa8234dc423dfa764bd69f876",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/qa-fictional.yaml": "22f03f7b101451ea6cbab49ce4abc0d5b8cffc853850ad31171031d3522c6055",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/dev-fictional.yaml": "0fadfb44b9320830f0f2b9099011ebc991bc88eacc1db6bd35bfa2851846c5dc",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/argocd-rbac-cm-patch.json": "56e3b7b8621a9bdfddb9be01a623ea3446f3ba7768ae9abbd2e8b24493c85a54",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/argocd-cm-patch.json": "8b4949caca6003fc7b2d2a152934085b400155f05031af9d92331aa98791693a",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/studio-cmp-policy.yaml": "bc9510227cabef32ddbd059a5c88085ec6673eca89788ca134186171097762e7",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/repo-server-patch.json": "c2b83d02e5acf2065864b8d1316e131c527cc01bf4ff3ce212b9c13147494617",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/platform-prerequisites.yaml": "3bb9802cdec7b2dd48e8e2b3c9293aeee7059b85e909e9a934448c209cb0e230",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/projects.yaml": "39d78a3180b837d1b49ee1d9fb76f921582ba4a6b65044712ba0fbef279eaeec",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/application-dev.yaml": "b4a000d0031d2470972e2acbd2d7758f90021e912fe226d772cb0fb16428d67d",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/NOT-APPLIED.txt": "50e7881d8798aa46a4fccc385b3b79030541b42f915dc29c3a6190420980db64",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/application-prod.yaml": "3051134651283341cb73a25a014a2f61dc27e4cf989fad1d99690b7907d3fe70",
+    "fixtures/cmp-cb0f43fd69c64a53ae68129906ed3528/admin-fictional/application-qa.yaml": "ee00bb0ecf9dbf672163d2b318348aad181ae942ec3c80c2bbf6823d27ce9f87"
+  }
+}

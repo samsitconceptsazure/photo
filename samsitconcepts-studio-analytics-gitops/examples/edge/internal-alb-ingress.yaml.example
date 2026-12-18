@@ -1,0 +1,32 @@
+# REVIEW TEMPLATE ONLY. Excluded from all overlays. No auth in current app.
+# Would create an INTERNAL ALB via an approved AWS Load Balancer Controller.
+# Replace ALL REPLACE_* values; verify ownership, private source CIDRs, ACM,
+# subnets, SG, WAF requirements, target health and explicit network-policy exception.
+# Never apply to existing production. Do not expose this demo on the internet.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: studio-analytics-ui-internal
+  namespace: ui-dev
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/certificate-arn: REPLACE_APPROVED_ACM_ARN
+    alb.ingress.kubernetes.io/subnets: REPLACE_APPROVED_PRIVATE_SUBNET_IDS
+    alb.ingress.kubernetes.io/inbound-cidrs: REPLACE_APPROVED_PRIVATE_CLIENT_CIDRS
+    alb.ingress.kubernetes.io/healthcheck-path: /health/ready
+    alb.ingress.kubernetes.io/backend-protocol: HTTP
+spec:
+  ingressClassName: alb
+  rules:
+  - host: REPLACE_APPROVED_INTERNAL_DNS_NAME
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: studio-analytics-ui
+            port:
+              number: 3000

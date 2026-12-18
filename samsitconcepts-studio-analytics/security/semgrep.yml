@@ -1,0 +1,16 @@
+rules:
+  - id: sia-python-unsafe-shell
+    languages: [python]
+    message: Avoid shell=True; use validated argument arrays.
+    severity: ERROR
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: sia-python-unsafe-eval
+    languages: [python]
+    message: Do not evaluate untrusted dynamic code.
+    severity: ERROR
+    pattern: eval(...)
+  - id: sia-js-unsafe-eval
+    languages: [javascript, typescript]
+    message: Do not evaluate dynamic code.
+    severity: ERROR
+    pattern: eval(...)

@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-29",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Revision and lock evidence; backup readiness",
+    "manual": "docs/labs/LAB-29.md"
+  },
+  {
+    "lab": "LAB-30",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Versioned object verification and sanitized inference status",
+    "manual": "docs/labs/LAB-30.md"
+  },
+  {
+    "lab": "LAB-31",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Warehouse counts, grants, query history",
+    "manual": "docs/labs/LAB-31.md"
+  },
+  {
+    "lab": "LAB-32",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Usage and response validation evidence",
+    "manual": "docs/labs/LAB-32.md"
+  }
+]

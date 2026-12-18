@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "module": 2,
+  "run_id": "319a56679b3d420cb14f91034413991c",
+  "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+  "predecessor": "edf9d196b3f39d43c2ad86ccda6d877b59b2c6fbe3d3f72009785919f55fcbee",
+  "source_sha256": "fb1593a2714ced7dc4247c7fd12c7577e31e87ec60ae58548e6453ccd5b17753",
+  "options": {
+    "docker": false,
+    "postgres": false
+  },
+  "completed_utc": "2026-12-18T13:14:12.348929+00:00",
+  "evidence": {
+    "validate.log": "a71c900462bb7e8d8d5c60479caf201045ae3e861d46baa6fc46e5a224c429aa",
+    "implement.log": "02e366ab01d55a5948c5be8677e6316cfa58fd11b9efb6eb6facdab57edd63d5",
+    "preflight.log": "b6c49406ea66c9bfeed2841c4a8ac32facb65609c5d7717fbda932be7b20ffc9",
+    "setup.log": "3fb688ec4ae84eb6d33aab6f163cdd1354ab9be05983a9f845a2ec809301e5cd",
+    "cleanup.log": "03ba935222dfe0b1584e101fa73ca3050e1dcfb867840b5cd37d19fee33aecc8",
+    "lab-review.json": "efe9a0e0da2fd23ff755dacac90fc8d9f0cad9b4e6e30ead722f5e72300e6e46",
+    "evidence.log": "2da7b6ace21c9f11711447784b8a5a5f3f31c8af9b39980e1058522013d0a695",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/release-101.json": "e3261ba33f12198aa1644f2a6b67cefc88f43b69e15a56f6d84fa2657b11adfc",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/final-qa-release-lock.json": "0c5ea93e70edcffcbf54de08a282f6f93c6fec1af4b8cdcfd2a1886154fee27d",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/release-102.env": "3c13e44e28abeabeaa43c79b1581f80ef06a21e83adfee4ad00f830d0bf5b2fa",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/final-dev-release-lock.json": "0a878b205826a97b229440a68b92ab1b366d5de276dc6e16769860393aeedfa5",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/release-101.env": "0dfc328b6b65aa8a0294a0a1dd6ccadafcdca33abf8354d76e7df5055cba55b7",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/demo-audit.json": "f28e477d93f2c53f5988753ee2523227ccbb321da475f5a284b2252672b1dbbe",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/release-102.json": "e2d67221a5805571941619d98cda50f9eafc8b2abb8391046514ea1aa8b06ae2",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/gitops-history.txt": "5aa165c56674a7779f075cd9c98e76b0743b9aa516b99b26387fed8e809c886f",
+    "fixtures/git-3992074604db4ef2af1814cef4285fa8/final-prod-release-lock.json": "cc3244e28b5a91c5bc11ea01ba5efc1d14c1a6a7c836bb1ab3856dbb1491718f"
+  }
+}

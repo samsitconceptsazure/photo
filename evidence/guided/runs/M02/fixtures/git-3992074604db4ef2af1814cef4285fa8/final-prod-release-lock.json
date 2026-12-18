@@ -1,0 +1,31 @@
+{
+  "change": {
+    "action": "rollback",
+    "evidence_ref": "SIM:approved-example-rollback",
+    "previous_revision": "147e414c17c10c546d0d5f448958fb0f78609b37",
+    "source": "history"
+  },
+  "environment": "prod",
+  "release": {
+    "artifact_mode": "simulation",
+    "build_number": 101,
+    "created_at": "2026-12-18T13:13:44.116044Z",
+    "images": {
+      "backend": {
+        "digest": "sha256:a66661c2a4cf28fce044f50d06a1466a7f060514e5d214a257a7cce3cbe6f5d5",
+        "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-backend"
+      },
+      "frontend": {
+        "digest": "sha256:486f773ab8ee6867089c3aef47377c9376753e87c8bf32f1452282ffb6ab1ba9",
+        "repository": "000000000000.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-frontend"
+      }
+    },
+    "issue": "SIA-7",
+    "pull_request": 101,
+    "schema_version": 1,
+    "source_commit": "f5f11cf79e31d47e28cfb774122353462f3faa0d",
+    "source_repository": "training/samsitconcepts-studio-analytics",
+    "version": "v0.1.1"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=0.25,label="Studio Analytics | LAB36 — Recovery decision (no automatic data restore)",labelloc=t,fontsize=24,fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#ECF7F7",color="#147D80",fontname="DejaVu Sans",fontsize=13,margin="0.18,0.12"];
+edge [color="#244766",penwidth=1.6,fontname="DejaVu Sans",fontsize=11];
+fail[label="Failed release\nFreeze promotion",fillcolor="#FCE6E6",color="#B52F36"];
+kind[label="Classify failure",shape=diamond,fillcolor="#FFF0CC",color="#C48720"];fail->kind;
+app[label="Application\nPrevious signed pair"];conf[label="Configuration\nReview revert + CMP rebuild"];db[label="DB migration\nDBA transaction assessment"];ext[label="External dependency\nOwner remediation"];
+{rank=same;app;conf;db;ext} kind->app;kind->conf;kind->db;kind->ext;
+compat[label="Retained digest +\ncompatible schema?",shape=diamond,fillcolor="#FFF0CC",color="#C48720"];app->compat;
+lock[label="New approved rollback PR\nSeven recovery case checks"];compat->lock[label="yes"];
+stop[label="Stop / DBA escalation",fillcolor="#FCE6E6",color="#B52F36"];compat->stop[label="no"]; {rank=same;lock;stop;restore}
+restore[label="Separate approved recovery\nPITR to new cluster / S3 versions"];db->restore;stop->db;
+sync[label="Argo full sync\nNO migration on rollback"];lock->sync;conf->sync[label="own gate"];
+validation[label="Smoke + metrics + owner review",fillcolor="#DFF4E5",color="#28884A"];{sync ext restore}->validation;
+}

@@ -1,0 +1,13 @@
+PASS verified binary build-context assembly (local bytes; no Docker build)
+PASS dev actual Cosign verification + Kustomize + hook rendering; 21 objects, same fictional immutable pair
+PASS rejection: qa missing approval
+PASS rejection: qa wrong lock hash
+PASS qa actual Cosign verification + Kustomize + hook rendering; 20 objects, same fictional immutable pair
+PASS rejection: prod missing approval
+PASS rejection: prod wrong lock hash
+PASS prod actual Cosign verification + Kustomize + hook rendering; 20 objects, same fictional immutable pair
+PASS drift comparison and simulated repair; HPA replicas ignored
+PASS rejection: checkout config tamper
+PASS rejection: signed evidence tamper
+PASS untrusted checkout scripts not executed
+Ephemeral private key/evidence and working trees deleted; no cloud deployment.

@@ -1,0 +1,33 @@
+{
+  "module": 4,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-12",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual scanner/SBOM/signature evidence"
+    },
+    {
+      "lab": "LAB-13",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "OIDC scope and actual STS positive/denial proof"
+    },
+    {
+      "lab": "LAB-14",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Hosted PR/main/release pipeline success and controlled failure"
+    },
+    {
+      "lab": "LAB-15",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Security gate/exception/rejection review"
+    }
+  ]
+}

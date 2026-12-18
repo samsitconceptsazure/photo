@@ -1,0 +1,30 @@
+Original M02 archive SHA256: f278d10c67ceca947ed6b193cd19143c4b2150a859c8129abe48667858de3f2d
+Original regular files: 157
+Missing: 0
+Byte-identical: 133
+Intentionally updated files: 24
+QUICKSTART.md
+README.md
+REPOSITORY-TREE.txt
+docs/COST-ESTIMATION.md
+docs/COVERAGE-MATRIX.csv
+docs/PROJECT-STATE.md
+docs/REPOSITORY-DESIGN.md
+docs/diagrams/README.md
+docs/labs/README.md
+samsitconcepts-studio-analytics/README.md
+samsitconcepts-studio-analytics/backend/.dockerignore
+samsitconcepts-studio-analytics/backend/Dockerfile
+samsitconcepts-studio-analytics/backend/requirements-dev.txt
+samsitconcepts-studio-analytics/backend/tests/test_pilot.py
+samsitconcepts-studio-analytics/compose.yaml
+samsitconcepts-studio-analytics/frontend/.dockerignore
+samsitconcepts-studio-analytics/frontend/Dockerfile
+samsitconcepts-studio-analytics/frontend/app/page.tsx
+samsitconcepts-studio-analytics/frontend/package-lock.json
+samsitconcepts-studio-analytics/frontend/package.json
+samsitconcepts-studio-analytics/scripts/release_env.py
+samsitconcepts-studio-analytics-gitops/README.md
+samsitconcepts-studio-analytics-gitops/tests/test_gitops_release.py
+samsitconcepts-studio-analytics-infra/README.md
+All original labs, original evidence, backend application source and original release contract preserved. Existing frontend dashboard still functional and server-side request helper refactored. M02 release_env CLI refactored for reuse; regressions passed.

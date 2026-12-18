@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-33",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Test report per ID and revision",
+    "manual": "docs/labs/LAB-33.md"
+  },
+  {
+    "lab": "LAB-34",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Approvals and linked release record",
+    "manual": "docs/labs/LAB-34.md"
+  },
+  {
+    "lab": "LAB-35",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Deployment history and timings",
+    "manual": "docs/labs/LAB-35.md"
+  },
+  {
+    "lab": "LAB-36",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Recovery timings and smoke verification",
+    "manual": "docs/labs/LAB-36.md"
+  }
+]

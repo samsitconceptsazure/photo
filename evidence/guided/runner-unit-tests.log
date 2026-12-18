@@ -1,0 +1,134 @@
+test_complete_and_idempotent (test_runner.OrchestratorTests.test_complete_and_idempotent) ... Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=c161b65722ac118a6ca3faf36b3b8396fdd90bbc0a1d77acdf83bd60fbb1be20
+Private run evidence: .guided-state/M01/1448909875c24046ae5fe2b92585d959
+Project 01 already locally complete; use --restart to create fresh evidence. No action repeated.
+Project 02 / preflight
+Project 02 / setup
+Project 02 / implement
+Project 02 / validate
+Project 02 / evidence
+Project 02 / cleanup
+ok
+test_evidence_tamper (test_runner.OrchestratorTests.test_evidence_tamper) ... LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=238e34584d80db263f4a2730a06af3f7a33670b4afb47dbd8ea1899a17375e00
+Private run evidence: .guided-state/M02/48f10bd4fff2465dbe0a78c4e8cd959b
+Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+ok
+test_exclusive_lock (test_runner.OrchestratorTests.test_exclusive_lock) ... ok
+test_external_is_attested_not_verified (test_runner.OrchestratorTests.test_external_is_attested_not_verified) ... LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=b4ced676f6fdcb64cad1bd3d9d3bbd4252d54d9d240775fb47b5a683d86ca39c
+Private run evidence: .guided-state/M01/1714e732808c461686482941093bbba4
+Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+ok
+test_external_rejects_missing_and_stale (test_runner.OrchestratorTests.test_external_rejects_missing_and_stale) ... LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=e93fd54c5a858d8794b8f32b9bb52284430fe82f27220329b440a10d91b2ce59
+Private run evidence: .guided-state/M01/b452d66d4abd48f0a7bd9b764fd1304e
+External declaration recorded; NOT an independently verified cloud result or approval to deploy.
+Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+ok
+test_option_change_midrun (test_runner.OrchestratorTests.test_option_change_midrun) ... LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=7594aab977f527d974175d6f8c0445898d20f0b964804f155571fa6de5b8c2c9
+Private run evidence: .guided-state/M01/137757ea9cef43f698dcc263ff7d74ea
+Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=5dd1e0507195c0d8a3f0b410f782c8c76756be4e214563710fb6c728651bdd33
+Private run evidence: .guided-state/M01/745ef722da8e4fee8ea99999928470ba
+Project 02 / preflight
+Project 02 / setup
+Project 02 / implement
+Project 02 / validate
+Project 02 / evidence
+Project 02 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=e3b0faacc44da2627e18fe900a338cc26fe66e6455545d179c7e11096fbabe1c
+Private run evidence: .guided-state/M02/401f9d94f25249569a8c55d1b3c257d8
+Project 03 / preflight
+ok
+test_out_of_order_project (test_runner.OrchestratorTests.test_out_of_order_project) ... ok
+test_out_of_order_stage (test_runner.OrchestratorTests.test_out_of_order_stage) ... Private run evidence: .guided-state/M03/7cb3d9e4c9af41b995ac16a43f98af8b
+Project 01 / preflight
+ok
+test_resume_after_failure (test_runner.OrchestratorTests.test_resume_after_failure) ... Private run evidence: .guided-state/M01/f40abf41dad842a08fd8dab2dfa49991
+Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+ok
+test_source_change_midrun (test_runner.OrchestratorTests.test_source_change_midrun) ... LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=f2e3cd75cb83a1dc2820889149ce4eb97c25a20611b93d14384b541f2c5ec926
+Private run evidence: .guided-state/M01/4813ebb4c8b149c396bc2abc4c0738a4
+Project 01 / preflight
+ok
+test_source_guard_excludes_secrets (test_runner.OrchestratorTests.test_source_guard_excludes_secrets) ... ok
+test_stale_chain_after_restart (test_runner.OrchestratorTests.test_stale_chain_after_restart) ... Private run evidence: .guided-state/M01/8afc26f132e647d981f1111275f73b4a
+Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=04ec29005a254893db63b6180d6758fd22c2a84b142e32c65affcf18e58ce667
+Private run evidence: .guided-state/M01/3838aa4278ea42358f6802e4fa5babb9
+Project 02 / preflight
+Project 02 / setup
+Project 02 / implement
+Project 02 / validate
+Project 02 / evidence
+Project 02 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=1eafb42476bf4def94c2f59fb7b96260998cea93fc5751724c7e40cbc58ed045
+Private run evidence: .guided-state/M02/91c038f199684ee297ac8c76bc5435fc
+Project 01 / preflight
+Project 01 / setup
+Project 01 / implement
+Project 01 / validate
+Project 01 / evidence
+Project 01 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=e3d0d4e155478cc1cedb073a45d07370a526156ce9e3f9a964d66435eaa6d1c9
+Private run evidence: .guided-state/M01/053b98281a984fa98bb96d30389ba1e6
+Project 02 / preflight
+Project 02 / setup
+Project 02 / implement
+Project 02 / validate
+Project 02 / evidence
+Project 02 / cleanup
+LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=e14a516b9ec0d6adec634c3058594f43e406c196079060abab41dcb69db89dbd
+Private run evidence: .guided-state/M02/cdb9021fb917413b98f8420f93ff005e
+Project 03 / preflight
+Project 03 / setup
+Project 03 / implement
+Project 03 / validate
+Project 03 / evidence
+Project 03 / cleanup
+ok
+test_symlink_stage_log_refused (test_runner.OrchestratorTests.test_symlink_stage_log_refused) ... LOCAL_COMPLETE; external acceptance PENDING. Checkpoint SHA256=cb0937fc94534745c7faf828245e4b3e8e444db142231553ee79ee1d1c7042f3
+Private run evidence: .guided-state/M03/9ba981e8a5fa48db944c1c7b2c9117a9
+Project 01 / preflight
+Private run evidence: .guided-state/M01/074874a4bec043728e5e4536eebdc521
+Project 01 / setup
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.146s
+
+OK

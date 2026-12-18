@@ -1,0 +1,33 @@
+{
+  "module": 2,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-05",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Hosted private repos and origin/ownership mapping"
+    },
+    {
+      "lab": "LAB-06",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual protected branch, PR, merge and denial evidence"
+    },
+    {
+      "lab": "LAB-07",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Approved version/metadata/digest traceability"
+    },
+    {
+      "lab": "LAB-08",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Protected GitOps repo/configuration review"
+    }
+  ]
+}

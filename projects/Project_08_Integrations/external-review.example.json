@@ -1,0 +1,33 @@
+{
+  "module": 8,
+  "scope": "isolated-sandbox",
+  "local_checkpoint_sha256": "REPLACE_WITH_ACTUAL_CHECKPOINT_SHA256",
+  "reviewer": "",
+  "approval_ref": "",
+  "labs": [
+    {
+      "lab": "LAB-29",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual isolated PostgreSQL CI and approved Aurora PreSync evidence"
+    },
+    {
+      "lab": "LAB-30",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual bounded S3/Bedrock positive/negative probes"
+    },
+    {
+      "lab": "LAB-31",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Approved synthetic Databricks SQL/Gold/Silver queries and grants"
+    },
+    {
+      "lab": "LAB-32",
+      "status": "PENDING",
+      "evidence_ref": "",
+      "requirement": "Actual AI Gateway auth/inference/negative and usage evidence"
+    }
+  ]
+}

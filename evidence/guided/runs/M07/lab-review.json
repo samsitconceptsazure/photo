@@ -1,0 +1,26 @@
+[
+  {
+    "lab": "LAB-25",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Redacted association and caller identity; denied tests",
+    "manual": "docs/labs/LAB-25.md"
+  },
+  {
+    "lab": "LAB-26",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Redacted retrieval and rotation evidence",
+    "manual": "docs/labs/LAB-26.md"
+  },
+  {
+    "lab": "LAB-27",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "TLS verified live SQL evidence, denied user",
+    "manual": "docs/labs/LAB-27.md"
+  },
+  {
+    "lab": "LAB-28",
+    "scope": "Local module exercise executed; live acceptance not verified",
+    "expected_external_evidence": "Approved edge login and denial; private connectivity and TLS evidence",
+    "manual": "docs/labs/LAB-28.md"
+  }
+]

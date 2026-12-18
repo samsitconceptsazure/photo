@@ -1,0 +1,7 @@
+Summary: 1 resource found in 1 file - Valid: 1, Invalid: 0, Errors: 0, Skipped: 0
+
+[32m4 tests, 4 passed, 0 warnings, 0 failures, 0 exceptions[0m
+[31mFAIL[0m - security/fixtures/invalid.yaml - main - Backend must be ClusterIP
+
+[31m4 tests, 3 passed, 0 warnings, 1 failure, 0 exceptions[0m
+Fixture gate passed; no Kubernetes deployment or real overlay validation

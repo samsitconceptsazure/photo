@@ -1,0 +1,10 @@
+Sheets: ['Overview', 'Backlog', 'KPIs']
+Sheet 1 formula count 16 errors 0
+Sheet 2 formula count 0 errors 0
+Sheet 3 formula count 7 errors 0
+Jira proposed counts: Counter({'Subtask': 60, 'Story': 40, 'Task': 40, 'Bug': 20, 'Epic': 10})
+Default sandbox import-review count: 150
+Workbook package integrity, formulas and blank drivers verified.
+PLAN [["Epic",10,0],["Story",40,0],["Task",40,0],["Subtask",60,0],["Bug",20,0],["Total",170,0]]
+KPI fixture [[0.25]]
+KPI restored [[null,null,""],[null,null,""],[null,null,""],[null,null,""],[null,null,""],[null,null,""],[null,null,""]]

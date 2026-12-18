@@ -1,0 +1,36 @@
+flowchart LR
+  user[Browser] -. DNS query .-> dns[Route 53]
+  user <-->|OIDC login redirect| google[Google OIDC]
+  user -->|HTTPS| alb
+  subgraph aws[AWS sandbox us-east-1]
+    dns -. DNS alias .-> alb
+    waf[AWS WAF] -. attached .-> alb
+    acm[ACM cert] -. TLS .-> alb
+    subgraph vpc[Proposed VPC]
+      subgraph pub[Public subnets]
+        alb[HTTPS ALB]
+        nat[NAT Gateway]
+      end
+      subgraph app[Private application subnets / EKS]
+        ui[Next.js Service and Pods :3000]
+        api[Private FastAPI ClusterIP and Pods :8000]
+        ui -->|server-side request| api
+      end
+      subgraph data[Private data subnets]
+        db[(Aurora PostgreSQL IAM auth TLS)]
+      end
+      alb --> ui
+      api -->|TLS 5432| db
+      api --> nat
+    end
+    nat --> regional[AWS regional APIs]
+    regional --- s3[Private versioned S3]
+    regional --- sec[Secrets Manager / SSM]
+    regional --- br[Bedrock Runtime]
+    api -. workload credentials .-> podid[EKS Pod Identity]
+    app -. telemetry .-> cw[CloudWatch]
+    db -. logs and metrics .-> cw
+    ecr[ECR] -. nodes pull .-> app
+  end
+  nat -->|approved HTTPS egress| sql[Databricks SQL Warehouse / Gold Silver]
+  nat -->|separate HTTPS egress| ai[Databricks AI Gateway]

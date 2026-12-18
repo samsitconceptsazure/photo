@@ -1,0 +1,26 @@
+ID,Lab,Test,Expected,Method,Status
+M07-01,25,Container-role credential provider,Accepted only with exact endpoint and token file,Python mocks,Executed
+M07-02,25,Static keys or alternate provider,Reject,Python mocks,Executed
+M07-03,25,Unexpected STS role/account,Reject,Python mocks,Executed
+M07-04,25,Actual association and identity,Only api-dev app role,CLI and EKS console,Pending external
+M07-05,25,UI/hook or unrelated resource access,Denied,IAM simulation and authorized live test,Pending external
+M07-06,26,Exact AWSCURRENT secret,Allowlist returned without logging,Python mocks,Executed
+M07-07,26,Wrong ARN or duplicate JSON,Reject,Python mocks,Executed
+M07-08,26,SSM exact secure config and DB guard,Accept exact reject altered,Python mocks,Executed
+M07-09,26,Refresh failure,No stale data,Python unit,Executed
+M07-10,26,Live rotation and revocation,New allowlist enforced after cache expiry,Approved secure browser,Pending external
+M07-11,27,Fresh token on new connection parameters,Two distinct tokens with verify-full,Python mocks,Executed
+M07-12,27,CA hash mismatch,Reject before token,Python unit,Executed
+M07-13,27,Live Aurora IAM SSL role,Read-only probe success,DBA and runtime diagnostic,Pending external
+M07-14,27,Unapproved database user,Denied,IAM simulation and dedicated sandbox,Pending external
+M07-15,27,Dependency failure,Readiness 503 liveness 200,HTTP TestClient,Executed
+M07-16,28,Real ECDSA correct signature,Accepted,Generated local EC key,Executed
+M07-17,28,Wrong signer client issuer alg and expired,Rejected,Generated local EC key,Executed
+M07-18,28,Wrong key / unsafe kid / unsigned claims,Rejected,Local signature and HTTP tests,Executed
+M07-19,28,Unallowlisted subject,403,Mock and TestClient,Executed
+M07-20,28,Secure proxy forwards only signed header,No header sent to other endpoints,Node local server,Executed
+M07-21,28,DEV-only profile and bounded egress,Reject QA PROD broad CIDR IMDS,Actual YAML render fixtures,Executed
+M07-22,28,Secure manifest service scope and CA mount,ClusterIP and approved network rules,Actual Kustomize,Executed
+M07-23,28,Live sign-in permitted and denied,Google OIDC claims verified and approved subject only,Live isolated browser,Pending external
+M07-24,28,Live HTTPS WAF private access and TLS,Expected approved boundary and no public backend,Console and safe network tests,Pending external
+M07-25,28,Secure PostSync actual Kubernetes Job,Checks version readiness and unauthenticated denial,Argo/EKS,Pending external

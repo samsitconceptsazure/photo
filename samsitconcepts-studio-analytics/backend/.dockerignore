@@ -1,0 +1,16 @@
+**
+!requirements.lock
+!requirements-dev.lock
+!pyproject.toml
+!app/
+!app/**
+!tests/
+!tests/**
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/__pycache__
+**/*.pyc
+**/.git

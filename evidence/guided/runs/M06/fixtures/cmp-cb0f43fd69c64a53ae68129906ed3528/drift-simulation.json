@@ -1,0 +1,26 @@
+{
+  "classification": "synthetic live objects; not an Argo sync",
+  "before": {
+    "scope": "ui-dev/studio-analytics-ui",
+    "comparison": "MATCH",
+    "differences": {},
+    "note": "Selected fields only; replicas ignored because HPA owns them. Not actual Argo sync/health status."
+  },
+  "during": {
+    "scope": "ui-dev/studio-analytics-ui",
+    "comparison": "DRIFT",
+    "differences": {
+      "release-version": {
+        "desired": "v0.5.0",
+        "live": "drift-fixture"
+      }
+    },
+    "note": "Selected fields only; replicas ignored because HPA owns them. Not actual Argo sync/health status."
+  },
+  "after": {
+    "scope": "ui-dev/studio-analytics-ui",
+    "comparison": "MATCH",
+    "differences": {},
+    "note": "Selected fields only; replicas ignored because HPA owns them. Not actual Argo sync/health status."
+  }
+}

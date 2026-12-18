@@ -1,0 +1,94 @@
+{
+  "spec": {
+    "template": {
+      "spec": {
+        "containers": [
+          {
+            "name": "studio-lock-cmp",
+            "image": "111111111111.dkr.ecr.us-east-1.amazonaws.com/studio-analytics-fixture-cmp@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "/var/run/argocd/argocd-cmp-server"
+            ],
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 999,
+              "runAsGroup": 999,
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "var-files",
+                "mountPath": "/var/run/argocd"
+              },
+              {
+                "name": "plugins",
+                "mountPath": "/home/argocd/cmp-server/plugins"
+              },
+              {
+                "name": "studio-cmp-tmp",
+                "mountPath": "/tmp"
+              },
+              {
+                "name": "studio-cmp-evidence",
+                "mountPath": "/approved-evidence",
+                "readOnly": true
+              },
+              {
+                "name": "studio-cmp-policy",
+                "mountPath": "/studio-policy",
+                "readOnly": true
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              }
+            },
+            "env": [
+              {
+                "name": "HOME",
+                "value": "/tmp"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "studio-cmp-tmp",
+            "emptyDir": {
+              "sizeLimit": "512Mi"
+            }
+          },
+          {
+            "name": "studio-cmp-evidence",
+            "persistentVolumeClaim": {
+              "claimName": "fictional-evidence",
+              "readOnly": true
+            }
+          },
+          {
+            "name": "studio-cmp-policy",
+            "configMap": {
+              "name": "studio-cmp-policy"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

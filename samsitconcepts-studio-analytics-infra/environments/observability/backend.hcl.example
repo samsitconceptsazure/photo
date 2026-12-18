@@ -1,0 +1,7 @@
+# Fill from the independently approved, pre-existing state bucket.
+bucket       = "REPLACE_APPROVED_STATE_BUCKET"
+key          = "studio-analytics/sandbox/observability/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+kms_key_id   = "REPLACE_APPROVED_STATE_KMS_ARN"
+use_lockfile = true
